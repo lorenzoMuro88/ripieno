@@ -14,25 +14,15 @@ interface Props {
 const { lang, title } = Astro.props;
 const ui = t(lang);
 const colors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(--purple)', 'var(--orange-text)', '#c98a00'];
-const icons = [
-  // fiocco di neve, cappa barrata, timer, persona, mano, stella
-  '<path d="M12 2v20M4 6l16 12M20 6L4 18"/>',
-  '<path d="M4 18h16M7 18l2-8h6l2 8M3 3l18 18"/>',
-  '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
-  '<circle cx="12" cy="7" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
-  '<path d="M7 11V6a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v7M15 10V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-3-5a2 2 0 0 1 3-2l2 2"/>',
-  '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/>',
-];
 ---
 <section class="section unique">
   <div class="container">
-    <h2 class="u-title" data-reveal>{title}</h2>
+    <h2 class="u-title">{title}</h2>
     <div class="u-grid">
       <ul class="u-col u-col--left" role="list">
         {
           ui.unique.slice(0, 3).map((f, i) => (
             <li class="u-item" data-reveal="left" style={`--c:${colors[i]}`}>
-              <span class="u-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[i]} /></span>
               <h3>{f.title}</h3>
               <p>{f.text}</p>
               <DashedArrow variant={i === 1 ? 'curve' : 'loop'} color="var(--purple)" class={`u-arrow u-arrow--l${i}`} />
@@ -47,7 +37,6 @@ const icons = [
         {
           ui.unique.slice(3).map((f, i) => (
             <li class="u-item" data-reveal="right" style={`--c:${colors[i + 3]}`}>
-              <span class="u-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[i + 3]} /></span>
               <h3>{f.title}</h3>
               <p>{f.text}</p>
               <DashedArrow variant={i === 1 ? 'curve' : 'loop'} color="var(--purple)" flip class={`u-arrow u-arrow--r${i}`} />
@@ -77,9 +66,6 @@ const icons = [
     .u-col--right {
       text-align: right;
     }
-    .u-col--right .u-icon {
-      margin-left: auto;
-    }
   }
   .u-col {
     display: grid;
@@ -98,30 +84,6 @@ const icons = [
   }
   .u-item p {
     margin: 0;
-  }
-  .u-icon {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    margin-bottom: 0.75rem;
-    border: 2px dashed var(--c);
-    border-radius: 50%;
-    color: var(--c);
-    transition:
-      transform 0.5s var(--ease-bounce),
-      background-color 0.3s,
-      color 0.3s;
-  }
-  .u-icon svg {
-    width: 1.4rem;
-    height: 1.4rem;
-  }
-  .u-item:hover .u-icon {
-    transform: rotate(-14deg) scale(1.12);
-    background: var(--c);
-    color: var(--white);
-    border-style: solid;
   }
   .u-figure {
     margin: 0;

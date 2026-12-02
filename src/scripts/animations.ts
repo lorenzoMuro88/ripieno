@@ -19,10 +19,10 @@ function reveals() {
   // elementi singoli
   gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-reveal="stagger-item"])').forEach((el) => {
     const type = el.dataset.reveal;
-    const from: gsap.TweenVars = { opacity: 0, y: 40 };
-    if (type === 'left') Object.assign(from, { x: -50, y: 0 });
-    if (type === 'right') Object.assign(from, { x: 50, y: 0 });
-    if (type === 'scale') Object.assign(from, { scale: 0.85, y: 0, rotate: -3 });
+    const from: gsap.TweenVars = { opacity: 0, y: 30 };
+    if (type === 'left') Object.assign(from, { x: -30, y: 0 });
+    if (type === 'right') Object.assign(from, { x: 30, y: 0 });
+    if (type === 'scale') Object.assign(from, { scale: 0.94, y: 0 });
     gsap.fromTo(el, from, {
       opacity: 1,
       x: 0,
@@ -46,8 +46,8 @@ function reveals() {
       onEnter: (batch) =>
         gsap.fromTo(
           batch,
-          { opacity: 0, y: 60, rotate: (i) => (i % 2 ? 3 : -3) },
-          { opacity: 1, y: 0, rotate: 0, duration: 0.9, ease: 'back.out(1.6)', stagger: 0.08 },
+          { opacity: 0, y: 40 },
+          { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.06 },
         ),
     });
   });
@@ -81,7 +81,7 @@ function heroLogo() {
     const letters = svg.querySelectorAll('.logo-letter');
     gsap.from(letters, {
       y: -160,
-      rotate: () => gsap.utils.random(-35, 35),
+      rotate: () => gsap.utils.random(-10, 10),
       scaleY: 1.3,
       opacity: 0,
       duration: 1.2,
@@ -136,71 +136,8 @@ function scrollShapes() {
   });
 }
 
-/** Card con leggero tilt 3D che segue il puntatore. */
-function tilt() {
-  if (!fine()) return;
-  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.setProperty('--ry', `${x * 10}deg`);
-      el.style.setProperty('--rx', `${-y * 10}deg`);
-    };
-    const leave = () => {
-      el.style.setProperty('--ry', '0deg');
-      el.style.setProperty('--rx', '0deg');
-    };
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerleave', leave);
-    cleanups.push(() => {
-      el.removeEventListener('pointermove', move);
-      el.removeEventListener('pointerleave', leave);
-    });
-  });
-}
 
-/** Bottoni "magnetici": si spostano leggermente verso il cursore. */
-function magnetic() {
-  if (!fine()) return;
-  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3.out' });
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3.out' });
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      xTo((e.clientX - (r.left + r.width / 2)) * 0.25);
-      yTo((e.clientY - (r.top + r.height / 2)) * 0.35);
-    };
-    const leave = () => {
-      xTo(0);
-      yTo(0);
-    };
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerleave', leave);
-    cleanups.push(() => {
-      el.removeEventListener('pointermove', move);
-      el.removeEventListener('pointerleave', leave);
-    });
-  });
-}
 
-/** Il RIPIENO dell'hero segue il mouse e "galleggia". */
-function heroFloat() {
-  const el = document.querySelector<HTMLElement>('[data-hero-float]');
-  if (!el) return;
-  gsap.to(el, { y: -14, rotate: 1.5, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-  if (!fine()) return;
-  const hero = el.closest('section')!;
-  const xTo = gsap.quickTo(el, 'x', { duration: 1, ease: 'power3.out' });
-  const rTo = gsap.quickTo(el, 'rotationY', { duration: 1, ease: 'power3.out' });
-  const move = (e: PointerEvent) => {
-    const nx = e.clientX / innerWidth - 0.5;
-    xTo(nx * 30);
-    rTo(nx * 10);
-  };
-  hero.addEventListener('pointermove', move);
-  cleanups.push(() => hero.removeEventListener('pointermove', move));
-}
 
 function init() {
   document.documentElement.classList.add('js');
@@ -211,12 +148,9 @@ function init() {
   ctx = gsap.context(() => {
     splitHeadings();
     heroLogo();
-    heroFloat();
     reveals();
     drawArrows();
     scrollShapes();
-    tilt();
-    magnetic();
   });
   // ricalcola dopo il caricamento di font e immagini
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

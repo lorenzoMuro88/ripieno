@@ -15,7 +15,6 @@ const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <HalfCircle class="f-shape f-shape--1" color="var(--orange)" rotate={-30} size="22rem" spin={40} />
-  <HalfCircle class="f-shape f-shape--2" color="var(--pink)" rotate={150} size="12rem" spin={-60} />
   <div class="container inner">
     <div class="brand-col">
       <a href={routes.home[lang]} class="f-logo" aria-label={ui.a11y.home}><Logo /></a>
@@ -81,10 +80,6 @@ const year = new Date().getFullYear();
     right: -6rem;
     bottom: -8rem;
     opacity: 0.9;
-  }
-  :global(.f-shape--2) {
-    right: 18%;
-    top: -5rem;
   }
   .inner {
     position: relative;

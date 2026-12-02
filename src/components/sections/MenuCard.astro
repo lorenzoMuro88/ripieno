@@ -17,9 +17,8 @@ const tagLabel = {
   vegetarian: { it: 'Vegetariano', en: 'Vegetarian' },
 };
 ---
-<article class:list={['card', { 'card--compact': compact }]} style={`--accent:${accent};--fill:var(--${item.color});--i:${index}`} data-tilt data-reveal={reveal ? 'stagger-item' : undefined} id={compact ? undefined : item.id}>
+<article class:list={['card', { 'card--compact': compact }]} style={`--accent:${accent};--fill:var(--${item.color});--i:${index}`} data-reveal={reveal ? 'stagger-item' : undefined} id={compact ? undefined : item.id}>
   <div class="card-visual" aria-hidden="true">
-    <span class="card-halo"></span>
     <Raviolo color={item.shell} class="card-raviolo" />
   </div>
   <h3 class="card-title">{item.name} <span>RIPIENO</span></h3>
@@ -36,23 +35,15 @@ const tagLabel = {
 
 <style>
   .card {
-    --rx: 0deg;
-    --ry: 0deg;
     position: relative;
     padding: 1.5rem 1.5rem 1.75rem;
     border: 2px dashed var(--accent);
     border-radius: 1.5rem;
     background: var(--white);
-    transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry));
-    transition:
-      transform 0.25s ease-out,
-      box-shadow 0.4s,
-      border-style 0.2s;
-    will-change: transform;
+    transition: border-style 0.2s;
   }
-  .card:hover {
+  :global(a:hover) > .card {
     border-style: solid;
-    box-shadow: 0 24px 40px -24px color-mix(in srgb, var(--fill) 70%, black);
   }
   .card-visual {
     position: relative;
@@ -61,30 +52,13 @@ const tagLabel = {
     aspect-ratio: 16 / 10;
     margin-bottom: 1rem;
   }
-  .card-halo {
-    position: absolute;
-    width: 78%;
-    aspect-ratio: 2 / 1;
-    bottom: 8%;
-    border-radius: 999px 999px 0 0;
-    background: var(--fill);
-    opacity: 0;
-    transform: rotate(-35deg) scale(0.6);
-    transition:
-      transform 0.6s var(--ease-bounce),
-      opacity 0.4s;
-  }
-  .card:hover .card-halo {
-    opacity: 0.9;
-    transform: rotate(0deg) scale(1.05);
-  }
   :global(.card-raviolo) {
     position: relative;
     width: 80%;
     transition: transform 0.5s var(--ease-bounce);
   }
-  .card:hover :global(.card-raviolo) {
-    transform: translateY(-8px) rotate(-6deg) scale(1.06);
+  :global(a:hover) > .card :global(.card-raviolo) {
+    transform: translateY(-6px) rotate(-6deg);
   }
   .card-title {
     margin: 0;

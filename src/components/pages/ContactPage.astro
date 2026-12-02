@@ -24,16 +24,16 @@ const c = ui.contact;
   <section class="c-hero">
     <HalfCircle class="c-s1" color="var(--red)" rotate={-40} size="clamp(12rem, 26vw, 24rem)" spin={60} />
     <div class="container">
-      <p class="num" aria-hidden="true" data-reveal>08.</p>
+      <p class="num" aria-hidden="true">08.</p>
       <h1 data-split>{c.h1}</h1>
-      <p class="lead c-lead" data-reveal><strong>{c.lead}</strong></p>
-      <p class="c-text" data-reveal set:html={c.text} />
+      <p class="lead c-lead"><strong>{c.lead}</strong></p>
+      <p class="c-text" set:html={c.text} />
     </div>
   </section>
 
   <section class="section" id="form">
     <div class="container c-grid">
-      <div class="c-form" data-reveal>
+      <div class="c-form">
         <h2>{c.formTitle}</h2>
         <ContactForm lang={lang} />
       </div>

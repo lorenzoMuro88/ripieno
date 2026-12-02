@@ -237,16 +237,6 @@ strong {
   font-weight: 700;
   font-size: clamp(1rem, 0.9rem + 0.5vw, 1.35rem);
   color: var(--olive-text);
-  transition:
-    transform 0.4s var(--ease-bounce),
-    background-color 0.3s,
-    color 0.3s;
-}
-.chip:hover {
-  transform: rotate(-4deg) scale(1.06);
-  background: var(--olive);
-  color: var(--white);
-  border-style: solid;
 }
 
 /* foto con ritaglio "strappato" (bordo spezzato) */

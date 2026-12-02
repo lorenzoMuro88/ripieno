@@ -5,7 +5,6 @@ import ChapterHero from '../sections/ChapterHero.astro';
 import CtaBand from '../sections/CtaBand.astro';
 import DashedArrow from '../ui/DashedArrow.astro';
 import BrandMark from '../ui/BrandMark.astro';
-import HalfCircle from '../ui/HalfCircle.astro';
 import { t } from '../../i18n/ui';
 import { routes, type Locale } from '../../i18n/config';
 import founder from '../../assets/img/founder-livio-pesle.jpg';
@@ -18,7 +17,6 @@ interface Props {
 const { lang } = Astro.props;
 const ui = t(lang);
 const a = ui.about;
-const tlColors = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)'];
 ---
 <BaseLayout
   lang={lang}
@@ -33,9 +31,9 @@ const tlColors = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)']
     <BrandMark class="corner-mark" />
     <div class="container grid-2">
       <div>
-        <h2 data-reveal>{a.historyTitle}</h2>
-        <p class="kicker" data-reveal>{a.historyKicker}</p>
-        {a.history.map((p) => <p data-reveal set:html={p} />)}
+        <h2>{a.historyTitle}</h2>
+        <p class="kicker">{a.historyKicker}</p>
+        {a.history.map((p) => <p set:html={p} />)}
       </div>
       <figure class="founder" data-reveal="scale">
         <Image src={founder} alt={a.founderAlt} widths={[400, 640, 900]} sizes="(min-width: 900px) 40vw, 100vw" class="founder-img torn" />
@@ -43,27 +41,15 @@ const tlColors = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)']
       </figure>
     </div>
 
-    <ol class="container timeline" role="list">
-      {
-        a.timeline.map((s, i) => (
-          <li data-reveal="stagger-item" style={`--c:${tlColors[i]}`}>
-            <span class="tl-dot" aria-hidden="true" />
-            <strong>{s.year}</strong>
-            <span>{s.text}</span>
-          </li>
-        ))
-      }
-    </ol>
   </section>
 
   <section class="section vm">
-    <HalfCircle class="vm-shape" color="var(--yellow)" rotate={200} size="clamp(10rem, 24vw, 22rem)" spin={60} />
     <div class="container grid-2">
       <div class="vm-text">
-        <h2 data-reveal>{a.visionTitle}</h2>
-        <p class="lead" data-reveal set:html={a.vision} />
-        <h2 data-reveal style="margin-top:2.5rem">{a.missionTitle}</h2>
-        <p class="lead" data-reveal set:html={a.mission} />
+        <h2>{a.visionTitle}</h2>
+        <p class="lead" set:html={a.vision} />
+        <h2 style="margin-top:2.5rem">{a.missionTitle}</h2>
+        <p class="lead" set:html={a.mission} />
       </div>
       <Image src={friends} alt={a.visionAlt} widths={[480, 720, 1000]} sizes="(min-width: 900px) 42vw, 100vw" class="vm-img torn--b" data-reveal="scale" />
     </div>
@@ -72,14 +58,14 @@ const tlColors = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)']
   <section class="section experience">
     <div class="container grid-2">
       <div>
-        <h2 data-reveal>{a.experienceTitle}</h2>
-        <p class="lead" data-reveal set:html={a.experienceLead} />
+        <h2>{a.experienceTitle}</h2>
+        <p class="lead" set:html={a.experienceLead} />
         <div class="steps">
           <p class="dashed step" data-reveal="left">{a.experienceSteps[0]}</p>
           <DashedArrow variant="loop" color="var(--blue)" class="step-arrow" />
           <p class="dashed step" data-reveal="right">{a.experienceSteps[1]}</p>
         </div>
-        <p data-reveal><strong>{a.experienceHighlight}</strong></p>
+        <p><strong>{a.experienceHighlight}</strong></p>
       </div>
       <Image src={experience} alt={a.experienceAlt} widths={[400, 640, 900]} sizes="(min-width: 900px) 40vw, 100vw" class="exp-img torn--zig" data-reveal="scale" />
     </div>
@@ -114,42 +100,9 @@ const tlColors = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)']
     font-weight: 700;
     rotate: -3deg;
   }
-  .timeline {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem;
-    margin-top: clamp(3rem, 6vw, 5rem);
-    padding: 2rem 0 0;
-    list-style: none;
-    border-top: 2px dashed var(--purple);
-  }
-  .timeline li {
-    position: relative;
-    display: grid;
-    gap: 0.25rem;
-  }
-  .tl-dot {
-    position: absolute;
-    top: calc(-2rem - 12px);
-    left: 0;
-    width: 44px;
-    height: 22px;
-    border-radius: 44px 44px 0 0;
-    background: var(--c);
-  }
-  .timeline strong {
-    font-size: 1.8rem;
-    color: var(--purple);
-    line-height: 1.1;
-  }
   .vm {
     background: var(--cream);
     overflow: hidden;
-  }
-  :global(.vm-shape) {
-    position: absolute;
-    right: -5rem;
-    top: -6rem;
   }
   :global(.vm-img) {
     width: 100%;

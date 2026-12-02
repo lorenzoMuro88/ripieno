@@ -57,7 +57,7 @@ const menuLd = {
 
   <section class="section quality">
     <div class="container">
-      <p class="lead q-intro" data-reveal set:html={m.intro} />
+      <p class="lead q-intro" set:html={m.intro} />
       <div class="q-grid">
         <ul class="q-list" role="list">
           {m.qualities.slice(0, 2).map((q, i) => (
@@ -81,7 +81,7 @@ const menuLd = {
   <section class="section menu-sec" aria-labelledby="savory-title">
     <div class="container">
       <div class="menu-head">
-        <h2 id="savory-title" data-reveal>{m.savoryTitle}</h2>
+        <h2 id="savory-title">{m.savoryTitle}</h2>
         <Image src={savory1} alt={m.savoryAlt} widths={[300, 500]} sizes="220px" class="menu-head-img torn--zig" data-reveal="scale" />
       </div>
       <div class="menu-grid">
@@ -93,7 +93,7 @@ const menuLd = {
   <section class="section menu-sec menu-sec--sweet" aria-labelledby="sweet-title">
     <div class="container">
       <div class="menu-head">
-        <h2 id="sweet-title" data-reveal>{m.sweetTitle}</h2>
+        <h2 id="sweet-title">{m.sweetTitle}</h2>
         <Image src={sweet} alt={m.sweetAlt} widths={[300, 500]} sizes="220px" class="menu-head-img torn--zig" data-reveal="scale" />
       </div>
       <div class="menu-grid">

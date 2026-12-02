@@ -13,14 +13,13 @@ const { kicker, title, text, href, label, tone = 'purple' } = Astro.props;
 ---
 <section class:list={['cta', `cta--${tone}`]}>
   <HalfCircle class="cta-s1" color={tone === 'purple' ? 'var(--yellow)' : 'var(--orange)'} rotate={-35} size="clamp(14rem,30vw,26rem)" spin={90} />
-  <HalfCircle class="cta-s2" color={tone === 'purple' ? 'var(--pink)' : 'var(--purple)'} rotate={120} size="clamp(6rem,12vw,10rem)" spin={-90} />
   <div class="container cta-inner">
-    {kicker && <p class="cta-kicker" data-reveal>{kicker}</p>}
-    <h2 data-reveal>{title}</h2>
-    {text && <p class="cta-text" data-reveal>{text}</p>}
-    <div class="cta-action" data-reveal>
+    {kicker && <p class="cta-kicker">{kicker}</p>}
+    <h2>{title}</h2>
+    {text && <p class="cta-text">{text}</p>}
+    <div class="cta-action">
       <DashedArrow variant="loop" color="currentColor" class="cta-arrow" />
-      <a class:list={['btn', tone === 'purple' ? 'btn--yellow' : '']} href={href} data-magnetic>
+      <a class:list={['btn', tone === 'purple' ? 'btn--yellow' : '']} href={href}>
         {label}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </a>
@@ -77,11 +76,6 @@ const { kicker, title, text, href, label, tone = 'purple' } = Astro.props;
     position: absolute;
     left: -6rem;
     bottom: -9rem;
-  }
-  :global(.cta-s2) {
-    position: absolute;
-    right: 8%;
-    top: 12%;
   }
   @media (max-width: 700px) {
     :global(.cta-arrow) {

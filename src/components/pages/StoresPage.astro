@@ -50,7 +50,7 @@ const storesLd = stores
 
   <section class="section">
     <div class="container">
-      <p class="lead map-lead" data-reveal>{s.lead}</p>
+      <p class="lead map-lead">{s.lead}</p>
       <StoreMap lang={lang} />
     </div>
   </section>
@@ -58,8 +58,8 @@ const storesLd = stores
   <section class="section corner">
     <div class="container grid-2">
       <div>
-        <h2 data-reveal>{s.cornerTitle}</h2>
-        <p class="lead" data-reveal set:html={s.cornerText} />
+        <h2>{s.cornerTitle}</h2>
+        <p class="lead" set:html={s.cornerText} />
         <ol class="areas" role="list">
           {s.cornerAreas.map((area, i) => (
             <li data-reveal="stagger-item">
@@ -75,8 +75,8 @@ const storesLd = stores
 
   <section class="section design">
     <div class="container">
-      <h2 data-reveal>{s.designTitle}</h2>
-      <p class="lead" data-reveal>{s.designLead}</p>
+      <h2>{s.designTitle}</h2>
+      <p class="lead">{s.designLead}</p>
       <div class="design-grid">
         <figure data-reveal="stagger-item">
           <p set:html={s.design[0].text} />
@@ -164,10 +164,6 @@ const storesLd = stores
     width: 100%;
     aspect-ratio: 4 / 3.4;
     object-fit: cover;
-    transition: transform 0.6s var(--ease-out);
-  }
-  figure:hover :global(.d-img) {
-    transform: scale(1.03);
   }
   .tiles {
     display: grid;

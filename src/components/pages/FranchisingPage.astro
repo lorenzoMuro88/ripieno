@@ -5,7 +5,6 @@ import ChapterHero from '../sections/ChapterHero.astro';
 import UniqueFeatures from '../sections/UniqueFeatures.astro';
 import CtaBand from '../sections/CtaBand.astro';
 import DashedArrow from '../ui/DashedArrow.astro';
-import HalfCircle from '../ui/HalfCircle.astro';
 import { t } from '../../i18n/ui';
 import { routes, type Locale } from '../../i18n/config';
 import traveler from '../../assets/img/target-traveler.jpg';
@@ -30,25 +29,25 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
   breadcrumb={[{ name: 'Home', url: routes.home[lang] }, { name: ui.nav.franchising, url: routes.franchising[lang] }]}
 >
   <ChapterHero number="07" title={f.h1} eyebrow={f.chapter} lead={f.chapterLead} bg="var(--olive)" shape="var(--red)" rotate={-15}>
-    <p data-reveal style="margin-top:1.5rem"><a class="btn" href={`${routes.contact[lang]}#form`} data-magnetic>{ui.cta.apply}</a></p>
+    <p style="margin-top:1.5rem"><a class="btn" href={`${routes.contact[lang]}#form`}>{ui.cta.apply}</a></p>
   </ChapterHero>
 
   <section class="section">
     <div class="container narrow">
-      <p class="lead" data-reveal set:html={f.intro} />
-      <p data-reveal set:html={f.intro2} />
+      <p class="lead" set:html={f.intro} />
+      <p set:html={f.intro2} />
     </div>
   </section>
 
   <section class="section target">
     <div class="container grid-2">
       <div>
-        <h2 data-reveal>{f.targetTitle}</h2>
-        <p data-reveal set:html={f.targetLead} />
-        <ul class="chips" data-reveal>{f.audiences.map((a) => <li class="chip">{a}</li>)}</ul>
-        <p data-reveal style="margin-top:2rem">{f.channelsLead}</p>
-        <ul class="chips" data-reveal>{f.channels.map((c) => <li class="chip">{c}</li>)}</ul>
-        <p data-reveal style="margin-top:2rem"><strong>{f.channelsNote}</strong></p>
+        <h2>{f.targetTitle}</h2>
+        <p set:html={f.targetLead} />
+        <ul class="chips">{f.audiences.map((a) => <li class="chip">{a}</li>)}</ul>
+        <p style="margin-top:2rem">{f.channelsLead}</p>
+        <ul class="chips">{f.channels.map((c) => <li class="chip">{c}</li>)}</ul>
+        <p style="margin-top:2rem"><strong>{f.channelsNote}</strong></p>
       </div>
       <Image src={traveler} alt={f.targetAlt} widths={[400, 640, 900]} sizes="(min-width: 900px) 40vw, 100vw" class="tall-img torn--zig" data-reveal="scale" />
     </div>
@@ -56,7 +55,7 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
 
   <section class="section receives">
     <div class="container">
-      <h2 data-reveal>{f.receivesTitle}</h2>
+      <h2>{f.receivesTitle}</h2>
       <ul class="r-grid" role="list">
         {f.receives.map((r) => (
           <li class="r-box" data-reveal="stagger-item">
@@ -73,8 +72,8 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
   <section class="section perf">
     <div class="container grid-2">
       <div>
-        <h2 data-reveal>{f.performanceTitle}</h2>
-        <p class="lead" data-reveal set:html={f.performanceLead} />
+        <h2>{f.performanceTitle}</h2>
+        <p class="lead" set:html={f.performanceLead} />
         <div class="duo">
           <p class="dashed duo-box" data-reveal="left">{f.performance[0]}</p>
           <DashedArrow variant="loop" color="var(--orange)" class="duo-arrow" />
@@ -89,24 +88,23 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
     <div class="container grid-2 grid-2--rev">
       <Image src={lean} alt={f.leanAlt} widths={[400, 640, 900]} sizes="(min-width: 900px) 40vw, 100vw" class="tall-img torn--b" data-reveal="scale" />
       <div>
-        <h2 data-reveal>{f.leanTitle}</h2>
-        <p class="lead" data-reveal><strong>{f.leanLead}</strong></p>
+        <h2>{f.leanTitle}</h2>
+        <p class="lead"><strong>{f.leanLead}</strong></p>
         <div class="lean-grid">
-          {f.lean.map((l) => <p class="dashed" data-reveal set:html={l} />)}
-          <p class="dashed lean-wide" data-reveal set:html={f.leanScalable} />
+          {f.lean.map((l) => <p class="dashed" set:html={l} />)}
+          <p class="dashed lean-wide" set:html={f.leanScalable} />
         </div>
       </div>
     </div>
   </section>
 
   <section class="section invest">
-    <HalfCircle class="inv-shape" color="var(--orange)" rotate={-10} size="clamp(10rem, 22vw, 20rem)" spin={50} />
     <div class="container grid-2">
       <div>
-        <p class="kicker" data-reveal>{f.investSubtitle}</p>
-        <h2 data-reveal>{f.investTitle}</h2>
-        <p data-reveal set:html={f.investText} />
-        <p data-reveal set:html={f.investLead} />
+        <p class="kicker">{f.investSubtitle}</p>
+        <h2>{f.investTitle}</h2>
+        <p set:html={f.investText} />
+        <p set:html={f.investLead} />
         <ul class="pillars" role="list">
           {f.pillars.map((p, i) => <li data-reveal="stagger-item"><span aria-hidden="true">{i + 1}</span>{p}</li>)}
         </ul>
@@ -118,8 +116,8 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
   <section class="section partner">
     <div class="container grid-2">
       <div>
-        <h2 data-reveal>{f.partnerTitle}</h2>
-        <p class="dashed partner-box" data-reveal set:html={f.partnerText} />
+        <h2>{f.partnerTitle}</h2>
+        <p class="dashed partner-box" set:html={f.partnerText} />
       </div>
       <Image src={stack} alt={f.partnerAlt} widths={[400, 640, 900]} sizes="(min-width: 900px) 40vw, 100vw" class="tall-img torn" data-reveal="scale" />
     </div>
@@ -127,8 +125,8 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
 
   <section class="section steps-sec">
     <div class="container">
-      <h2 data-reveal>{f.stepsTitle}</h2>
-      <p class="lead" data-reveal><strong>{f.stepsLead}</strong></p>
+      <h2>{f.stepsTitle}</h2>
+      <p class="lead"><strong>{f.stepsLead}</strong></p>
       <ol class="steps" role="list">
         {f.steps.map((st, i) => (
           <li class="step" data-reveal="stagger-item" style={`--c:${stepColors[i]}`}>
@@ -166,13 +164,6 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
   .r-box {
     padding: 1.5rem;
     border: 2px dashed var(--orange);
-    transition:
-      transform 0.45s var(--ease-bounce),
-      background-color 0.3s;
-  }
-  .r-box:hover {
-    transform: translateY(-6px) rotate(-1deg);
-    background: #fff5ef;
   }
   .r-box h3 {
     font-size: 1.25rem;
@@ -229,11 +220,6 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
   .invest {
     overflow: hidden;
   }
-  :global(.inv-shape) {
-    position: absolute;
-    left: -6rem;
-    bottom: -6rem;
-  }
   .pillars {
     display: grid;
     gap: 0.75rem;
@@ -289,7 +275,6 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
     margin: 0 1.5rem 0 0;
     padding: 1.25rem;
     border: 2px dashed var(--purple);
-    transition: transform 0.45s var(--ease-bounce);
   }
   /* punta a freccia tratteggiata, come nei box "Next steps" della brochure */
   .step p::after {
@@ -302,8 +287,5 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
     border-top: 2px dashed var(--purple);
     border-right: 2px dashed var(--purple);
     transform: translateY(-50%) rotate(45deg);
-  }
-  .step:hover p {
-    transform: translateX(8px);
   }
 </style>
