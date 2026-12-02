@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChapterHero from '../sections/ChapterHero.astro';
+import CtaBand from '../sections/CtaBand.astro';
+import DashedArrow from '../ui/DashedArrow.astro';
+import BrandMark from '../ui/BrandMark.astro';
+import HalfCircle from '../ui/HalfCircle.astro';
+import { t } from '../../i18n/ui';
+import { routes, type Locale } from '../../i18n/config';
+import founder from '../../assets/img/founder-livio-pesle.jpg';
+import friends from '../../assets/img/friends-eating-ripieno.jpg';
+import experience from '../../assets/img/customer-experience.jpg';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+const a = ui.about;
+const tlColors = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)'];
+---
+<BaseLayout
+  lang={lang}
+  routeKey="about"
+  title={ui.meta.about.title}
+  description={ui.meta.about.description}
+  breadcrumb={[{ name: 'Home', url: routes.home[lang] }, { name: ui.nav.about, url: routes.about[lang] }]}
+>
+  <ChapterHero number="01" title={a.h1} eyebrow={a.chapter} lead={a.chapterLead} bg="var(--pink)" shape="var(--olive)" rotate={-70} />
+
+  <section class="section">
+    <BrandMark class="corner-mark" />
+    <div class="container grid-2">
+      <div>
+        <h2 data-reveal>{a.historyTitle}</h2>
+        <p class="kicker" data-reveal>{a.historyKicker}</p>
+        {a.history.map((p) => <p data-reveal set:html={p} />)}
+      </div>
+      <figure class="founder" data-reveal="scale">
+        <Image src={founder} alt={a.founderAlt} widths={[400, 640, 900]} sizes="(min-width: 900px) 40vw, 100vw" class="founder-img torn" />
+        <figcaption>Livio Pesle</figcaption>
+      </figure>
+    </div>
+
+    <ol class="container timeline" role="list">
+      {
+        a.timeline.map((s, i) => (
+          <li data-reveal="stagger-item" style={`--c:${tlColors[i]}`}>
+            <span class="tl-dot" aria-hidden="true" />
+            <strong>{s.year}</strong>
+            <span>{s.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section vm">
+    <HalfCircle class="vm-shape" color="var(--yellow)" rotate={200} size="clamp(10rem, 24vw, 22rem)" spin={60} />
+    <div class="container grid-2">
+      <div class="vm-text">
+        <h2 data-reveal>{a.visionTitle}</h2>
+        <p class="lead" data-reveal set:html={a.vision} />
+        <h2 data-reveal style="margin-top:2.5rem">{a.missionTitle}</h2>
+        <p class="lead" data-reveal set:html={a.mission} />
+      </div>
+      <Image src={friends} alt={a.visionAlt} widths={[480, 720, 1000]} sizes="(min-width: 900px) 42vw, 100vw" class="vm-img torn--b" data-reveal="scale" />
+    </div>
+  </section>
+
+  <section class="section experience">
+    <div class="container grid-2">
+      <div>
+        <h2 data-reveal>{a.experienceTitle}</h2>
+        <p class="lead" data-reveal set:html={a.experienceLead} />
+        <div class="steps">
+          <p class="dashed step" data-reveal="left">{a.experienceSteps[0]}</p>
+          <DashedArrow variant="loop" color="var(--blue)" class="step-arrow" />
+          <p class="dashed step" data-reveal="right">{a.experienceSteps[1]}</p>
+        </div>
+        <p data-reveal><strong>{a.experienceHighlight}</strong></p>
+      </div>
+      <Image src={experience} alt={a.experienceAlt} widths={[400, 640, 900]} sizes="(min-width: 900px) 40vw, 100vw" class="exp-img torn--zig" data-reveal="scale" />
+    </div>
+  </section>
+
+  <CtaBand title={ui.menu.chapter} text={ui.home.menuLead} href={routes.menu[lang]} label={ui.cta.discoverMenu} tone="yellow" />
+</BaseLayout>
+
+<style>
+  :global(.corner-mark) {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .founder {
+    position: relative;
+    margin: 0;
+  }
+  :global(.founder-img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  figcaption {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.4em 1em;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--purple);
+    font-weight: 700;
+    rotate: -3deg;
+  }
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding: 2rem 0 0;
+    list-style: none;
+    border-top: 2px dashed var(--purple);
+  }
+  .timeline li {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+  }
+  .tl-dot {
+    position: absolute;
+    top: calc(-2rem - 12px);
+    left: 0;
+    width: 44px;
+    height: 22px;
+    border-radius: 44px 44px 0 0;
+    background: var(--c);
+  }
+  .timeline strong {
+    font-size: 1.8rem;
+    color: var(--purple);
+    line-height: 1.1;
+  }
+  .vm {
+    background: var(--cream);
+    overflow: hidden;
+  }
+  :global(.vm-shape) {
+    position: absolute;
+    right: -5rem;
+    top: -6rem;
+  }
+  :global(.vm-img) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+  .steps {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    margin-block: 2rem;
+    color: var(--blue-text);
+  }
+  @media (min-width: 640px) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+  }
+  .step {
+    margin: 0;
+    color: var(--blue-text);
+  }
+  :global(.step-arrow) {
+    position: absolute;
+    width: 6rem;
+    left: calc(50% - 3rem);
+    bottom: -2.5rem;
+  }
+  @media (max-width: 639px) {
+    :global(.step-arrow) {
+      display: none;
+    }
+  }
+  :global(.exp-img) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+</style>

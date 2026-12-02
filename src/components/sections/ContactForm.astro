@@ -1,0 +1,324 @@
+---
+/**
+ * Modulo di candidatura/contatto.
+ * Endpoint configurabile con PUBLIC_FORM_ENDPOINT (es. Formspree, Netlify Forms, funzione serverless, CRM).
+ * Senza endpoint il modulo funziona in modalità dimostrativa e non invia dati.
+ */
+import { t } from '../../i18n/ui';
+import { routes, type Locale } from '../../i18n/config';
+import { fretail } from '../../data/brand';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const f = t(lang).contact.form;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const privacyLabel = f.privacy.replace('{privacy}', routes.privacy[lang]);
+---
+<form
+  class="form"
+  method="post"
+  action={endpoint || undefined}
+  novalidate
+  data-contact-form
+  data-endpoint={endpoint}
+  data-msg-required={f.required}
+  data-msg-email={f.invalidEmail}
+  data-msg-sending={f.sending}
+  data-msg-success={f.success}
+  data-msg-error={f.error.replace('{email}', fretail.email)}
+>
+  <div class="row">
+    <div class="field">
+      <label for="cf-name">{f.name} <span aria-hidden="true">*</span></label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required />
+      <p class="error" id="cf-name-err"></p>
+    </div>
+    <div class="field">
+      <label for="cf-email">{f.email} <span aria-hidden="true">*</span></label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+      <p class="error" id="cf-email-err"></p>
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="cf-phone">{f.phone}</label>
+      <input id="cf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+    </div>
+    <div class="field">
+      <label for="cf-city">{f.city}</label>
+      <input id="cf-city" name="city" type="text" autocomplete="address-level2" />
+    </div>
+  </div>
+
+  <fieldset class="field topics">
+    <legend>{f.topic}</legend>
+    <div class="topic-list">
+      {
+        f.topics.map((topic, i) => (
+          <label class="topic">
+            <input type="radio" name="topic" value={topic} checked={i === 0} />
+            <span>{topic}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for="cf-message">{f.message}</label>
+    <textarea id="cf-message" name="message" rows="5"></textarea>
+  </div>
+
+  <!-- honeypot anti-spam -->
+  <div class="hp" aria-hidden="true">
+    <label for="cf-company">Company</label>
+    <input id="cf-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="field check">
+    <input id="cf-privacy" name="privacy" type="checkbox" required />
+    <label for="cf-privacy"><Fragment set:html={privacyLabel} /> <span aria-hidden="true">*</span></label>
+    <p class="error" id="cf-privacy-err"></p>
+  </div>
+  <div class="field check">
+    <input id="cf-marketing" name="marketing" type="checkbox" />
+    <label for="cf-marketing">{f.marketing}</label>
+  </div>
+
+  <div class="actions">
+    <button class="btn" type="submit" data-magnetic>
+      <span data-submit-label>{f.submit}</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6-8-2z"></path></svg>
+    </button>
+    {!endpoint && <p class="demo">{f.demoNote}</p>}
+  </div>
+  <p class="status" role="status" aria-live="polite" data-form-status></p>
+</form>
+
+<style>
+  .form {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .row {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  label,
+  legend {
+    font-weight: 700;
+    color: var(--purple);
+  }
+  legend {
+    margin-bottom: 0.5rem;
+    padding: 0;
+  }
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  textarea {
+    width: 100%;
+    padding: 0.85rem 1.1rem;
+    border: 2px dashed var(--purple);
+    border-radius: 1rem;
+    background: var(--white);
+    font: inherit;
+    color: var(--ink);
+    transition:
+      border-color 0.25s,
+      box-shadow 0.25s,
+      border-style 0.25s;
+  }
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-style: solid;
+    border-color: var(--orange);
+    box-shadow: 0 0 0 4px rgb(241 90 36 / 0.18);
+  }
+  [aria-invalid='true'] {
+    border-color: var(--red) !important;
+    border-style: solid !important;
+  }
+  .error {
+    min-height: 1.2em;
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--red);
+  }
+  .topic-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .topic input {
+    position: absolute;
+    opacity: 0;
+  }
+  .topic span {
+    display: inline-block;
+    padding: 0.55em 1.1em;
+    border: 2px dashed var(--purple);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--purple);
+    cursor: pointer;
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      transform 0.35s var(--ease-bounce);
+  }
+  .topic:hover span {
+    transform: rotate(-3deg);
+  }
+  .topic input:checked + span {
+    background: var(--purple);
+    border-style: solid;
+    color: var(--white);
+  }
+  .topic input:focus-visible + span {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+  }
+  .check {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    column-gap: 0.75rem;
+  }
+  .check label {
+    font-weight: 400;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .check .error {
+    grid-column: 2;
+  }
+  .check input {
+    width: 1.3rem;
+    height: 1.3rem;
+    margin-top: 0.15rem;
+    accent-color: var(--purple);
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .demo {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--orange-text);
+  }
+  .status {
+    margin: 0;
+    font-weight: 700;
+    color: var(--purple);
+  }
+  .status.is-success {
+    padding: 1rem 1.25rem;
+    border-radius: 1rem;
+    background: #e9f3d8;
+    color: #3d5a12;
+    animation: pop 0.5s var(--ease-bounce);
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  function initForms() {
+    document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+      if (form.dataset.ready) return;
+      form.dataset.ready = 'true';
+      const d = form.dataset;
+      const status = form.querySelector<HTMLElement>('[data-form-status]')!;
+      const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      const setError = (input: HTMLInputElement, msg: string) => {
+        const err = form.querySelector<HTMLElement>(`#${input.id}-err`);
+        input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        if (err) {
+          err.textContent = msg;
+          if (msg) input.setAttribute('aria-describedby', err.id);
+        }
+      };
+      const validate = (input: HTMLInputElement) => {
+        if (input.type === 'checkbox') return setError(input, input.required && !input.checked ? d.msgRequired! : ''), input.checked || !input.required;
+        const v = input.value.trim();
+        let msg = '';
+        if (input.required && !v) msg = d.msgRequired!;
+        else if (input.type === 'email' && v && !emailRe.test(v)) msg = d.msgEmail!;
+        setError(input, msg);
+        return !msg;
+      };
+
+      const required = [...form.querySelectorAll<HTMLInputElement>('input[required]')];
+      required.forEach((i) => i.addEventListener(i.type === 'checkbox' ? 'change' : 'blur', () => validate(i)));
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const invalid = required.filter((i) => !validate(i));
+        if (invalid.length) {
+          invalid[0].focus();
+          invalid[0].animate(
+            [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }],
+            { duration: 320, iterations: 1 },
+          );
+          return;
+        }
+        const data = new FormData(form);
+        if (data.get('company')) return; // bot
+
+        const original = submitLabel.textContent;
+        button.disabled = true;
+        submitLabel.textContent = d.msgSending!;
+        status.className = 'status';
+        status.textContent = '';
+        try {
+          if (d.endpoint) {
+            const res = await fetch(d.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+            if (!res.ok) throw new Error(String(res.status));
+          } else {
+            await new Promise((r) => setTimeout(r, 700)); // modalità demo
+          }
+          form.reset();
+          status.className = 'status is-success';
+          status.textContent = d.msgSuccess!;
+        } catch {
+          status.textContent = d.msgError!;
+        } finally {
+          button.disabled = false;
+          submitLabel.textContent = original;
+        }
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', initForms);
+</script>

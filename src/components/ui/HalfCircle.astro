@@ -1,0 +1,36 @@
+---
+/**
+ * Il semicerchio ruotato è l'elemento grafico ricorrente della brochure
+ * (copertine di capitolo, palette colori, mosaico dello store).
+ * data-spin: ruota leggermente durante lo scroll.
+ */
+interface Props {
+  color?: string;
+  rotate?: number;
+  size?: string;
+  class?: string;
+  spin?: number;
+  style?: string;
+}
+const { color = 'var(--orange)', rotate = 0, size = '20rem', class: cls = '', spin, style = '' } = Astro.props;
+---
+<svg
+  class:list={['half', cls]}
+  viewBox="0 0 200 200"
+  aria-hidden="true"
+  focusable="false"
+  data-spin={spin}
+  style={`--size:${size};--rot:${rotate}deg;${style}`}
+>
+  <path d="M0 100 A100 100 0 0 0 200 100 Z" fill={color}></path>
+</svg>
+
+<style>
+  :where(.half) {
+    width: var(--size);
+    height: var(--size);
+    rotate: var(--rot);
+    pointer-events: none;
+    flex: none;
+  }
+</style>

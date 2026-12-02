@@ -1,0 +1,84 @@
+---
+/**
+ * Apertura di pagina nello stile delle copertine di capitolo della brochure:
+ * fondo pieno, numero grande, titolo viola e un semicerchio ruotato.
+ */
+import HalfCircle from '../ui/HalfCircle.astro';
+interface Props {
+  number: string;
+  title: string;
+  eyebrow: string;
+  lead: string;
+  bg: string;
+  shape: string;
+  rotate?: number;
+}
+const { number, title, eyebrow, lead, bg, shape, rotate = -20 } = Astro.props;
+---
+<section class="chapter" style={`--bg:${bg}`}>
+  <div class="container chapter-inner">
+    <div class="chapter-text">
+      <p class="num" data-reveal aria-hidden="true">{number}.</p>
+      <h1 data-split>{title}</h1>
+      <p class="eyebrow" data-reveal><strong>{eyebrow}</strong> — {lead}</p>
+      <slot />
+    </div>
+    <div class="chapter-shape" data-parallax="-0.15">
+      <HalfCircle color={shape} rotate={rotate} size="min(42vw, 30rem)" spin={70} class="chapter-half" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .chapter {
+    position: relative;
+    min-height: min(88vh, 860px);
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--header-h) + 3rem) 4rem;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .chapter-inner {
+    position: relative;
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+  }
+  @media (min-width: 800px) {
+    .chapter-inner {
+      grid-template-columns: 1.3fr 1fr;
+    }
+  }
+  .num {
+    margin: 0;
+    font-size: clamp(3.5rem, 2.5rem + 5vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--purple);
+    letter-spacing: -0.04em;
+  }
+  h1 {
+    margin-bottom: 0.4em;
+  }
+  .eyebrow {
+    max-width: 36ch;
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.6rem);
+    color: var(--purple);
+  }
+  .chapter-shape {
+    display: flex;
+    justify-content: center;
+  }
+  @media (max-width: 799px) {
+    .chapter-shape {
+      position: absolute;
+      right: -25%;
+      bottom: -30%;
+      opacity: 0.9;
+    }
+    :global(.chapter-half) {
+      --size: 70vw !important;
+    }
+  }
+</style>

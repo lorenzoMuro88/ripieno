@@ -1,0 +1,31 @@
+---
+/** Il piccolo mosaico di semicerchi che compare negli angoli di ogni pagina della brochure. */
+interface Props {
+  variant?: 'a' | 'b';
+  class?: string;
+}
+const { variant = 'a', class: cls = '' } = Astro.props;
+---
+{
+  variant === 'a' ? (
+    <svg class:list={['mark', cls]} viewBox="0 0 128 64" aria-hidden="true" focusable="false">
+      <path d="M0 0 A32 32 0 0 0 64 0 Z" fill="var(--purple)" />
+      <path d="M0 64 A32 32 0 0 1 64 64 Z" fill="var(--yellow)" />
+      <path d="M64 0 A32 32 0 0 1 64 64 Z" fill="var(--olive)" />
+      <path d="M128 0 A32 32 0 0 0 128 64 Z" fill="var(--red)" />
+    </svg>
+  ) : (
+    <svg class:list={['mark', cls]} viewBox="0 0 128 64" aria-hidden="true" focusable="false">
+      <path d="M32 0 A32 32 0 0 0 32 64 Z" fill="var(--orange)" />
+      <path d="M64 0 A32 32 0 0 0 64 64 Z" fill="var(--blue)" />
+      <path d="M64 0 A32 32 0 0 0 128 0 Z" fill="var(--pink)" />
+      <path d="M64 64 A32 32 0 0 1 128 64 Z" fill="var(--brown)" />
+    </svg>
+  )
+}
+<style>
+  .mark {
+    width: 128px;
+    height: 64px;
+  }
+</style>

@@ -1,0 +1,198 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChapterHero from '../sections/ChapterHero.astro';
+import MenuCard from '../sections/MenuCard.astro';
+import UniqueFeatures from '../sections/UniqueFeatures.astro';
+import CtaBand from '../sections/CtaBand.astro';
+import DashedArrow from '../ui/DashedArrow.astro';
+import { t } from '../../i18n/ui';
+import { routes, type Locale } from '../../i18n/config';
+import { menu } from '../../data/menu';
+import ingredients from '../../assets/img/ripieni-ingredients.jpg';
+import savory1 from '../../assets/img/menu-savory-1.jpg';
+import sweet from '../../assets/img/menu-sweet.jpg';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+const m = ui.menu;
+const savory = menu.filter((i) => i.kind === 'savory');
+const sweets = menu.filter((i) => i.kind === 'sweet');
+const qColors = ['var(--olive-text)', 'var(--orange-text)', 'var(--blue-text)', 'var(--purple)'];
+
+const site = Astro.site!;
+const menuLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  name: `RIPIENO – ${m.h1}`,
+  inLanguage: lang,
+  url: new URL(routes.menu[lang], site).href,
+  hasMenuSection: [
+    { name: m.savoryTitle, items: savory },
+    { name: m.sweetTitle, items: sweets },
+  ].map((sec) => ({
+    '@type': 'MenuSection',
+    name: sec.name,
+    hasMenuItem: sec.items.map((i) => ({
+      '@type': 'MenuItem',
+      name: `${i.name} RIPIENO`,
+      description: i.description[lang],
+      ...(i.tags?.includes('vegetarian') ? { suitableForDiet: 'https://schema.org/VegetarianDiet' } : {}),
+    })),
+  })),
+};
+---
+<BaseLayout
+  lang={lang}
+  routeKey="menu"
+  title={ui.meta.menu.title}
+  description={ui.meta.menu.description}
+  jsonLd={[menuLd]}
+  breadcrumb={[{ name: 'Home', url: routes.home[lang] }, { name: ui.nav.menu, url: routes.menu[lang] }]}
+>
+  <ChapterHero number="02" title={m.h1} eyebrow={m.chapter} lead={m.chapterLead} bg="var(--yellow)" shape="var(--orange)" rotate={-60} />
+
+  <section class="section quality">
+    <div class="container">
+      <p class="lead q-intro" data-reveal set:html={m.intro} />
+      <div class="q-grid">
+        <ul class="q-list" role="list">
+          {m.qualities.slice(0, 2).map((q, i) => (
+            <li data-reveal="left" style={`--c:${qColors[i]}`}><h3>{q.title}</h3><p>{q.text}</p></li>
+          ))}
+        </ul>
+        <div class="q-media">
+          <DashedArrow variant="curve" color="var(--brown)" class="q-arrow q-arrow--l" />
+          <Image src={ingredients} alt={m.ingredientsAlt} widths={[480, 720, 1000]} sizes="(min-width: 1000px) 40vw, 100vw" class="q-img" data-reveal="scale" />
+          <DashedArrow variant="curve" color="var(--brown)" flip class="q-arrow q-arrow--r" />
+        </div>
+        <ul class="q-list q-list--r" role="list">
+          {m.qualities.slice(2).map((q, i) => (
+            <li data-reveal="right" style={`--c:${qColors[i + 2]}`}><h3>{q.title}</h3><p>{q.text}</p></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section menu-sec" aria-labelledby="savory-title">
+    <div class="container">
+      <div class="menu-head">
+        <h2 id="savory-title" data-reveal>{m.savoryTitle}</h2>
+        <Image src={savory1} alt={m.savoryAlt} widths={[300, 500]} sizes="220px" class="menu-head-img torn--zig" data-reveal="scale" />
+      </div>
+      <div class="menu-grid">
+        {savory.map((item, i) => <MenuCard item={item} lang={lang} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section menu-sec menu-sec--sweet" aria-labelledby="sweet-title">
+    <div class="container">
+      <div class="menu-head">
+        <h2 id="sweet-title" data-reveal>{m.sweetTitle}</h2>
+        <Image src={sweet} alt={m.sweetAlt} widths={[300, 500]} sizes="220px" class="menu-head-img torn--zig" data-reveal="scale" />
+      </div>
+      <div class="menu-grid">
+        {sweets.map((item, i) => <MenuCard item={item} lang={lang} index={i + 3} />)}
+      </div>
+      <p class="allergens">{m.allergensNote}</p>
+    </div>
+  </section>
+
+  <UniqueFeatures lang={lang} title={m.uniqueTitle} />
+
+  <CtaBand title={ui.home.storesTitle} text={ui.home.storesLead} href={routes.stores[lang]} label={ui.cta.findStore} />
+</BaseLayout>
+
+<style>
+  .q-intro {
+    max-width: 60ch;
+    margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+    text-align: center;
+  }
+  .q-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 1000px) {
+    .q-grid {
+      grid-template-columns: 1fr 1.2fr 1fr;
+    }
+    .q-list--r {
+      text-align: right;
+    }
+  }
+  .q-list {
+    display: grid;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .q-list h3 {
+    color: var(--c);
+    margin-bottom: 0.3em;
+  }
+  .q-list p {
+    margin: 0;
+  }
+  .q-media {
+    position: relative;
+  }
+  :global(.q-img) {
+    width: 100%;
+    clip-path: polygon(16% 0, 64% 0, 64% 8%, 100% 6%, 100% 60%, 90% 100%, 10% 100%, 0 52%, 6% 20%);
+  }
+  :global(.q-arrow) {
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    :global(.q-arrow) {
+      display: block;
+      position: absolute;
+      width: 7rem;
+      top: 30%;
+      z-index: 1;
+    }
+    :global(.q-arrow--l) {
+      left: -5rem;
+    }
+    :global(.q-arrow--r) {
+      right: -5rem;
+      top: 60%;
+    }
+  }
+  .menu-sec {
+    background: var(--cream);
+  }
+  .menu-sec--sweet {
+    background: #fff0dc;
+  }
+  .menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  :global(.menu-head-img) {
+    width: clamp(120px, 18vw, 220px);
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 1.25rem;
+  }
+  .allergens {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+</style>

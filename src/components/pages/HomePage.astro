@@ -1,0 +1,286 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Logo from '../ui/Logo.astro';
+import Payoff from '../ui/Payoff.astro';
+import HalfCircle from '../ui/HalfCircle.astro';
+import DashedArrow from '../ui/DashedArrow.astro';
+import Marquee from '../sections/Marquee.astro';
+import MenuCard from '../sections/MenuCard.astro';
+import UniqueFeatures from '../sections/UniqueFeatures.astro';
+import CtaBand from '../sections/CtaBand.astro';
+import { t } from '../../i18n/ui';
+import { routes, type Locale } from '../../i18n/config';
+import { menu } from '../../data/menu';
+import hero from '../../assets/img/hero-raviolo-hand.jpg';
+import ingredients from '../../assets/img/ripieni-ingredients.jpg';
+import storeRender from '../../assets/img/store-render.jpg';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+const h = ui.home;
+---
+<BaseLayout lang={lang} routeKey="home" title={ui.meta.home.title} description={ui.meta.home.description} headerTone="on-yellow">
+  <section class="hero">
+    <HalfCircle class="hero-s1" color="var(--orange)" rotate={-28} size="clamp(10rem, 22vw, 20rem)" spin={60} />
+    <HalfCircle class="hero-s2" color="var(--purple)" rotate={140} size="clamp(5rem, 9vw, 8rem)" spin={-80} />
+    <div class="hero-media" data-hero-float>
+      <Image src={hero} alt={h.heroImgAlt} widths={[640, 960, 1400, 2000]} sizes="(min-width: 900px) 60vw, 100vw" loading="eager" fetchpriority="high" class="hero-img" />
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-brand">
+        <Logo animate class="hero-logo" />
+        <Payoff class="hero-payoff" />
+      </div>
+      <h1 class="hero-title" data-reveal>{h.heroTitle}</h1>
+      <p class="hero-lead" data-reveal>{h.heroLead}</p>
+      <div class="hero-ctas" data-reveal>
+        <a class="btn" href={routes.menu[lang]} data-magnetic>
+          {ui.cta.discoverMenu}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a class="btn btn--white" href={routes.franchising[lang]}>{ui.cta.becomePartner}</a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  </section>
+
+  <Marquee items={h.marquee} />
+
+  <section class="section intro">
+    <div class="container grid-2">
+      <div>
+        <p class="kicker" data-reveal>{h.introKicker}</p>
+        <h2 data-reveal>{h.introTitle}</h2>
+        <p class="lead" data-reveal>{h.introText}</p>
+        <a class="link-arrow" href={routes.about[lang]} data-reveal>{ui.cta.readStory} →</a>
+      </div>
+      <div class="intro-media">
+        <DashedArrow variant="loop" class="intro-arrow" color="var(--brown)" />
+        <Image src={ingredients} alt={ui.menu.ingredientsAlt} widths={[480, 720, 1000]} sizes="(min-width: 900px) 45vw, 100vw" class="intro-img torn" data-reveal="scale" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section menu-preview">
+    <div class="container">
+      <div class="mp-head">
+        <h2 data-reveal>{h.menuTitle}</h2>
+        <p class="lead" data-reveal>{h.menuLead}</p>
+      </div>
+      <div class="mp-grid">
+        {menu.filter((m) => m.kind === 'savory').map((item, i) => <a href={`${routes.menu[lang]}#${item.id}`} class="mp-link" aria-label={`${item.name} RIPIENO`} data-reveal="stagger-item"><MenuCard item={item} lang={lang} index={i} compact reveal={false} /></a>)}
+      </div>
+      <p class="mp-cta" data-reveal><a class="btn" href={routes.menu[lang]}>{ui.cta.discoverMenu}</a></p>
+    </div>
+  </section>
+
+  <UniqueFeatures lang={lang} title={h.uniqueTitle} />
+
+  <section class="section stores-teaser">
+    <div class="container grid-2 grid-2--rev">
+      <Image src={storeRender} alt={ui.stores.renderAlt} widths={[640, 960, 1400]} sizes="(min-width: 900px) 55vw, 100vw" class="st-img" data-reveal="scale" />
+      <div>
+        <h2 data-reveal>{h.storesTitle}</h2>
+        <p class="lead" data-reveal>{h.storesLead}</p>
+        <ul class="chips" data-reveal>
+          {ui.franchising.channels.map((c) => <li class="chip">{c}</li>)}
+        </ul>
+        <p data-reveal style="margin-top:2rem"><a class="btn" href={routes.stores[lang]} data-magnetic>{ui.cta.findStore}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand kicker={h.franchiseKicker} title={h.franchiseTitle} text={h.franchiseText} href={routes.franchising[lang]} label={ui.cta.becomePartner} />
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--header-h) + 2rem) 5rem;
+    background: var(--yellow);
+    overflow: hidden;
+  }
+  .hero-media {
+    position: absolute;
+    right: -4vw;
+    bottom: 0;
+    width: min(62vw, 1100px);
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    transform-style: preserve-3d;
+  }
+  :global(.hero-img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 40% 50%;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-brand {
+    position: relative;
+    width: min(560px, 80vw);
+    color: var(--white);
+  }
+  :global(.hero-logo) {
+    filter: drop-shadow(0 6px 0 rgb(98 0 95 / 0.15));
+  }
+  :global(.hero-payoff) {
+    display: block !important;
+    width: 58% !important;
+    margin: -1.5% 0 0 40%;
+    color: var(--white);
+    rotate: -5deg;
+    animation: payoff-in 1s 1s var(--ease-bounce) both;
+  }
+  @keyframes payoff-in {
+    from {
+      opacity: 0;
+      transform: scale(0.4) rotate(-20deg);
+    }
+  }
+  .hero-title {
+    max-width: 14ch;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(2.2rem, 1.6rem + 3vw, 4.5rem);
+  }
+  .hero-lead {
+    max-width: 38ch;
+    font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+    color: var(--purple);
+  }
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  :global(.hero-s1) {
+    position: absolute;
+    left: 38%;
+    bottom: -6rem;
+  }
+  :global(.hero-s2) {
+    position: absolute;
+    left: 46%;
+    top: 14%;
+  }
+  .scroll-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    width: 26px;
+    height: 42px;
+    border: 2px dashed var(--purple);
+    border-radius: 20px;
+    translate: -50% 0;
+  }
+  .scroll-hint span {
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--purple);
+    translate: -50% 0;
+    animation: hint 1.8s infinite var(--ease-out);
+  }
+  @keyframes hint {
+    to {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+  }
+  @media (max-width: 899px) {
+    .hero {
+      flex-direction: column;
+      align-items: stretch;
+      padding-bottom: 0;
+    }
+    .hero-media {
+      position: relative;
+      right: auto;
+      order: 2;
+      width: 100%;
+      height: 46vh;
+      margin-top: 2rem;
+    }
+    :global(.hero-img) {
+      mask-image: linear-gradient(180deg, transparent 0%, #000 25%);
+    }
+    .hero-brand {
+      width: min(340px, 82vw);
+    }
+    .scroll-hint {
+      display: none;
+    }
+  }
+
+  .intro-media {
+    position: relative;
+  }
+  :global(.intro-img) {
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+  }
+  :global(.intro-arrow) {
+    position: absolute;
+    width: 9rem;
+    left: -7rem;
+    top: -3rem;
+    z-index: 1;
+  }
+  @media (max-width: 899px) {
+    :global(.intro-arrow) {
+      display: none;
+    }
+  }
+
+  .menu-preview {
+    background: var(--cream);
+  }
+  .mp-head {
+    max-width: 640px;
+    margin-bottom: 2.5rem;
+  }
+  .mp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  @media (min-width: 800px) {
+    .mp-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .mp-link {
+    text-decoration: none;
+    color: inherit;
+    border-radius: 1.5rem;
+  }
+  .mp-cta {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+
+  :global(.st-img) {
+    width: 100%;
+    border-radius: 1.75rem;
+  }
+  .stores-teaser .chips {
+    margin-top: 1rem;
+  }
+</style>

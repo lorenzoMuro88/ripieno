@@ -1,0 +1,186 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChapterHero from '../sections/ChapterHero.astro';
+import StoreMap from '../sections/StoreMap.astro';
+import CtaBand from '../sections/CtaBand.astro';
+import DashedArrow from '../ui/DashedArrow.astro';
+import { t } from '../../i18n/ui';
+import { routes, type Locale } from '../../i18n/config';
+import { stores } from '../../data/stores';
+import plan from '../../assets/img/corner-plan.jpg';
+import render from '../../assets/img/store-render.jpg';
+import wood from '../../assets/img/design-wood-boards.jpg';
+import marble from '../../assets/img/design-carrara-marble.jpg';
+import tilesRed from '../../assets/img/design-tiles-red.jpg';
+import tilesGreen from '../../assets/img/design-tiles-green.jpg';
+import tilesPeach from '../../assets/img/design-tiles-peach.jpg';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+const s = ui.stores;
+const site = Astro.site!;
+
+// Dati strutturati solo per store reali (mai per i placeholder dimostrativi).
+const storesLd = stores
+  .filter((st) => !st.placeholder)
+  .map((st) => ({
+    '@context': 'https://schema.org',
+    '@type': 'FastFoodRestaurant',
+    name: st.name,
+    servesCuisine: 'Italian',
+    address: st.address,
+    geo: { '@type': 'GeoCoordinates', latitude: st.lat, longitude: st.lng },
+    url: new URL(`${routes.stores[lang]}#${st.id}`, site).href,
+    parentOrganization: { '@id': new URL('/#organization', site).href },
+  }));
+---
+<BaseLayout
+  lang={lang}
+  routeKey="stores"
+  title={ui.meta.stores.title}
+  description={ui.meta.stores.description}
+  jsonLd={storesLd}
+  breadcrumb={[{ name: 'Home', url: routes.home[lang] }, { name: ui.nav.stores, url: routes.stores[lang] }]}
+>
+  <ChapterHero number="03" title={s.h1} eyebrow={s.chapter} lead={s.chapterLead} bg="var(--blue)" shape="var(--yellow)" rotate={-20} />
+
+  <section class="section">
+    <div class="container">
+      <p class="lead map-lead" data-reveal>{s.lead}</p>
+      <StoreMap lang={lang} />
+    </div>
+  </section>
+
+  <section class="section corner">
+    <div class="container grid-2">
+      <div>
+        <h2 data-reveal>{s.cornerTitle}</h2>
+        <p class="lead" data-reveal set:html={s.cornerText} />
+        <ol class="areas" role="list">
+          {s.cornerAreas.map((area, i) => (
+            <li data-reveal="stagger-item">
+              <span class="area-num" aria-hidden="true">{i + 1}</span>
+              <p><strong>{area.title}</strong> {area.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <Image src={plan} alt={s.cornerPlanAlt} widths={[640, 1000, 1399]} sizes="(min-width: 900px) 50vw, 100vw" class="plan" data-reveal="scale" />
+    </div>
+  </section>
+
+  <section class="section design">
+    <div class="container">
+      <h2 data-reveal>{s.designTitle}</h2>
+      <p class="lead" data-reveal>{s.designLead}</p>
+      <div class="design-grid">
+        <figure data-reveal="stagger-item">
+          <p set:html={s.design[0].text} />
+          <DashedArrow variant="down" color="var(--orange)" class="d-arrow" />
+          <Image src={wood} alt={s.design[0].alt} widths={[400, 524]} sizes="(min-width: 900px) 25vw, 100vw" class="d-img" />
+        </figure>
+        <figure data-reveal="stagger-item">
+          <p set:html={s.design[1].text} />
+          <DashedArrow variant="down" color="var(--orange)" class="d-arrow" />
+          <Image src={marble} alt={s.design[1].alt} widths={[400, 564]} sizes="(min-width: 900px) 25vw, 100vw" class="d-img" />
+        </figure>
+        <figure data-reveal="stagger-item" class="tiles-fig">
+          <p set:html={s.design[2].text} />
+          <DashedArrow variant="down" color="var(--orange)" class="d-arrow" />
+          <div class="tiles" role="img" aria-label={s.design[2].alt}>
+            <Image src={tilesRed} alt="" widths={[188]} sizes="120px" class="d-img" />
+            <Image src={tilesGreen} alt="" widths={[257]} sizes="120px" class="d-img" />
+            <Image src={tilesPeach} alt="" widths={[235]} sizes="120px" class="d-img" />
+          </div>
+        </figure>
+      </div>
+      <Image src={render} alt={s.renderAlt} widths={[800, 1400, 2000]} sizes="(min-width: 1240px) 1240px, 100vw" class="render" data-reveal="scale" />
+    </div>
+  </section>
+
+  <CtaBand kicker={ui.home.franchiseKicker} title={ui.home.franchiseTitle} text={ui.home.franchiseText} href={routes.franchising[lang]} label={ui.cta.becomePartner} />
+</BaseLayout>
+
+<style>
+  .map-lead {
+    max-width: 60ch;
+    margin-bottom: 1.5rem;
+  }
+  .corner {
+    background: var(--cream);
+  }
+  .areas {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .areas li {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px dashed var(--blue);
+  }
+  .areas p {
+    margin: 0;
+  }
+  .area-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--blue-text);
+  }
+  :global(.plan) {
+    width: 100%;
+    border-radius: 1rem;
+    background: var(--white);
+    mix-blend-mode: multiply;
+  }
+  .design-grid {
+    display: grid;
+    gap: 2rem;
+    margin-block: 2.5rem 3rem;
+  }
+  @media (min-width: 900px) {
+    .design-grid {
+      grid-template-columns: 1fr 1fr 1.4fr;
+      align-items: end;
+    }
+  }
+  figure {
+    margin: 0;
+  }
+  :global(.d-arrow) {
+    width: 2.5rem;
+    margin: 0 0 0.75rem 1rem;
+  }
+  :global(.d-img) {
+    width: 100%;
+    aspect-ratio: 4 / 3.4;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+  }
+  figure:hover :global(.d-img) {
+    transform: scale(1.03);
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: hidden;
+  }
+  .tiles :global(.d-img) {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 230px;
+  }
+  :global(.render) {
+    width: 100%;
+    border-radius: 1.75rem;
+  }
+</style>

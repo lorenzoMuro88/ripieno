@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Raviolo from '../components/ui/Raviolo.astro';
+import { ui } from '../i18n/ui';
+// La 404 è unica per tutte le lingue: mostra IT e EN.
+const it = ui.it;
+const en = ui.en;
+---
+<BaseLayout lang="it" title={it.meta.notFound.title} description={it.meta.notFound.description} noindex headerTone="on-yellow">
+  <section class="nf">
+    <div class="container nf-inner">
+      <div class="nf-r" aria-hidden="true"><Raviolo color="var(--purple)" /></div>
+      <h1>{it.notFound.title}</h1>
+      <p>{it.notFound.text}</p>
+      <p lang="en" class="en">{en.notFound.title} {en.notFound.text}</p>
+      <p><a class="btn" href="/">{it.notFound.back}</a> <a class="btn btn--white" href="/en/" lang="en">{en.notFound.back}</a></p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .nf {
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding-block: calc(var(--header-h) + 2rem) 4rem;
+    background: var(--yellow);
+    text-align: center;
+  }
+  .nf-inner {
+    max-width: 720px;
+  }
+  .nf-r {
+    width: min(260px, 60vw);
+    margin: 0 auto 2rem;
+    animation: wobble 2.4s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    50% {
+      transform: rotate(-8deg) translateY(-10px);
+    }
+  }
+  .en {
+    opacity: 0.75;
+  }
+  .nf .btn {
+    margin: 0.25rem;
+  }
+</style>

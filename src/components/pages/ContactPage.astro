@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactForm from '../sections/ContactForm.astro';
+import HalfCircle from '../ui/HalfCircle.astro';
+import Logo from '../ui/Logo.astro';
+import { t } from '../../i18n/ui';
+import { routes, type Locale } from '../../i18n/config';
+import { company, fretail } from '../../data/brand';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const ui = t(lang);
+const c = ui.contact;
+---
+<BaseLayout
+  lang={lang}
+  routeKey="contact"
+  title={ui.meta.contact.title}
+  description={ui.meta.contact.description}
+  breadcrumb={[{ name: 'Home', url: routes.home[lang] }, { name: ui.nav.contact, url: routes.contact[lang] }]}
+>
+  <section class="c-hero">
+    <HalfCircle class="c-s1" color="var(--red)" rotate={-40} size="clamp(12rem, 26vw, 24rem)" spin={60} />
+    <div class="container">
+      <p class="num" aria-hidden="true" data-reveal>08.</p>
+      <h1 data-split>{c.h1}</h1>
+      <p class="lead c-lead" data-reveal><strong>{c.lead}</strong></p>
+      <p class="c-text" data-reveal set:html={c.text} />
+    </div>
+  </section>
+
+  <section class="section" id="form">
+    <div class="container c-grid">
+      <div class="c-form" data-reveal>
+        <h2>{c.formTitle}</h2>
+        <ContactForm lang={lang} />
+      </div>
+      <aside class="c-info">
+        <div class="card-info" data-reveal="right">
+          <p class="fretail-logo" aria-hidden="true">FRetail</p>
+          <h2 class="info-title">{c.fretailTitle}</h2>
+          <address>
+            <strong>{fretail.name}</strong><br />
+            {fretail.street}<br />
+            {fretail.city}
+          </address>
+          <ul class="info-links" role="list">
+            <li><a href={fretail.phoneHref}>{fretail.phone}</a></li>
+            <li><a href={`mailto:${fretail.email}`}>{fretail.email}</a></li>
+            <li><a href={fretail.web} target="_blank" rel="noopener">efferetail.it</a></li>
+          </ul>
+        </div>
+        <div class="card-info card-info--purple" data-reveal="right">
+          <div class="info-logo"><Logo /></div>
+          <h2 class="info-title">{c.companyTitle}</h2>
+          <address>
+            <strong>{company.legalName}</strong><br />
+            {ui.footer.vat} {company.vat}<br />
+            {ui.footer.office}: {company.office}
+          </address>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .c-hero {
+    position: relative;
+    padding-block: calc(var(--header-h) + 4rem) clamp(3rem, 6vw, 5rem);
+    background: var(--olive);
+    overflow: hidden;
+  }
+  :global(.c-s1) {
+    position: absolute;
+    right: -4rem;
+    bottom: -6rem;
+  }
+  .num {
+    margin: 0;
+    font-size: clamp(3.5rem, 2.5rem + 5vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--purple);
+  }
+  .c-lead {
+    color: var(--purple);
+  }
+  .c-text {
+    max-width: 62ch;
+    color: var(--ink);
+  }
+  .c-grid {
+    display: grid;
+    gap: 3rem;
+  }
+  @media (min-width: 960px) {
+    .c-grid {
+      grid-template-columns: 1.5fr 1fr;
+      align-items: start;
+    }
+    .c-info {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+    }
+  }
+  .c-info {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .card-info {
+    padding: 1.75rem;
+    border-radius: 1.5rem;
+    background: var(--cream);
+  }
+  .card-info--purple {
+    background: var(--purple);
+    color: var(--cream);
+  }
+  .card-info--purple .info-title {
+    color: var(--yellow);
+  }
+  .fretail-logo {
+    margin: 0 0 1rem;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .info-logo {
+    width: 150px;
+    margin-bottom: 1rem;
+    color: var(--yellow);
+  }
+  .info-title {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  address {
+    font-style: normal;
+  }
+  .info-links {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .info-links a {
+    font-weight: 700;
+    color: var(--purple);
+  }
+</style>

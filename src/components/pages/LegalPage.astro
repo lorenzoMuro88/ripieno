@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n/ui';
+import type { Locale } from '../../i18n/config';
+
+interface Props {
+  lang: Locale;
+  kind: 'privacy' | 'cookie';
+}
+const { lang, kind } = Astro.props;
+const ui = t(lang);
+const meta = ui.meta[kind];
+---
+<!-- TODO: inserire i testi legali definitivi (forniti dal cliente / DPO) e rimuovere noindex. -->
+<BaseLayout lang={lang} routeKey={kind} title={meta.title} description={meta.description} noindex>
+  <section class="section legal">
+    <div class="container">
+      <h1>{meta.title}</h1>
+      <p class="kicker">{ui.legal.placeholderTitle}</p>
+      <p>{ui.legal.placeholderText}</p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .legal {
+    padding-top: calc(var(--header-h) + 4rem);
+    min-height: 70vh;
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+/**
+ * Logotipo vettoriale estratto dalla brochure. Ogni lettera è un <path>
+ * separato con classe .logo-letter, così può essere animata singolarmente.
+ */
+import raw from '../../assets/brand/logo.svg?raw';
+interface Props {
+  class?: string;
+  title?: string;
+  animate?: boolean;
+}
+const { class: cls = '', title = 'RIPIENO', animate = false } = Astro.props;
+// Nel file i path sono in ordine I,P,I,E,N,O,R: riordino per avere R per prima (utile allo stagger).
+const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1];
+const paths = [...raw.matchAll(/<path d="([^"]+)"\/>/g)].map((m) => m[1]);
+const ordered = [paths[6], ...paths.slice(0, 6)];
+---
+<svg
+  class:list={['logo', cls]}
+  viewBox={viewBox}
+  fill="currentColor"
+  role="img"
+  aria-label={title}
+  data-logo-animate={animate ? '' : undefined}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  {ordered.map((d) => <path class="logo-letter" d={d} />)}
+</svg>
+
+<style>
+  :where(.logo) {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .logo-letter {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+</style>

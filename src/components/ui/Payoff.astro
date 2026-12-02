@@ -1,0 +1,25 @@
+---
+import raw from '../../assets/brand/payoff.svg?raw';
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+const svg = raw.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+---
+<span class:list={['payoff', cls]}>
+  <Fragment set:html={svg} />
+  <span class="visually-hidden">*pasta alla mano</span>
+</span>
+
+<style>
+  .payoff {
+    display: inline-block;
+    color: var(--white);
+    width: 100%;
+  }
+  .payoff :global(svg) {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+</style>

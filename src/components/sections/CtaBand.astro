@@ -1,0 +1,91 @@
+---
+import HalfCircle from '../ui/HalfCircle.astro';
+import DashedArrow from '../ui/DashedArrow.astro';
+interface Props {
+  kicker?: string;
+  title: string;
+  text?: string;
+  href: string;
+  label: string;
+  tone?: 'purple' | 'yellow';
+}
+const { kicker, title, text, href, label, tone = 'purple' } = Astro.props;
+---
+<section class:list={['cta', `cta--${tone}`]}>
+  <HalfCircle class="cta-s1" color={tone === 'purple' ? 'var(--yellow)' : 'var(--orange)'} rotate={-35} size="clamp(14rem,30vw,26rem)" spin={90} />
+  <HalfCircle class="cta-s2" color={tone === 'purple' ? 'var(--pink)' : 'var(--purple)'} rotate={120} size="clamp(6rem,12vw,10rem)" spin={-90} />
+  <div class="container cta-inner">
+    {kicker && <p class="cta-kicker" data-reveal>{kicker}</p>}
+    <h2 data-reveal>{title}</h2>
+    {text && <p class="cta-text" data-reveal>{text}</p>}
+    <div class="cta-action" data-reveal>
+      <DashedArrow variant="loop" color="currentColor" class="cta-arrow" />
+      <a class:list={['btn', tone === 'purple' ? 'btn--yellow' : '']} href={href} data-magnetic>
+        {label}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(5rem, 10vw, 8rem);
+    text-align: center;
+  }
+  .cta--purple {
+    background: var(--purple);
+    color: var(--cream);
+  }
+  .cta--purple h2 {
+    color: var(--yellow);
+  }
+  .cta--yellow {
+    background: var(--yellow);
+    color: var(--purple);
+  }
+  .cta-inner {
+    position: relative;
+    max-width: 900px;
+  }
+  .cta-kicker {
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+  }
+  .cta-text {
+    max-width: 52ch;
+    margin-inline: auto;
+    font-size: 1.15rem;
+  }
+  .cta-action {
+    position: relative;
+    display: inline-flex;
+    margin-top: 1.5rem;
+  }
+  :global(.cta-arrow) {
+    position: absolute;
+    right: 100%;
+    top: -2.5rem;
+    width: clamp(6rem, 14vw, 10rem);
+    margin-right: 0.5rem;
+  }
+  :global(.cta-s1) {
+    position: absolute;
+    left: -6rem;
+    bottom: -9rem;
+  }
+  :global(.cta-s2) {
+    position: absolute;
+    right: 8%;
+    top: 12%;
+  }
+  @media (max-width: 700px) {
+    :global(.cta-arrow) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,402 @@
+---
+/**
+ * Mappa store: Leaflet + tile OpenStreetMap caricati solo quando la mappa entra in viewport.
+ * Al clic su un pin (o su una voce dell'elenco) si apre la scheda con foto e descrizione.
+ * L'elenco HTML è sempre presente: funziona senza JS, è indicizzabile e accessibile da tastiera.
+ */
+import { getImage } from 'astro:assets';
+import { stores, hasPlaceholderStores } from '../../data/stores';
+import { t } from '../../i18n/ui';
+import type { Locale } from '../../i18n/config';
+
+interface Props {
+  lang: Locale;
+  compact?: boolean;
+}
+const { lang, compact = false } = Astro.props;
+const ui = t(lang);
+const channelLabel = {
+  mall: { it: 'Centro commerciale', en: 'Shopping mall' },
+  department: { it: 'Department store', en: 'Department store' },
+  travel: { it: 'Travel retail', en: 'Travel retail' },
+  event: { it: 'Evento', en: 'Event' },
+};
+const channelColor = { mall: '#62005f', department: '#f15a24', travel: '#5184c2', event: '#9a963f' };
+
+const data = await Promise.all(
+  stores.map(async (s) => {
+    const img = await getImage({ src: s.image, width: 720, height: 450, fit: 'cover', format: 'webp' });
+    return {
+      id: s.id,
+      name: s.name,
+      city: s.city,
+      address: s.address,
+      lat: s.lat,
+      lng: s.lng,
+      status: s.status,
+      statusLabel: s.status === 'open' ? ui.stores.open : ui.stores.comingSoon,
+      channel: channelLabel[s.channel][lang],
+      color: channelColor[s.channel],
+      description: s.description[lang],
+      hours: s.hours?.[lang] ?? null,
+      img: img.src,
+      imgAlt: s.imageAlt[lang],
+      placeholder: s.placeholder,
+      directions: `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`,
+    };
+  }),
+);
+---
+<div class:list={['stores', { 'stores--compact': compact }]} data-store-map data-lang={lang}>
+  {
+    hasPlaceholderStores && (
+      <p class="preview" role="note">
+        <span class="badge">{ui.stores.previewBadge}</span> {ui.stores.previewNote}
+      </p>
+    )
+  }
+  <div class="stores-grid">
+    <div class="map-wrap">
+      <div class="map" data-map role="region" aria-label={ui.stores.mapLabel}>
+        <p class="map-loading">{ui.stores.loadingMap}</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 class="list-title">{ui.stores.listTitle}</h3>
+      <ul class="list" role="list">
+        {
+          data.map((s) => (
+            <li>
+              <button type="button" class="list-item" data-store-id={s.id} aria-controls="store-detail" style={`--c:${s.color}`}>
+                <span class="dot" aria-hidden="true" />
+                <span class="li-text">
+                  <strong>{s.city}</strong>
+                  <span>{s.channel}</span>
+                </span>
+                <span class:list={['status', `status--${s.status}`]}>{s.statusLabel}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+
+      <article class="detail" id="store-detail" data-detail hidden aria-live="polite">
+        <button type="button" class="detail-close" data-detail-close aria-label={ui.a11y.close}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
+        </button>
+        <div class="detail-media">
+          <img data-d="img" alt="" width="720" height="450" loading="lazy" decoding="async" />
+          <span class="detail-badge" data-d="badge">{ui.stores.previewBadge}</span>
+        </div>
+        <div class="detail-body">
+          <p class="detail-meta"><span data-d="channel"></span> · <span data-d="status"></span></p>
+          <h3 data-d="name"></h3>
+          <p data-d="description"></p>
+          <p class="detail-address" data-d="address"></p>
+          <p class="detail-hours" data-d="hours-wrap"><strong>{ui.stores.hours}:</strong> <span data-d="hours"></span></p>
+          <a class="btn btn--ghost" data-d="directions" href="#" target="_blank" rel="noopener">
+            {ui.stores.directions}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <script type="application/json" data-stores set:html={JSON.stringify(data)} />
+</div>
+
+<style>
+  .preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1.25rem;
+    padding: 0.9rem 1.25rem;
+    border: 2px dashed var(--orange);
+    border-radius: 1rem;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .badge,
+  .detail-badge {
+    padding: 0.25em 0.8em;
+    border-radius: 999px;
+    background: var(--orange);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .stores-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 960px) {
+    .stores-grid {
+      grid-template-columns: 1fr 380px;
+      align-items: stretch;
+    }
+  }
+  .map-wrap {
+    position: relative;
+    border-radius: 1.75rem;
+    overflow: hidden;
+    border: 3px solid var(--purple);
+    background: #f3ecdf;
+    min-height: 420px;
+  }
+  .map {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .map-loading {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    margin: 0;
+    color: var(--purple);
+    font-weight: 700;
+  }
+  @media (min-width: 960px) {
+    .map-wrap {
+      min-height: 620px;
+    }
+    .stores--compact .map-wrap {
+      min-height: 520px;
+    }
+  }
+
+  .panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+    padding: 1.25rem;
+    border-radius: 1.75rem;
+    background: var(--cream);
+    overflow: hidden;
+  }
+  .list-title {
+    margin: 0.25rem 0.5rem 1rem;
+    font-size: 1.2rem;
+  }
+  .list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: auto;
+  }
+  .list-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid transparent;
+    border-radius: 1rem;
+    background: var(--white);
+    font: inherit;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      transform 0.35s var(--ease-bounce),
+      border-color 0.3s;
+  }
+  .list-item:hover,
+  .list-item[aria-pressed='true'] {
+    transform: translateX(6px);
+    border-color: var(--c);
+  }
+  .dot {
+    flex: none;
+    width: 1.2rem;
+    height: 0.6rem;
+    border-radius: 1rem 1rem 0 0;
+    background: var(--c);
+    rotate: -20deg;
+    transition: rotate 0.4s var(--ease-bounce);
+  }
+  .list-item:hover .dot {
+    rotate: 20deg;
+  }
+  .li-text {
+    display: grid;
+    flex: 1;
+    line-height: 1.25;
+  }
+  .li-text span {
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+  .status {
+    flex: none;
+    padding: 0.2em 0.7em;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .status--open {
+    background: #e4efd2;
+    color: #3d5a12;
+  }
+  .status--coming-soon {
+    background: #ffe7b0;
+    color: #6d4a00;
+  }
+
+  /* scheda dettaglio: scorre sopra l'elenco */
+  .detail {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: inherit;
+    overflow: auto;
+    animation: detail-in 0.55s var(--ease-out);
+  }
+  .detail[hidden] {
+    display: none;
+  }
+  @keyframes detail-in {
+    from {
+      transform: translateY(18%);
+      opacity: 0;
+      clip-path: inset(30% 0 0 0 round 1.75rem);
+    }
+  }
+  .detail-media {
+    position: relative;
+  }
+  .detail-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    clip-path: polygon(0 0, 100% 0, 100% 86%, 70% 100%, 0 92%);
+  }
+  .detail-badge {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+  }
+  .detail-close {
+    position: absolute;
+    right: 0.75rem;
+    top: 0.75rem;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--purple);
+    color: var(--white);
+    cursor: pointer;
+    transition: transform 0.35s var(--ease-bounce);
+  }
+  .detail-close:hover {
+    transform: rotate(90deg);
+  }
+  .detail-close svg {
+    width: 1.1rem;
+  }
+  .detail-body {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+  .detail-meta {
+    margin: 0 0 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--orange-text);
+  }
+  .detail h3 {
+    font-size: 1.6rem;
+  }
+  .detail-address {
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  /* --- Leaflet: pin e controlli nel linguaggio del brand --- */
+  .stores :global(.leaflet-tile-pane) {
+    filter: grayscale(1) sepia(0.35) saturate(1.4) hue-rotate(-10deg) brightness(1.04) contrast(0.92);
+  }
+  .stores :global(.leaflet-container) {
+    font-family: var(--font-sans);
+    background: #f3ecdf;
+  }
+  .stores :global(.r-pin) {
+    background: none;
+    border: 0;
+  }
+  .stores :global(.r-pin-inner) {
+    position: relative;
+    display: block;
+    width: 44px;
+    height: 52px;
+    transform-origin: 50% 100%;
+    animation: pin-drop 0.7s var(--ease-bounce) both;
+    animation-delay: var(--d, 0s);
+    transition: transform 0.35s var(--ease-bounce);
+    filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.25));
+  }
+  .stores :global(.r-pin:hover .r-pin-inner),
+  .stores :global(.r-pin:focus-visible .r-pin-inner),
+  .stores :global(.r-pin.is-active .r-pin-inner) {
+    transform: scale(1.25) translateY(-4px);
+  }
+  .stores :global(.r-pin.is-active .r-pin-inner) {
+    animation: pin-bounce 1.2s var(--ease-bounce) infinite;
+  }
+  .stores :global(.r-pin.is-soon .r-pin-inner svg path:first-child) {
+    stroke-dasharray: 4 3;
+  }
+  @keyframes pin-drop {
+    from {
+      transform: translateY(-60px) scale(0.4);
+      opacity: 0;
+    }
+  }
+  @keyframes pin-bounce {
+    0%,
+    100% {
+      transform: scale(1.25) translateY(-4px);
+    }
+    50% {
+      transform: scale(1.25) translateY(-12px);
+    }
+  }
+  .stores :global(.leaflet-control-zoom) {
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .stores :global(.leaflet-control-zoom a) {
+    width: 40px !important;
+    height: 40px !important;
+    line-height: 38px !important;
+    margin-bottom: 6px;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: var(--purple) !important;
+    color: var(--white) !important;
+    font-weight: 700;
+  }
+  .stores :global(.leaflet-control-attribution) {
+    font-size: 0.7rem;
+    background: rgb(255 255 255 / 0.8) !important;
+  }
+</style>
+
+<script>
+  import { initStoreMaps } from '../../scripts/storeMap';
+  document.addEventListener('astro:page-load', initStoreMaps);
+</script>

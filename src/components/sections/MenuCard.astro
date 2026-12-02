@@ -1,0 +1,132 @@
+---
+import Raviolo from '../ui/Raviolo.astro';
+import type { MenuItem } from '../../data/menu';
+import type { Locale } from '../../i18n/config';
+
+interface Props {
+  item: MenuItem;
+  lang: Locale;
+  index: number;
+  compact?: boolean;
+  reveal?: boolean;
+}
+const { item, lang, index, compact = false, reveal = true } = Astro.props;
+const accent = item.color === 'olive' ? 'var(--olive-text)' : item.color === 'blue' ? 'var(--blue-text)' : item.color === 'yellow' ? '#b77d00' : item.color === 'orange' ? 'var(--orange-text)' : `var(--${item.color})`;
+const tagLabel = {
+  pdo: { it: 'DOP', en: 'PDO' },
+  vegetarian: { it: 'Vegetariano', en: 'Vegetarian' },
+};
+---
+<article class:list={['card', { 'card--compact': compact }]} style={`--accent:${accent};--fill:var(--${item.color});--i:${index}`} data-tilt data-reveal={reveal ? 'stagger-item' : undefined} id={compact ? undefined : item.id}>
+  <div class="card-visual" aria-hidden="true">
+    <span class="card-halo"></span>
+    <Raviolo color={item.shell} class="card-raviolo" />
+  </div>
+  <h3 class="card-title">{item.name} <span>RIPIENO</span></h3>
+  {item.subtitle && <p class="card-sub">{item.subtitle[lang]}</p>}
+  {!compact && <p class="card-desc">{item.description[lang]}</p>}
+  {
+    !compact && item.tags && (
+      <ul class="card-tags" role="list">
+        {item.tags.map((tag) => <li>{tagLabel[tag][lang]}</li>)}
+      </ul>
+    )
+  }
+</article>
+
+<style>
+  .card {
+    --rx: 0deg;
+    --ry: 0deg;
+    position: relative;
+    padding: 1.5rem 1.5rem 1.75rem;
+    border: 2px dashed var(--accent);
+    border-radius: 1.5rem;
+    background: var(--white);
+    transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition:
+      transform 0.25s ease-out,
+      box-shadow 0.4s,
+      border-style 0.2s;
+    will-change: transform;
+  }
+  .card:hover {
+    border-style: solid;
+    box-shadow: 0 24px 40px -24px color-mix(in srgb, var(--fill) 70%, black);
+  }
+  .card-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 1rem;
+  }
+  .card-halo {
+    position: absolute;
+    width: 78%;
+    aspect-ratio: 2 / 1;
+    bottom: 8%;
+    border-radius: 999px 999px 0 0;
+    background: var(--fill);
+    opacity: 0;
+    transform: rotate(-35deg) scale(0.6);
+    transition:
+      transform 0.6s var(--ease-bounce),
+      opacity 0.4s;
+  }
+  .card:hover .card-halo {
+    opacity: 0.9;
+    transform: rotate(0deg) scale(1.05);
+  }
+  :global(.card-raviolo) {
+    position: relative;
+    width: 80%;
+    transition: transform 0.5s var(--ease-bounce);
+  }
+  .card:hover :global(.card-raviolo) {
+    transform: translateY(-8px) rotate(-6deg) scale(1.06);
+  }
+  .card-title {
+    margin: 0;
+    font-size: 1.45rem;
+    color: var(--accent);
+  }
+  .card-title span {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    color: var(--purple);
+    opacity: 0.7;
+  }
+  .card-sub {
+    margin: 0.3rem 0 0;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--purple);
+  }
+  .card-desc {
+    margin: 0.75rem 0 0;
+  }
+  .card-tags {
+    display: flex;
+    gap: 0.4rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card-tags li {
+    padding: 0.2em 0.75em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--fill) 22%, white);
+    color: var(--purple);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .card--compact {
+    padding: 1rem 1rem 1.25rem;
+    text-align: center;
+  }
+  .card--compact .card-title {
+    font-size: 1.2rem;
+  }
+</style>

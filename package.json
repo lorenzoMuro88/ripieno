@@ -1,0 +1,21 @@
+{
+  "name": "ripieno-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "@fontsource/bagel-fat-one": "^5.3.0",
+    "astro": "^7.4.14",
+    "gsap": "^3.15.1",
+    "leaflet": "^1.9.4",
+    "sharp": "^0.35.6"
+  }
+}

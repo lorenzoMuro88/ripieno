@@ -1,0 +1,27 @@
+---
+/** Illustrazione vettoriale di un RIPIENO (mezzaluna con bordo), colorabile per gusto. */
+interface Props {
+  color?: string;
+  class?: string;
+}
+const { color = 'var(--yellow)', class: cls = '' } = Astro.props;
+---
+<svg class:list={['raviolo', cls]} viewBox="0 0 160 96" aria-hidden="true" focusable="false" style={`--shell:${color}`}>
+  <ellipse cx="80" cy="90" rx="62" ry="5" fill="rgb(0 0 0 / .12)" class="raviolo-shadow"></ellipse>
+  <g class="raviolo-body">
+    <path d="M8 80 C 6 36, 40 8, 80 8 C 120 8, 154 36, 152 80 C 110 88, 50 88, 8 80 Z" fill="var(--shell)"></path>
+    <path d="M24 76 C 24 44, 50 22, 80 22 C 110 22, 136 44, 136 76" fill="none" stroke="rgb(0 0 0 / .16)" stroke-width="3" stroke-linecap="round"></path>
+    <path d="M40 34 C 52 24, 66 20, 80 20" fill="none" stroke="rgb(255 255 255 / .45)" stroke-width="5" stroke-linecap="round"></path>
+  </g>
+</svg>
+<style>
+  :where(.raviolo) {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .raviolo-body {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+</style>
