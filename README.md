@@ -17,6 +17,14 @@ Variabili d'ambiente (opzionali):
 | `SITE_URL` | Dominio definitivo (canonical, hreflang, sitemap, OG). Default provvisorio `https://www.ripieno.it` |
 | `PUBLIC_FORM_ENDPOINT` | URL che riceve il modulo contatti (Formspree, funzione serverless, CRM…). Senza, il form è in modalità demo |
 
+## Deploy su Cloudflare Workers
+
+Il sito è statico: `wrangler.jsonc` dice al Worker di servire la cartella `dist/` (404 personalizzata inclusa).
+
+- Workers Builds (collegato al repo): build command `npm run build`, deploy command `npx wrangler deploy`
+- Da locale: `npm run deploy`
+- Impostare `SITE_URL` nelle variabili di build quando il dominio è definitivo
+
 ## Struttura
 
 - `src/i18n/config.ts` – lingue e slug localizzati (`/chi-siamo/` ↔ `/en/about/`…)

@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ripieno",
+  "compatibility_date": "2026-11-01",
+  // Sito statico: il Worker serve solo gli asset generati da `astro build`.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
