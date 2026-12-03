@@ -23,14 +23,14 @@ const year = new Date().getFullYear();
     </div>
 
     <nav class="col" aria-label={ui.footer.explore}>
-      <h2 class="col-title">{ui.footer.explore}</h2>
+      <p class="col-title">{ui.footer.explore}</p>
       <ul>
         {navKeys.map((k) => <li><a href={routes[k][lang]}>{ui.nav[k]}</a></li>)}
       </ul>
     </nav>
 
     <div class="col">
-      <h2 class="col-title">{ui.contact.fretailTitle}</h2>
+      <p class="col-title">{ui.contact.fretailTitle}</p>
       <address>
         <strong>{fretail.name}</strong><br />
         {fretail.street}<br />
@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="col">
-      <h2 class="col-title">{ui.footer.legal}</h2>
+      <p class="col-title">{ui.footer.legal}</p>
       <ul>
         <li><a href={routes.privacy[lang]}>{ui.nav.privacy}</a></li>
         <li><a href={routes.cookie[lang]}>{ui.nav.cookie}</a></li>
@@ -49,7 +49,7 @@ const year = new Date().getFullYear();
       {
         company.social.length > 0 && (
           <>
-            <h2 class="col-title">{ui.footer.follow}</h2>
+            <p class="col-title">{ui.footer.follow}</p>
             <ul>
               {company.social.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}
             </ul>
@@ -108,8 +108,11 @@ const year = new Date().getFullYear();
     font-size: 1.4rem;
     color: var(--pink);
   }
+  /* titoli di colonna: paragrafi, non heading, per non sporcare la struttura dei titoli della pagina */
   .col-title {
     margin-bottom: 1rem;
+    font-weight: 700;
+    line-height: 1.05;
     font-size: 0.85rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;

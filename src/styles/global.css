@@ -24,13 +24,17 @@
   --olive-text: #6c6a22;
   --blue-text: #2f5f9c;
   --orange-text: #c4410f;
+  --yellow-text: #8f6200; /* 5.4:1 su bianco, 5.0:1 su crema */
+
+  /* tinte chiare per fondi pieni con testo viola sopra (contrasto ≥ 4.5:1) */
+  --blue-light: #7da3d1; /* viola su questo fondo: 4.8:1 (su --blue sarebbe 3.2:1) */
+  --olive-light: #a4a152; /* viola su questo fondo: 4.6:1 (su --olive sarebbe 4.0:1) */
 
   --font-sans: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   /* Sostituto web-safe di "Mochi Boom" (font del logotipo, licenza da acquistare) */
   --font-display: 'Bagel Fat One', var(--font-sans);
 
   --radius-pill: 999px;
-  --dash: 2px dashed currentColor;
   --container: 1240px;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --section: clamp(4rem, 10vw, 8rem);
@@ -200,21 +204,20 @@ strong {
   letter-spacing: 0;
 }
 
-/* pill del payoff "*pasta alla mano" */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.35em 1.1em 0.45em;
-  border-radius: var(--radius-pill);
-  background: var(--white);
-  color: var(--yellow);
-  font-weight: 700;
+/* numero di capitolo nelle aperture di pagina */
+.chapter-num {
+  margin: 0;
+  font-size: clamp(3.5rem, 2.5rem + 5vw, 7rem);
+  font-weight: 800;
   line-height: 1;
+  color: var(--purple);
+  letter-spacing: -0.04em;
 }
 
-/* box tratteggiati della brochure */
+/* box tratteggiati della brochure: il bordo prende --dash-color (o il colore del testo),
+   il testo dentro resta inchiostro */
 .dashed {
-  border: 2px dashed currentColor;
+  border: 2px dashed var(--dash-color, currentColor);
   padding: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 .dashed > * {
@@ -350,11 +353,24 @@ strong {
 }
 
 /* ---------- animazioni: stato iniziale ---------- */
-/* Gli elementi partono visibili: è JS che li nasconde prima di animarli.
-   Così senza JS (o con reduced motion) il contenuto è sempre leggibile. */
+/* I reveal sotto la piega vengono nascosti solo con la classe .js, aggiunta da uno script inline
+   nel layout. Se animations.ts non si inizializza entro 3 s la classe viene tolta (fail-safe),
+   quindi senza JS (o con reduced motion) il contenuto è sempre leggibile. */
 .js [data-reveal] {
   opacity: 0;
 }
+
+/* Ingresso degli elementi above the fold: solo CSS, non dipende dal caricamento di JS. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 0.6em;
+  }
+}
+.rise-in {
+  animation: rise-in 0.9s var(--ease-out) var(--rise-delay, 0s) backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] {
     opacity: 1 !important;
@@ -364,6 +380,7 @@ strong {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

@@ -23,9 +23,9 @@ const it = {
   },
   nav: {
     home: 'Home',
-    about: 'Chi Siamo',
-    menu: 'Menù e Prodotto',
-    stores: 'Gli Store',
+    about: 'Chi siamo',
+    menu: 'Menù e prodotto',
+    stores: 'Gli store',
     franchising: 'Franchising',
     contact: 'Contatti',
     privacy: 'Privacy policy',
@@ -43,7 +43,7 @@ const it = {
     home: {
       title: 'RIPIENO – Pasta alla mano, il nuovo street food italiano',
       description:
-        'La pasta esce dal piatto ed entra nella vita di tutti i giorni: Carbonara, Amatriciana, Pesto e molti altri primi italiani in un guscio di pasta da mangiare con le mani.',
+        'La pasta esce dal piatto ed entra nella vita di tutti i giorni: Carbonara, Amatriciana, Pesto e altri primi in un guscio di pasta da mangiare con le mani.',
     },
     about: {
       title: 'Chi siamo – La storia di RIPIENO',
@@ -53,7 +53,7 @@ const it = {
     menu: {
       title: 'Menù e prodotto – I RIPIENI salati e dolci',
       description:
-        'Carbonara, Norma, Pomodoro, Pesto, Tonno, Ragù, Amatriciana, Cacio e Pepe e i RIPIENI dolci: ingredienti DOP e IGP, colori 100% naturali, pronti in 3 minuti.',
+        'Carbonara, Norma, Pomodoro, Pesto, Tonno, Ragù, Amatriciana, Cacio e Pepe e i dolci: ingredienti DOP e IGP, colori 100% naturali, pronti in 3 minuti.',
     },
     stores: {
       title: 'Gli store RIPIENO – Trova il corner più vicino',
@@ -86,6 +86,7 @@ const it = {
     menuLead: 'Otto ricette salate e tre dolci. Un colore per ogni sapore.',
     storesTitle: 'Dove trovarci',
     storesLead: 'Centri commerciali, stazioni, aeroporti ed eventi: RIPIENO va dove vai tu.',
+    storesChips: ['Centri commerciali', 'Stazioni', 'Aeroporti', 'Eventi'],
     franchiseKicker: 'Franchising',
     franchiseTitle: 'Vuoi portare la rivoluzione della pasta nella tua città?',
     franchiseText:
@@ -131,6 +132,7 @@ const it = {
     intro:
       'I sapori iconici della tradizione italiana in una forma completamente nuova: un morbido guscio di pasta colorata, da mangiare con le mani. <strong>Ricette bilanciate per il perfetto mix di gusto e consistenza.</strong>',
     ingredientsAlt: 'Tre RIPIENI giallo, rosso e verde su marmo con basilico, pinoli, pepe, pomodoro e formaggio',
+    qualitiesTitle: 'La qualità RIPIENO',
     qualities: [
       { title: 'Eccellenza e territorio', text: 'Rigorosa selezione delle migliori materie prime italiane, garantite da certificazioni DOP e IGP.' },
       { title: 'Bello, buono e naturale', text: 'Solo coloranti 100% naturali e ricette bilanciate per il morso perfetto, tra gusto e consistenza.' },
@@ -140,7 +142,6 @@ const it = {
     savoryTitle: 'I RIPIENI salati',
     sweetTitle: 'I RIPIENI dolci',
     savoryAlt: 'RIPIENI colorati in volo con melanzane, guanciale, pomodori, basilico e formaggio su sfondo giallo',
-    savory2Alt: 'RIPIENI in volo con tonno, ragù, guanciale croccante, peperoncino e pecorino su sfondo giallo',
     sweetAlt: 'RIPIENI dolci al cioccolato e alla marmellata in volo con mela, uvetta, burro e pane',
     allergensNote: 'Informazioni su allergeni e valori nutrizionali disponibili in store.',
     uniqueTitle: 'Cosa lo rende unico',
@@ -276,6 +277,7 @@ const it = {
       required: 'Campo obbligatorio',
       invalidEmail: 'Inserisci un indirizzo email valido',
       demoNote: 'Modulo dimostrativo: l’invio non è ancora collegato.',
+      notConnected: 'Il modulo non è ancora collegato: la tua richiesta non è stata inviata. Scrivici a {email}.',
     },
     fretailTitle: 'Sviluppo retail e franchising',
     companyTitle: 'Società',
@@ -324,7 +326,7 @@ const en: Dict = {
   nav: {
     home: 'Home',
     about: 'About us',
-    menu: 'Menu & Product',
+    menu: 'Menu & product',
     stores: 'Stores',
     franchising: 'Franchising',
     contact: 'Contact',
@@ -343,7 +345,7 @@ const en: Dict = {
     home: {
       title: 'RIPIENO – Handheld pasta, the new Italian street food',
       description:
-        'Pasta steps out of the plate and into everyday life: Carbonara, Amatriciana, Pesto and more Italian classics in a pasta shell made to be eaten with your hands.',
+        'Pasta steps out of the plate and into everyday life: Carbonara, Amatriciana, Pesto and more Italian classics in a pasta shell you eat with your hands.',
     },
     about: {
       title: 'About us – The RIPIENO story',
@@ -353,7 +355,7 @@ const en: Dict = {
     menu: {
       title: 'Menu & product – Savoury and sweet RIPIENI',
       description:
-        'Carbonara, Norma, Pomodoro, Pesto, Tonno, Ragù, Amatriciana, Cacio e Pepe and sweet RIPIENI: PDO and PGI ingredients, 100% natural colours, ready in 3 minutes.',
+        'Carbonara, Norma, Pomodoro, Pesto, Tonno, Ragù, Amatriciana, Cacio e Pepe and sweets: PDO and PGI ingredients, 100% natural colours, ready in 3 minutes.',
     },
     stores: {
       title: 'RIPIENO stores – Find your nearest corner',
@@ -386,6 +388,7 @@ const en: Dict = {
     menuLead: 'Eight savoury recipes and three sweet ones. One colour for every flavour.',
     storesTitle: 'Where to find us',
     storesLead: 'Shopping malls, stations, airports and events: RIPIENO goes where you go.',
+    storesChips: ['Shopping malls', 'Stations', 'Airports', 'Events'],
     franchiseKicker: 'Franchising',
     franchiseTitle: 'Do you want to bring the pasta revolution to your city?',
     franchiseText:
@@ -429,8 +432,9 @@ const en: Dict = {
     chapter: 'Handheld pasta',
     chapterLead: 'Product, quality & range',
     intro:
-      'The iconic flavours of Italian tradition in a completely brand-new form: a soft shell of colourful pasta, made to be eaten with your hands. <strong>Perfectly balanced recipes for the perfect mix of flavour and texture.</strong>',
+      'The iconic flavours of Italian tradition in a completely new form: a soft shell of colourful pasta, made to be eaten with your hands. <strong>Balanced recipes for the perfect mix of flavour and texture.</strong>',
     ingredientsAlt: 'Yellow, red and green RIPIENI on marble with basil, pine nuts, pepper, tomato and cheese',
+    qualitiesTitle: 'RIPIENO quality',
     qualities: [
       { title: 'Excellence and local heritage', text: 'Rigorous selection of the finest Italian raw materials, guaranteed by PDO and PGI certifications.' },
       { title: 'Beautiful, delicious and natural', text: 'Exclusive use of 100% natural colourings and balanced recipes for the perfect bite of flavour and texture.' },
@@ -440,7 +444,6 @@ const en: Dict = {
     savoryTitle: 'Savoury RIPIENI',
     sweetTitle: 'Sweet RIPIENI',
     savoryAlt: 'Colourful RIPIENI flying with aubergine, guanciale, tomatoes, basil and cheese on a yellow background',
-    savory2Alt: 'RIPIENI flying with tuna, ragù, crispy guanciale, chilli and pecorino on a yellow background',
     sweetAlt: 'Chocolate and jam sweet RIPIENI flying with apple, raisins, butter and bread',
     allergensNote: 'Allergen and nutrition information available in store.',
     uniqueTitle: 'What makes it unique',
@@ -507,7 +510,7 @@ const en: Dict = {
     ],
     uniqueTitle: 'A format built for retail',
     performanceTitle: 'Business & performance',
-    performanceLead: 'The numbers that matter: margins and profitability. The strength of the <strong>RIPIENO</strong> format delivers strong results.',
+    performanceLead: 'The numbers that matter: margins and profitability. The strength of the <strong>RIPIENO</strong> format delivers concrete results.',
     performance: [
       'The cost of goods sold is designed to maximise the store’s profitability.',
       'Each store is guided towards a clear monthly break-even.',
@@ -575,6 +578,7 @@ const en: Dict = {
       required: 'Required field',
       invalidEmail: 'Please enter a valid email address',
       demoNote: 'Demo form: submission is not connected yet.',
+      notConnected: 'This form is not connected yet: your request has not been sent. Please write to {email}.',
     },
     fretailTitle: 'Retail and franchise development',
     companyTitle: 'Company',

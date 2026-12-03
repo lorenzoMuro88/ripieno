@@ -22,5 +22,3 @@ export const routes = {
 export type RouteKey = keyof typeof routes;
 
 export const navKeys: RouteKey[] = ['home', 'about', 'menu', 'stores', 'franchising', 'contact'];
-
-export const path = (key: RouteKey, lang: Locale) => routes[key][lang];

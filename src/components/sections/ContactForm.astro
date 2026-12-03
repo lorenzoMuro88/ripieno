@@ -2,7 +2,7 @@
 /**
  * Modulo di candidatura/contatto.
  * Endpoint configurabile con PUBLIC_FORM_ENDPOINT (es. Formspree, Netlify Forms, funzione serverless, CRM).
- * Senza endpoint il modulo funziona in modalità dimostrativa e non invia dati.
+ * Senza endpoint il modulo non invia dati: all'invio lo dice chiaramente e propone l'email di FRetail.
  */
 import { t } from '../../i18n/ui';
 import { routes, type Locale } from '../../i18n/config';
@@ -28,6 +28,8 @@ const privacyLabel = f.privacy.replace('{privacy}', routes.privacy[lang]);
   data-msg-sending={f.sending}
   data-msg-success={f.success}
   data-msg-error={f.error.replace('{email}', fretail.email)}
+  data-msg-not-connected={f.notConnected}
+  data-fallback-email={fretail.email}
 >
   <div class="row">
     <div class="field">
@@ -235,6 +237,15 @@ const privacyLabel = f.privacy.replace('{privacy}', routes.privacy[lang]);
     font-weight: 700;
     color: var(--purple);
   }
+  .status.is-notice {
+    padding: 1rem 1.25rem;
+    border: 2px dashed var(--orange);
+    border-radius: 1rem;
+    color: var(--ink);
+  }
+  .status.is-notice a {
+    color: var(--purple);
+  }
   .status.is-success {
     padding: 1rem 1.25rem;
     border-radius: 1rem;
@@ -296,18 +307,27 @@ const privacyLabel = f.privacy.replace('{privacy}', routes.privacy[lang]);
         const data = new FormData(form);
         if (data.get('company')) return; // bot
 
+        // nessun endpoint configurato: non fingo un invio riuscito, mostro l'avviso con il link email
+        // e lascio i campi compilati
+        if (!d.endpoint) {
+          const email = d.fallbackEmail!;
+          const [before, after = ''] = d.msgNotConnected!.split('{email}');
+          const link = document.createElement('a');
+          link.href = `mailto:${email}`;
+          link.textContent = email;
+          status.className = 'status is-notice';
+          status.replaceChildren(before, link, after);
+          return;
+        }
+
         const original = submitLabel.textContent;
         button.disabled = true;
         submitLabel.textContent = d.msgSending!;
         status.className = 'status';
         status.textContent = '';
         try {
-          if (d.endpoint) {
-            const res = await fetch(d.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-            if (!res.ok) throw new Error(String(res.status));
-          } else {
-            await new Promise((r) => setTimeout(r, 700)); // modalità demo
-          }
+          const res = await fetch(d.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
           form.reset();
           status.className = 'status is-success';
           status.textContent = d.msgSuccess!;

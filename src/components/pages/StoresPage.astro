@@ -46,10 +46,11 @@ const storesLd = stores
   jsonLd={storesLd}
   breadcrumb={[{ name: 'Home', url: routes.home[lang] }, { name: ui.nav.stores, url: routes.stores[lang] }]}
 >
-  <ChapterHero number="03" title={s.h1} eyebrow={s.chapter} lead={s.chapterLead} bg="var(--blue)" shape="var(--yellow)" rotate={-20} />
+  <ChapterHero number="03" title={s.h1} eyebrow={s.chapter} lead={s.chapterLead} bg="var(--blue-light)" shape="var(--yellow)" rotate={-20} />
 
-  <section class="section">
+  <section class="section" aria-labelledby="map-title">
     <div class="container">
+      <h2 id="map-title" class="visually-hidden">{s.mapLabel}</h2>
       <p class="lead map-lead">{s.lead}</p>
       <StoreMap lang={lang} />
     </div>

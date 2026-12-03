@@ -8,6 +8,7 @@ Sito multilingua (IT/EN) in [Astro](https://astro.build) con animazioni GSAP e m
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # output statico in dist/
+npm run check    # controllo tipi (astro check)
 ```
 
 Variabili d'ambiente (opzionali):
@@ -15,7 +16,7 @@ Variabili d'ambiente (opzionali):
 | Variabile | Uso |
 |---|---|
 | `SITE_URL` | Dominio definitivo (canonical, hreflang, sitemap, OG). Default provvisorio `https://www.ripieno.it` |
-| `PUBLIC_FORM_ENDPOINT` | URL che riceve il modulo contatti (Formspree, funzione serverless, CRM…). Senza, il form è in modalità demo |
+| `PUBLIC_FORM_ENDPOINT` | URL che riceve il modulo contatti (Formspree, funzione serverless, CRM…). Senza, il form non invia nulla: all'invio avvisa che non è collegato e propone l'email di FRetail |
 
 ## Deploy su Cloudflare Workers
 
@@ -31,12 +32,14 @@ Il sito è statico: `wrangler.jsonc` dice al Worker di servire la cartella `dist
 - `src/i18n/ui.ts` – tutti i testi IT/EN, meta title/description, alt delle immagini
 - `src/data/` – palette, dati societari, menù (11 RIPIENI), store
 - `src/components/pages/` – una vista per pagina, condivisa tra le lingue; `src/pages/` contiene solo le rotte
-- `src/scripts/animations.ts` – reveal on scroll, logo animato lettera per lettera, frecce tratteggiate che si disegnano, semicerchi che ruotano con lo scroll, tilt delle card, bottoni magnetici. Rispetta `prefers-reduced-motion`
+- `src/scripts/animations.ts` – reveal on scroll (GSAP), frecce tratteggiate che si disegnano, semicerchi che ruotano con lo scroll, “schiacciamento” delle lettere del logo al passaggio del mouse. Rispetta `prefers-reduced-motion`
+- Ingressi above the fold (lettere del logo, payoff, titoli e testi degli hero) solo in CSS: partono subito e non dipendono da JS. I reveal sotto la piega sono nascosti solo con la classe `.js`; se `animations.ts` non si inizializza entro 3 s, uno script inline nel layout la toglie e il contenuto resta visibile
+- `src/components/ui/BrandSprite.astro` – logo e payoff definiti una volta come `<symbol>` e richiamati con `<use>` (il logo animato dell'hero resta inline, una lettera per path)
 - `src/scripts/storeMap.ts` – mappa Leaflet caricata solo quando entra nel viewport
 
 ## SEO già predisposto
 
-Title e meta description per pagina e lingua, canonical, `hreflang` + `x-default`, Open Graph/Twitter con immagine 1200×630, JSON-LD (Organization, WebSite, BreadcrumbList, Menu; `FastFoodRestaurant` per gli store reali), sitemap i18n, `robots.txt`, alt localizzati, un solo H1 per pagina, skip-link, 404, pagine legali in `noindex`.
+Title e meta description per pagina e lingua, canonical, `hreflang` + `x-default`, Open Graph/Twitter con immagine 1200×630, JSON-LD (Organization, WebSite, BreadcrumbList, Menu; `FastFoodRestaurant` per gli store reali), sitemap con alternate `hreflang` generati dalla mappa delle rotte, `robots.txt`, alt localizzati, un solo H1 per pagina, skip-link, 404, pagine legali in `noindex`.
 
 ## Store: dati dimostrativi
 

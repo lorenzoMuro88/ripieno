@@ -29,9 +29,9 @@ const h = ui.home;
         <Logo animate class="hero-logo" />
         <Payoff class="hero-payoff" />
       </div>
-      <h1 class="hero-title" data-reveal>{h.heroTitle}</h1>
-      <p class="hero-lead" data-reveal>{h.heroLead}</p>
-      <div class="hero-ctas" data-reveal>
+      <h1 class="hero-title rise-in" style="--rise-delay:0.35s">{h.heroTitle}</h1>
+      <p class="hero-lead rise-in" style="--rise-delay:0.5s">{h.heroLead}</p>
+      <div class="hero-ctas rise-in" style="--rise-delay:0.65s">
         <a class="btn" href={routes.menu[lang]}>
           {ui.cta.discoverMenu}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
@@ -74,7 +74,7 @@ const h = ui.home;
         <h2>{h.storesTitle}</h2>
         <p class="lead">{h.storesLead}</p>
         <ul class="chips">
-          {ui.franchising.channels.map((c) => <li class="chip">{c}</li>)}
+          {h.storesChips.map((c) => <li class="chip">{c}</li>)}
         </ul>
         <p style="margin-top:2rem"><a class="btn" href={routes.stores[lang]}>{ui.cta.findStore}</a></p>
       </div>
@@ -102,7 +102,6 @@ const h = ui.home;
     height: 100%;
     display: flex;
     align-items: flex-end;
-    transform-style: preserve-3d;
   }
   :global(.hero-img) {
     width: 100%;

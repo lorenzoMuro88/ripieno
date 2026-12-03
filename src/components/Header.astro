@@ -72,21 +72,35 @@ const shapes = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)', '
     height: var(--header-h);
     color: var(--purple);
     transition:
-      background-color 0.4s,
-      box-shadow 0.4s,
       transform 0.45s var(--ease-out),
       height 0.4s;
   }
   :global(body[data-header-tone='on-dark']) .site-header:not(.is-scrolled):not(.is-open) {
     color: var(--cream);
   }
-  .site-header.is-scrolled {
+  /* Sfondo sfocato su uno pseudo-elemento: backdrop-filter (come transform) sull'header
+     lo renderebbe il containing block del menu mobile `position: fixed`, che collasserebbe
+     all'altezza della barra invece di coprire tutto il viewport. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     background: rgb(255 255 255 / 0.92);
     backdrop-filter: blur(10px);
     box-shadow: 0 1px 0 rgb(98 0 95 / 0.08);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .site-header.is-scrolled {
     --header-h: 68px;
   }
-  .site-header.is-hidden {
+  .site-header.is-scrolled:not(.is-open)::before {
+    opacity: 1;
+  }
+  /* nascosto scendendo, ma mai con il menu aperto o con il focus da tastiera al suo interno */
+  .site-header.is-hidden:not(.is-open):not(:focus-within) {
     transform: translateY(-100%);
   }
   .bar {
@@ -290,11 +304,25 @@ const shapes = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)', '
 
     const setOpen = (open: boolean) => {
       header.classList.toggle('is-open', open);
+      if (open) header.classList.remove('is-hidden');
       burger.setAttribute('aria-expanded', String(open));
       if (label) label.textContent = (open ? label.dataset.close : label.dataset.open) ?? '';
       document.documentElement.style.overflow = open ? 'hidden' : '';
+      // con il menu aperto il resto della pagina è inerte: il Tab resta dentro l'header
+      for (const el of document.body.children) {
+        if (el !== header && el.tagName !== 'SCRIPT') el.toggleAttribute('inert', open);
+      }
     };
     burger.addEventListener('click', () => setOpen(!header.classList.contains('is-open')), { signal });
+    // passando al layout desktop il menu a tutto schermo non esiste più: lo chiudo
+    const desktop = matchMedia('(min-width: 1024px)');
+    desktop.addEventListener(
+      'change',
+      (e) => {
+        if (e.matches && header.classList.contains('is-open')) setOpen(false);
+      },
+      { signal },
+    );
     document.addEventListener(
       'keydown',
       (e) => {

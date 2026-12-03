@@ -55,8 +55,9 @@ const menuLd = {
 >
   <ChapterHero number="02" title={m.h1} eyebrow={m.chapter} lead={m.chapterLead} bg="var(--yellow)" shape="var(--orange)" rotate={-60} />
 
-  <section class="section quality">
+  <section class="section quality" aria-labelledby="quality-title">
     <div class="container">
+      <h2 id="quality-title" class="visually-hidden">{m.qualitiesTitle}</h2>
       <p class="lead q-intro" set:html={m.intro} />
       <div class="q-grid">
         <ul class="q-list" role="list">
@@ -96,7 +97,7 @@ const menuLd = {
         <h2 id="sweet-title">{m.sweetTitle}</h2>
         <Image src={sweet} alt={m.sweetAlt} widths={[300, 500]} sizes="220px" class="menu-head-img torn--zig" data-reveal="scale" />
       </div>
-      <div class="menu-grid">
+      <div class="menu-grid menu-grid--fill">
         {sweets.map((item, i) => <MenuCard item={item} lang={lang} index={i + 3} />)}
       </div>
       <p class="allergens">{m.allergensNote}</p>
@@ -189,6 +190,10 @@ const menuLd = {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
     gap: 1.25rem;
+  }
+  /* i tre dolci riempiono la riga invece di lasciare una colonna vuota */
+  .menu-grid--fill {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   }
   .allergens {
     margin-top: 2rem;

@@ -24,8 +24,8 @@ const c = ui.contact;
   <section class="c-hero">
     <HalfCircle class="c-s1" color="var(--red)" rotate={-40} size="clamp(12rem, 26vw, 24rem)" spin={60} />
     <div class="container">
-      <p class="num" aria-hidden="true">08.</p>
-      <h1 data-split>{c.h1}</h1>
+      <p class="chapter-num rise-in" aria-hidden="true">05.</p>
+      <h1 class="rise-in" style="--rise-delay:0.1s">{c.h1}</h1>
       <p class="lead c-lead"><strong>{c.lead}</strong></p>
       <p class="c-text" set:html={c.text} />
     </div>
@@ -40,7 +40,7 @@ const c = ui.contact;
       <aside class="c-info">
         <div class="card-info" data-reveal="right">
           <p class="fretail-logo" aria-hidden="true">FRetail</p>
-          <h2 class="info-title">{c.fretailTitle}</h2>
+          <h3 class="info-title">{c.fretailTitle}</h3>
           <address>
             <strong>{fretail.name}</strong><br />
             {fretail.street}<br />
@@ -54,7 +54,7 @@ const c = ui.contact;
         </div>
         <div class="card-info card-info--purple" data-reveal="right">
           <div class="info-logo"><Logo /></div>
-          <h2 class="info-title">{c.companyTitle}</h2>
+          <h3 class="info-title">{c.companyTitle}</h3>
           <address>
             <strong>{company.legalName}</strong><br />
             {ui.footer.vat} {company.vat}<br />
@@ -70,20 +70,13 @@ const c = ui.contact;
   .c-hero {
     position: relative;
     padding-block: calc(var(--header-h) + 4rem) clamp(3rem, 6vw, 5rem);
-    background: var(--olive);
+    background: var(--olive-light);
     overflow: hidden;
   }
   :global(.c-s1) {
     position: absolute;
     right: -4rem;
     bottom: -6rem;
-  }
-  .num {
-    margin: 0;
-    font-size: clamp(3.5rem, 2.5rem + 5vw, 7rem);
-    font-weight: 800;
-    line-height: 1;
-    color: var(--purple);
   }
   .c-lead {
     color: var(--purple);

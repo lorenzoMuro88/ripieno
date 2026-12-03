@@ -28,7 +28,7 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
   description={ui.meta.franchising.description}
   breadcrumb={[{ name: 'Home', url: routes.home[lang] }, { name: ui.nav.franchising, url: routes.franchising[lang] }]}
 >
-  <ChapterHero number="07" title={f.h1} eyebrow={f.chapter} lead={f.chapterLead} bg="var(--olive)" shape="var(--red)" rotate={-15}>
+  <ChapterHero number="04" title={f.h1} eyebrow={f.chapter} lead={f.chapterLead} bg="var(--olive-light)" shape="var(--red)" rotate={-15}>
     <p style="margin-top:1.5rem"><a class="btn" href={`${routes.contact[lang]}#form`}>{ui.cta.apply}</a></p>
   </ChapterHero>
 
@@ -204,7 +204,6 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
   .lean-grid {
     display: grid;
     gap: 1rem;
-    color: var(--olive);
   }
   @media (min-width: 640px) {
     .lean-grid {
@@ -214,8 +213,11 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
       grid-column: 1 / -1;
     }
   }
+  /* bordo nel colore del brand, testo inchiostro (l'oliva come testo non raggiunge 4.5:1) */
   .lean-grid p {
+    --dash-color: var(--olive);
     margin: 0;
+    color: var(--ink);
   }
   .invest {
     overflow: hidden;
@@ -251,7 +253,8 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
     background: var(--cream);
   }
   .partner-box {
-    color: var(--blue);
+    --dash-color: var(--blue);
+    color: var(--ink);
   }
   .steps {
     display: grid;

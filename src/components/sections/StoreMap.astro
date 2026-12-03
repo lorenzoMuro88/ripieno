@@ -11,9 +11,8 @@ import type { Locale } from '../../i18n/config';
 
 interface Props {
   lang: Locale;
-  compact?: boolean;
 }
-const { lang, compact = false } = Astro.props;
+const { lang } = Astro.props;
 const ui = t(lang);
 const channelLabel = {
   mall: { it: 'Centro commerciale', en: 'Shopping mall' },
@@ -47,7 +46,7 @@ const data = await Promise.all(
   }),
 );
 ---
-<div class:list={['stores', { 'stores--compact': compact }]} data-store-map data-lang={lang}>
+<div class="stores" data-store-map data-lang={lang}>
   {
     hasPlaceholderStores && (
       <p class="preview" role="note">
@@ -123,7 +122,8 @@ const data = await Promise.all(
   .detail-badge {
     padding: 0.25em 0.8em;
     border-radius: 999px;
-    background: var(--orange);
+    /* bianco su --orange-text: 5.1:1 (su --orange sarebbe 3.4:1) */
+    background: var(--orange-text);
     color: var(--white);
     font-weight: 700;
     font-size: 0.8rem;
@@ -164,9 +164,6 @@ const data = await Promise.all(
   @media (min-width: 960px) {
     .map-wrap {
       min-height: 620px;
-    }
-    .stores--compact .map-wrap {
-      min-height: 520px;
     }
   }
 

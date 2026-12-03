@@ -53,49 +53,13 @@ function reveals() {
   });
 }
 
-/** Titoli H1: le parole salgono una alla volta. */
-function splitHeadings() {
-  document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
-    if (!el.dataset.splitDone) {
-      const words = el.textContent!.trim().split(/\s+/);
-      el.setAttribute('aria-label', el.textContent!.trim());
-      el.innerHTML = words
-        .map((w) => `<span class="w" aria-hidden="true" style="display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em"><span style="display:inline-block">${w}</span></span>`)
-        .join(' ');
-      el.dataset.splitDone = 'true';
-    }
-    gsap.from(el.querySelectorAll('.w > span'), {
-      yPercent: 110,
-      rotate: 6,
-      duration: 1,
-      ease: 'power4.out',
-      stagger: 0.07,
-      delay: 0.1,
-    });
-  });
-}
-
-/** Logo dell'hero: le lettere "cadono" e rimbalzano come pasta morbida. */
-function heroLogo() {
-  document.querySelectorAll<SVGElement>('[data-logo-animate]').forEach((svg) => {
-    const letters = svg.querySelectorAll('.logo-letter');
-    gsap.from(letters, {
-      y: -160,
-      rotate: () => gsap.utils.random(-10, 10),
-      scaleY: 1.3,
-      opacity: 0,
-      duration: 1.2,
-      ease: 'elastic.out(1, 0.5)',
-      stagger: 0.07,
-      delay: 0.2,
-    });
-    if (fine()) {
-      letters.forEach((l) => {
-        const enter = () => gsap.fromTo(l, { scaleY: 0.82, scaleX: 1.12 }, { scaleY: 1, scaleX: 1, duration: 0.8, ease: 'elastic.out(1.2, 0.35)' });
-        l.addEventListener('pointerenter', enter);
-        cleanups.push(() => l.removeEventListener('pointerenter', enter));
-      });
-    }
+/** Logo dell'hero: l'ingresso delle lettere è in CSS (Logo.astro); qui solo lo "schiacciamento" al passaggio del mouse. */
+function heroLogoHover() {
+  if (!fine()) return;
+  document.querySelectorAll<SVGElement>('[data-logo-animate] .logo-letter').forEach((l) => {
+    const enter = () => gsap.fromTo(l, { scaleY: 0.82, scaleX: 1.12 }, { scaleY: 1, scaleX: 1, duration: 0.8, ease: 'elastic.out(1.2, 0.35)' });
+    l.addEventListener('pointerenter', enter);
+    cleanups.push(() => l.removeEventListener('pointerenter', enter));
   });
 }
 
@@ -137,21 +101,37 @@ function scrollShapes() {
 }
 
 
-
+type AnimWindow = Window & { __ripienoAnimReady?: boolean; __ripienoRevealFallback?: boolean };
+const w = window as AnimWindow;
 
 function init() {
-  document.documentElement.classList.add('js');
-  if (reduce()) {
-    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => (el.style.opacity = '1'));
+  const html = document.documentElement;
+  // segnala allo script inline del layout che il modulo è attivo (disinnesca il fail-safe)
+  w.__ripienoAnimReady = true;
+  // se il fail-safe è già scattato (modulo arrivato tardi) non nascondo di nuovo contenuti già visibili
+  const late = w.__ripienoRevealFallback === true;
+  w.__ripienoRevealFallback = false;
+  if (late || reduce()) {
+    html.classList.remove('js');
     return;
   }
-  ctx = gsap.context(() => {
-    splitHeadings();
-    heroLogo();
-    reveals();
-    drawArrows();
-    scrollShapes();
-  });
+  html.classList.add('js');
+  try {
+    // contesto creato prima: se una funzione fallisce, destroy() può comunque annullare ciò che è stato fatto
+    ctx = gsap.context(() => {});
+    ctx.add(() => {
+      heroLogoHover();
+      reveals();
+      drawArrows();
+      scrollShapes();
+    });
+  } catch (err) {
+    // un errore non deve lasciare contenuti nascosti
+    destroy();
+    html.classList.remove('js');
+    console.error(err);
+    return;
+  }
   // ricalcola dopo il caricamento di font e immagini
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }

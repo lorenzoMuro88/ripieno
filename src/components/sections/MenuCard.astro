@@ -11,7 +11,7 @@ interface Props {
   reveal?: boolean;
 }
 const { item, lang, index, compact = false, reveal = true } = Astro.props;
-const accent = item.color === 'olive' ? 'var(--olive-text)' : item.color === 'blue' ? 'var(--blue-text)' : item.color === 'yellow' ? '#b77d00' : item.color === 'orange' ? 'var(--orange-text)' : `var(--${item.color})`;
+const accent = item.color === 'olive' ? 'var(--olive-text)' : item.color === 'blue' ? 'var(--blue-text)' : item.color === 'yellow' ? 'var(--yellow-text)' : item.color === 'orange' ? 'var(--orange-text)' : `var(--${item.color})`;
 const tagLabel = {
   pdo: { it: 'DOP', en: 'PDO' },
   vegetarian: { it: 'Vegetariano', en: 'Vegetarian' },

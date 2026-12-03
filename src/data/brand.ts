@@ -11,10 +11,20 @@ export const colors = {
 } as const;
 export type BrandColor = keyof typeof colors;
 
+/** Sede legale: unica fonte per il testo in pagina (company.office) e per il JSON-LD. */
+const officeAddress = {
+  street: 'Via dell’Abbazia 11/1',
+  postalCode: '33048',
+  locality: 'San Giovanni al Natisone',
+  region: 'UD',
+  country: 'IT',
+} as const;
+
 export const company = {
   legalName: 'RIVIT S.r.l.',
   vat: '02989690306',
-  office: 'Via dell’Abbazia 11/1, 33048 San Giovanni al Natisone (UD)',
+  address: officeAddress,
+  office: `${officeAddress.street}, ${officeAddress.postalCode} ${officeAddress.locality} (${officeAddress.region})`,
   // TODO: email/telefono/social ufficiali RIPIENO non presenti in brochure.
   email: null as string | null,
   social: [] as { label: string; url: string }[],

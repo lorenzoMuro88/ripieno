@@ -37,13 +37,14 @@ const org = {
   slogan: '*pasta alla mano',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Via dell’Abbazia 11/1',
-    postalCode: '33048',
-    addressLocality: 'San Giovanni al Natisone',
-    addressRegion: 'UD',
-    addressCountry: 'IT',
+    streetAddress: company.address.street,
+    postalCode: company.address.postalCode,
+    addressLocality: company.address.locality,
+    addressRegion: company.address.region,
+    addressCountry: company.address.country,
   },
-  sameAs: company.social.map((s) => s.url),
+  // sameAs solo se ci sono profili social reali
+  ...(company.social.length > 0 ? { sameAs: company.social.map((s) => s.url) } : {}),
 };
 const website = {
   '@context': 'https://schema.org',

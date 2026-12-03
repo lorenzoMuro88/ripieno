@@ -4,6 +4,7 @@ import '../styles/global.css';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BrandSprite from '../components/ui/BrandSprite.astro';
 import { t } from '../i18n/ui';
 import type { Locale, RouteKey } from '../i18n/config';
 
@@ -33,10 +34,28 @@ const ui = t(lang);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <SEO lang={lang} routeKey={routeKey} {...seo} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <!--
+      .js abilita lo stato iniziale nascosto dei reveal. Fail-safe: se animations.ts non segnala
+      di essersi inizializzato entro 3 s (bundle bloccato, lento o in errore) la classe viene tolta
+      e il contenuto resta visibile. Lo script inline gira solo al caricamento completo della pagina;
+      nelle navigazioni con View Transitions è animations.ts a gestire la classe.
+    -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        setTimeout(function () {
+          if (!window.__ripienoAnimReady) {
+            window.__ripienoRevealFallback = true;
+            d.classList.remove('js');
+          }
+        }, 3000);
+      })();
+    </script>
     <ClientRouter fallback="swap" />
   </head>
   <body data-header-tone={headerTone}>
+    <BrandSprite />
     <a class="skip-link" href="#main">{ui.a11y.skip}</a>
     <Header lang={lang} routeKey={routeKey} />
     <main id="main" tabindex="-1">

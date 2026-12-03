@@ -1,0 +1,25 @@
+---
+/**
+ * Simboli SVG del brand, inclusi una sola volta per pagina nel layout.
+ * Logo e payoff li richiamano con <use href="#…">: il colore arriva da currentColor.
+ */
+import { logoPaths, logoViewBox, payoffInner, payoffViewBox } from './brandSvg';
+---
+<svg class="brand-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ripieno-logo" viewBox={logoViewBox} overflow="visible">
+    {logoPaths.map((d) => <path d={d} />)}
+  </symbol>
+  <symbol id="ripieno-payoff" viewBox={payoffViewBox} overflow="visible">
+    <Fragment set:html={payoffInner} />
+  </symbol>
+</svg>
+
+<style>
+  /* non display:none: alcuni browser non renderizzano i <use> che puntano a simboli in un SVG nascosto così */
+  .brand-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+</style>

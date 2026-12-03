@@ -18,9 +18,10 @@ const { number, title, eyebrow, lead, bg, shape, rotate = -20 } = Astro.props;
 <section class="chapter" style={`--bg:${bg}`}>
   <div class="container chapter-inner">
     <div class="chapter-text">
-      <p class="num" data-reveal aria-hidden="true">{number}.</p>
-      <h1 data-split>{title}</h1>
-      <p class="eyebrow" data-reveal><strong>{eyebrow}</strong> — {lead}</p>
+      {/* ingresso solo CSS (.rise-in): il contenuto above the fold non aspetta JS */}
+      <p class="chapter-num rise-in" aria-hidden="true">{number}.</p>
+      <h1 class="rise-in" style="--rise-delay:0.1s">{title}</h1>
+      <p class="eyebrow rise-in" style="--rise-delay:0.2s"><strong>{eyebrow}</strong> {lead}</p>
       <slot />
     </div>
     <div class="chapter-shape" data-parallax="-0.15">
@@ -50,14 +51,6 @@ const { number, title, eyebrow, lead, bg, shape, rotate = -20 } = Astro.props;
       grid-template-columns: 1.3fr 1fr;
     }
   }
-  .num {
-    margin: 0;
-    font-size: clamp(3.5rem, 2.5rem + 5vw, 7rem);
-    font-weight: 800;
-    line-height: 1;
-    color: var(--purple);
-    letter-spacing: -0.04em;
-  }
   h1 {
     margin-bottom: 0.4em;
   }
@@ -65,6 +58,10 @@ const { number, title, eyebrow, lead, bg, shape, rotate = -20 } = Astro.props;
     max-width: 36ch;
     font-size: clamp(1.15rem, 1rem + 0.6vw, 1.6rem);
     color: var(--purple);
+  }
+  /* due livelli: titoletto in grassetto su una riga, descrizione sotto */
+  .eyebrow strong {
+    display: block;
   }
   .chapter-shape {
     display: flex;
