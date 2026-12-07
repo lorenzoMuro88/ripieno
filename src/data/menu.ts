@@ -17,15 +17,15 @@ export const menu: MenuItem[] = [
   {
     id: 'carbonara', name: 'Carbonara', color: 'yellow', shell: '#f2c94c', kind: 'savory', tags: ['pdo'],
     description: {
-      it: 'Con guanciale e Pecorino Romano DOP: un ripieno cremoso dal gusto ricco e iconico.',
-      en: 'With guanciale (cured pork cheek) and Pecorino Romano PDO: a creamy filling with a rich, iconic taste.',
+      it: 'Con guanciale e Pecorino Romano DOP: un ripieno cremoso dal gusto ricco.',
+      en: 'With guanciale (cured pork cheek) and Pecorino Romano PDO: a creamy filling with a rich taste.',
     },
   },
   {
     id: 'norma', name: 'Norma', color: 'purple', shell: '#7d3f7a', kind: 'savory', tags: ['vegetarian'],
     description: {
-      it: 'Con melanzane, pomodoro italiano e ricotta salata grattugiata. Un omaggio ai sapori autentici della Sicilia.',
-      en: 'With traditional aubergines, Italian tomatoes and grated ricotta salata. A tribute to the authentic flavours of Sicily.',
+      it: 'Con melanzane, pomodoro italiano e ricotta salata grattugiata. Un classico della cucina siciliana.',
+      en: 'With aubergines, Italian tomatoes and grated ricotta salata. A Sicilian classic.',
     },
   },
   {
@@ -38,8 +38,8 @@ export const menu: MenuItem[] = [
   {
     id: 'pesto', name: 'Pesto', color: 'olive', shell: '#7ea04a', kind: 'savory', tags: ['pdo', 'vegetarian'],
     description: {
-      it: 'Con Basilico Genovese DOP: la freschezza aromatica dell’autentica ricetta ligure.',
-      en: 'With Basilico Genovese PDO: the aromatic freshness of the authentic Ligurian recipe.',
+      it: 'Con Basilico Genovese DOP: il profumo della ricetta ligure.',
+      en: 'With Basilico Genovese PDO: the fragrance of the Ligurian recipe.',
     },
   },
   {
@@ -74,8 +74,8 @@ export const menu: MenuItem[] = [
     id: 'pane-burro-marmellata', name: 'Pane, Burro e Marmellata', color: 'orange', shell: '#f3c23a', kind: 'sweet',
     subtitle: { it: 'Merenda della tradizione', en: 'Bread, Butter & Jam' },
     description: {
-      it: 'Con burro e confettura di frutta selezionata: il gusto autentico della merenda italiana di una volta.',
-      en: 'With butter and selected fruit jam: the authentic taste of tradition, inspired by the classic Italian snack.',
+      it: 'Con burro e confettura di frutta selezionata: la merenda italiana di una volta.',
+      en: 'With butter and selected fruit jam: the old-fashioned Italian afternoon snack.',
     },
   },
   {
