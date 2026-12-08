@@ -193,6 +193,7 @@ const data = await Promise.all(
     overflow: auto;
   }
   .list-item {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.85rem;
@@ -208,6 +209,13 @@ const data = await Promise.all(
     transition:
       transform 0.35s var(--ease-bounce),
       border-color 0.3s;
+  }
+  /* l'area di hover copre anche lo spazio lasciato dallo spostamento a destra,
+     così il bordo sinistro non "scappa" da sotto il cursore e non sfarfalla */
+  .list-item::before {
+    content: '';
+    position: absolute;
+    inset: -2px -2px -2px -10px;
   }
   .list-item:hover,
   .list-item[aria-pressed='true'] {

@@ -78,8 +78,8 @@ function splitHeadings() {
 /** Logo dell'hero: le lettere "cadono" e rimbalzano come pasta morbida. */
 function heroLogo() {
   document.querySelectorAll<SVGElement>('[data-logo-animate]').forEach((svg) => {
-    const letters = svg.querySelectorAll('.logo-letter');
-    gsap.from(letters, {
+    const letters = svg.querySelectorAll<SVGPathElement>('.logo-letter');
+    const intro = gsap.from(letters, {
       y: -160,
       rotate: () => gsap.utils.random(-10, 10),
       scaleY: 1.3,
@@ -89,13 +89,41 @@ function heroLogo() {
       stagger: 0.07,
       delay: 0.2,
     });
-    if (fine()) {
-      letters.forEach((l) => {
-        const enter = () => gsap.fromTo(l, { scaleY: 0.82, scaleX: 1.12 }, { scaleY: 1, scaleX: 1, duration: 0.8, ease: 'elastic.out(1.2, 0.35)' });
-        l.addEventListener('pointerenter', enter);
-        cleanups.push(() => l.removeEventListener('pointerenter', enter));
+    if (!fine()) return;
+
+    // Il bersaglio dell'hover NON è la lettera che si deforma: se lo fosse, lo schiacciamento
+    // la farebbe uscire da sotto il cursore (pointerleave), poi rientrare (pointerenter) e
+    // ripartire da capo in loop. Inoltre R, P, O hanno "buchi" che riattivano l'evento.
+    // Uso quindi un rettangolo trasparente e fermo, grande quanto la lettera a riposo.
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    letters.forEach((l) => {
+      const b = l.getBBox();
+      const hit = document.createElementNS(SVG_NS, 'rect');
+      hit.setAttribute('x', String(b.x));
+      hit.setAttribute('y', String(b.y));
+      hit.setAttribute('width', String(b.width));
+      hit.setAttribute('height', String(b.height));
+      hit.setAttribute('fill', 'transparent');
+      hit.setAttribute('class', 'logo-hit');
+      svg.appendChild(hit);
+
+      let squish: gsap.core.Tween | undefined;
+      const enter = () => {
+        // niente hover finché le lettere stanno ancora cadendo (stesse proprietà animate),
+        // e non si riparte mentre il rimbalzo precedente è ancora in corso
+        if (intro.isActive() || squish?.isActive()) return;
+        squish = gsap.fromTo(
+          l,
+          { scaleY: 0.82, scaleX: 1.12 },
+          { scaleY: 1, scaleX: 1, duration: 0.8, ease: 'elastic.out(1.2, 0.35)', overwrite: 'auto' },
+        );
+      };
+      hit.addEventListener('pointerenter', enter);
+      cleanups.push(() => {
+        hit.removeEventListener('pointerenter', enter);
+        hit.remove();
       });
-    }
+    });
   });
 }
 
