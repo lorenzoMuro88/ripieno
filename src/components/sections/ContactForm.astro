@@ -1,9 +1,5 @@
 ---
-/**
- * Modulo di candidatura/contatto.
- * Endpoint configurabile con PUBLIC_FORM_ENDPOINT (es. Formspree, Netlify Forms, funzione serverless, CRM).
- * Senza endpoint il modulo funziona in modalità dimostrativa e non invia dati.
- */
+// Senza PUBLIC_FORM_ENDPOINT il modulo è dimostrativo e non invia nulla.
 import { t } from '../../i18n/ui';
 import { routes, type Locale } from '../../i18n/config';
 import { fretail } from '../../data/brand';
@@ -71,7 +67,6 @@ const privacyLabel = f.privacy.replace('{privacy}', routes.privacy[lang]);
     <textarea id="cf-message" name="message" rows="5"></textarea>
   </div>
 
-  <!-- honeypot anti-spam -->
   <div class="hp" aria-hidden="true">
     <label for="cf-company">Company</label>
     <input id="cf-company" name="company" type="text" tabindex="-1" autocomplete="off" />

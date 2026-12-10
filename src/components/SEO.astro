@@ -14,7 +14,7 @@ interface Props {
   breadcrumb?: { name: string; url: string }[];
 }
 
-const { lang, routeKey, title, description, image = '/og/og-default.jpg', imageAlt = 'RIPIENO – pasta alla mano', noindex = false, jsonLd = [], breadcrumb } = Astro.props;
+const { lang, routeKey, title, description, image = '/og/og-default.jpg', imageAlt = 'RIPIENO, pasta alla mano', noindex = false, jsonLd = [], breadcrumb } = Astro.props;
 const site = Astro.site!;
 const canonical = new URL(routeKey ? routes[routeKey][lang] : Astro.url.pathname, site).href;
 const fullTitle = title.includes('RIPIENO') ? title : `${title} | RIPIENO`;

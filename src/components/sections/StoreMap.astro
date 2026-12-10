@@ -1,9 +1,5 @@
 ---
-/**
- * Mappa store: Leaflet + tile OpenStreetMap caricati solo quando la mappa entra in viewport.
- * Al clic su un pin (o su una voce dell'elenco) si apre la scheda con foto e descrizione.
- * L'elenco HTML è sempre presente: funziona senza JS, è indicizzabile e accessibile da tastiera.
- */
+// L'elenco HTML resta anche senza JS; la mappa lo affianca.
 import { getImage } from 'astro:assets';
 import { stores, hasPlaceholderStores } from '../../data/stores';
 import { t } from '../../i18n/ui';
@@ -210,8 +206,7 @@ const data = await Promise.all(
       transform 0.35s var(--ease-bounce),
       border-color 0.3s;
   }
-  /* l'area di hover copre anche lo spazio lasciato dallo spostamento a destra,
-     così il bordo sinistro non "scappa" da sotto il cursore e non sfarfalla */
+  /* estende l'area di hover per evitare lo sfarfallio */
   .list-item::before {
     content: '';
     position: absolute;
@@ -259,7 +254,6 @@ const data = await Promise.all(
     color: #6d4a00;
   }
 
-  /* scheda dettaglio: scorre sopra l'elenco */
   .detail {
     position: absolute;
     inset: 0;
@@ -334,7 +328,7 @@ const data = await Promise.all(
     opacity: 0.8;
   }
 
-  /* --- Leaflet: pin e controlli nel linguaggio del brand --- */
+  /* Leaflet */
   .stores :global(.leaflet-tile-pane) {
     filter: grayscale(1) sepia(0.35) saturate(1.4) hue-rotate(-10deg) brightness(1.04) contrast(0.92);
   }

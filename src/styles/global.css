@@ -1,9 +1,4 @@
-/* =========================================================
-   RIPIENO – design tokens e base
-   Palette e motivi grafici ripresi dalla brochure:
-   semicerchi ruotati, bordi tratteggiati, frecce a ricciolo,
-   foto ritagliate con bordi "strappati", pill del payoff.
-   ========================================================= */
+/* RIPIENO: token e stili base */
 @import '@fontsource-variable/dm-sans/wght.css';
 @import '@fontsource/bagel-fat-one/latin-400.css';
 
@@ -285,7 +280,6 @@ strong {
     transform 0.35s var(--ease-bounce),
     box-shadow 0.35s;
 }
-/* il riempimento al passaggio è un semicerchio che ruota, come nei motivi della brochure */
 .btn::before {
   content: '';
   position: absolute;
@@ -349,9 +343,7 @@ strong {
   background-size: 100% 2px;
 }
 
-/* ---------- animazioni: stato iniziale ---------- */
-/* Gli elementi partono visibili: è JS che li nasconde prima di animarli.
-   Così senza JS (o con reduced motion) il contenuto è sempre leggibile. */
+/* nascosti solo se c'è JS */
 .js [data-reveal] {
   opacity: 0;
 }

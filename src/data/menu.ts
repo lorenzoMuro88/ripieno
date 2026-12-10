@@ -6,7 +6,6 @@ export interface MenuItem {
   name: string; // nome di prodotto, invariato tra le lingue
   subtitle?: Record<Locale, string>;
   color: BrandColor;
-  /** colore della pasta, usato per disegnare il raviolo illustrato */
   shell: string;
   kind: 'savory' | 'sweet';
   description: Record<Locale, string>;

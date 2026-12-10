@@ -1,8 +1,5 @@
 ---
-/**
- * Logotipo vettoriale estratto dalla brochure. Ogni lettera è un <path>
- * separato con classe .logo-letter, così può essere animata singolarmente.
- */
+// Logo estratto dalla brochure, una <path> per lettera.
 import raw from '../../assets/brand/logo.svg?raw';
 interface Props {
   class?: string;
@@ -10,7 +7,7 @@ interface Props {
   animate?: boolean;
 }
 const { class: cls = '', title = 'RIPIENO', animate = false } = Astro.props;
-// Nel file i path sono in ordine I,P,I,E,N,O,R: riordino per avere R per prima (utile allo stagger).
+// nel file la R è in fondo: la sposto in testa per l'animazione
 const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1];
 const paths = [...raw.matchAll(/<path d="([^"]+)"\/>/g)].map((m) => m[1]);
 const ordered = [paths[6], ...paths.slice(0, 6)];
@@ -37,7 +34,6 @@ const ordered = [paths[6], ...paths.slice(0, 6)];
     transform-box: fill-box;
     transform-origin: 50% 100%;
   }
-  /* le aree di hover (aggiunte via JS) sono le uniche a ricevere il puntatore */
   :global(.logo:has(.logo-hit)) .logo-letter {
     pointer-events: none;
   }

@@ -24,7 +24,7 @@ const ui = t(lang);
 const s = ui.stores;
 const site = Astro.site!;
 
-// Dati strutturati solo per store reali (mai per i placeholder dimostrativi).
+// JSON-LD solo per gli store reali
 const storesLd = stores
   .filter((st) => !st.placeholder)
   .map((st) => ({

@@ -1,4 +1,4 @@
-# RIPIENO – sito web
+# RIPIENO: sito web
 
 Sito multilingua (IT/EN) in [Astro](https://astro.build) con animazioni GSAP e micro-interazioni. Contenuti e stile ripresi dalla brochure digitale (ott. 2026).
 
@@ -27,12 +27,12 @@ Il sito è statico: `wrangler.jsonc` dice al Worker di servire la cartella `dist
 
 ## Struttura
 
-- `src/i18n/config.ts` – lingue e slug localizzati (`/chi-siamo/` ↔ `/en/about/`…)
-- `src/i18n/ui.ts` – tutti i testi IT/EN, meta title/description, alt delle immagini
-- `src/data/` – palette, dati societari, menù (11 RIPIENI), store
-- `src/components/pages/` – una vista per pagina, condivisa tra le lingue; `src/pages/` contiene solo le rotte
-- `src/scripts/animations.ts` – reveal on scroll, logo animato lettera per lettera, frecce tratteggiate che si disegnano, semicerchi che ruotano con lo scroll, tilt delle card, bottoni magnetici. Rispetta `prefers-reduced-motion`
-- `src/scripts/storeMap.ts` – mappa Leaflet caricata solo quando entra nel viewport
+- `src/i18n/config.ts`: lingue e slug localizzati (`/chi-siamo/` ↔ `/en/about/`…)
+- `src/i18n/ui.ts`: tutti i testi IT/EN, meta title/description, alt delle immagini
+- `src/data/`: palette, dati societari, menù (11 RIPIENI), store
+- `src/components/pages/`: una vista per pagina, condivisa tra le lingue; `src/pages/` contiene solo le rotte
+- `src/scripts/animations.ts`: comparsa allo scroll, logo animato, frecce che si disegnano, semicerchi che ruotano. Rispetta `prefers-reduced-motion`
+- `src/scripts/storeMap.ts`: mappa Leaflet caricata solo quando entra nel viewport
 
 ## SEO già predisposto
 

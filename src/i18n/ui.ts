@@ -1,9 +1,8 @@
 import type { Locale } from './config';
 
 /**
- * Testi dell'interfaccia e contenuti di pagina.
- * Fonte: brochure "Ripieno – Brochure digitale EN" (ott. 2026).
- * La versione IT è una traduzione dalla brochure inglese: va validata dal cliente.
+ * Testi del sito. Fonte: brochure EN (ott. 2026).
+ * L'italiano è tradotto dalla brochure: da far validare al cliente.
  */
 const it = {
   site: {
@@ -18,7 +17,7 @@ const it = {
     closeMenu: 'Chiudi il menu',
     mainNav: 'Navigazione principale',
     langSwitch: 'Cambia lingua',
-    home: 'RIPIENO – torna alla home',
+    home: 'RIPIENO, torna alla home',
     close: 'Chiudi',
   },
   nav: {
@@ -41,32 +40,32 @@ const it = {
   },
   meta: {
     home: {
-      title: 'RIPIENO – Pasta alla mano, il nuovo street food italiano',
+      title: 'RIPIENO | Pasta alla mano, il nuovo street food italiano',
       description:
         'La pasta esce dal piatto ed entra nella vita di tutti i giorni: Carbonara, Amatriciana, Pesto e molti altri primi italiani in un guscio di pasta da mangiare con le mani.',
     },
     about: {
-      title: 'Chi siamo – La storia di RIPIENO',
+      title: 'Chi siamo | La storia di RIPIENO',
       description:
         'Dall’idea di Livio Pesle a un prodotto brevettato: la storia, la vision e la mission di RIPIENO, il nuovo fast food italiano.',
     },
     menu: {
-      title: 'Menù e prodotto – I RIPIENI salati e dolci',
+      title: 'Menù e prodotto | I RIPIENI salati e dolci',
       description:
         'Carbonara, Norma, Pomodoro, Pesto, Tonno, Ragù, Amatriciana, Cacio e Pepe e i RIPIENI dolci: ingredienti DOP e IGP, colori 100% naturali, pronti in 3 minuti.',
     },
     stores: {
-      title: 'Gli store RIPIENO – Trova il corner più vicino',
+      title: 'Gli store RIPIENO | Trova il corner più vicino',
       description:
         'Scopri dove trovare i corner RIPIENO: centri commerciali, department store, travel retail ed eventi. Mappa degli store e prossime aperture.',
     },
     franchising: {
-      title: 'Franchising RIPIENO – Apri un corner chiavi in mano',
+      title: 'Franchising RIPIENO | Apri un corner chiavi in mano',
       description:
         'Un format brevettato, operations snelle e un modello chiavi in mano con costi chiari: scopri il franchising RIPIENO e i passi per aprire il tuo corner.',
     },
     contact: {
-      title: 'Contatti – Parla con il team RIPIENO',
+      title: 'Contatti | Parla con il team RIPIENO',
       description:
         'Vuoi portare RIPIENO nella tua città? Invia la tua candidatura: lo sviluppo commerciale è seguito da FRetail Srl.',
     },
@@ -99,30 +98,29 @@ const it = {
     chapter: 'Il mondo RIPIENO',
     chapterLead: 'Storia, vision, mission e identità',
     historyTitle: 'La storia del brand',
-    historyKicker: 'Da un background internazionale a una rivoluzione italiana',
+    historyKicker: 'Come è nato RIPIENO',
     history: [
-      'Ogni grande idea ha bisogno di fondamenta solide. Il progetto <strong>RIPIENO</strong> nasce da <strong>Livio Pesle</strong>, figura di spicco dell’imprenditoria italiana, ideatore di brevetti innovativi e fondatore di Evergreen Life Products, azienda con decine di milioni di euro di fatturato annuo e sedi in Europa e negli Stati Uniti.',
-      'Forte di un’esperienza internazionale nella crescita di imprese e nello sviluppo di nuovi prodotti, nel 2019 Pesle individua uno spazio vuoto nel mercato del food-to-go.',
-      'Ispirato dal successo globale dei dumpling asiatici, decide di applicare lo stesso concetto alla tradizione culinaria italiana. Il risultato, dopo quattro anni di ricerca intensiva, è <strong>RIPIENO</strong>: un prodotto davvero nuovo, con un processo produttivo <strong>protetto da brevetto internazionale</strong>.',
-      'Un nuovo formato di street food: i sapori preferiti d’Italia in un guscio di pasta pratico e moderno.',
+      '<strong>RIPIENO</strong> è un’idea di <strong>Livio Pesle</strong>, imprenditore, autore di diversi brevetti e fondatore di Evergreen Life Products, azienda con decine di milioni di euro di fatturato annuo e sedi in Europa e negli Stati Uniti.',
+      'Nel 2019 Pesle nota che nel food-to-go manca un prodotto italiano.',
+      'Prende come modello i dumpling asiatici e li applica ai primi della cucina italiana. Dopo quattro anni di ricerca nasce <strong>RIPIENO</strong>, con un processo produttivo <strong>protetto da brevetto internazionale</strong>.',
     ],
     founderAlt: 'Livio Pesle, fondatore di RIPIENO, in un uliveto in campagna',
     visionTitle: 'Vision',
     vision:
-      '<strong>RIPIENO</strong> è il simbolo globale di un nuovo fast food italiano, in cui <mark>la pasta esce dal piatto ed entra nella vita di tutti i giorni</mark>. Un nuovo modo di vivere lo stile italiano nel mondo: rilassato, moderno e accessibile.',
+      '<strong>RIPIENO</strong> è il simbolo globale di un nuovo fast food italiano, in cui <mark>la pasta esce dal piatto ed entra nella vita di tutti i giorni</mark>. Lo stile italiano, in versione rilassata e alla portata di tutti.',
     missionTitle: 'Mission',
     mission:
-      'Cambiare il modo di mangiare la pasta trasformandola in un’<mark>esperienza pratica, di qualità e coinvolgente</mark>: un prodotto artigianale “da passeggio”, fatto con ingredienti di prima scelta e pensato per essere gustato ovunque, senza rinunciare al <mark>gusto autentico della cucina italiana</mark>.',
+      'Cambiare il modo di mangiare la pasta: un prodotto artigianale <mark>da passeggio</mark>, fatto con ingredienti di prima scelta, che si mangia ovunque e <mark>sa di cucina italiana</mark>.',
     visionAlt: 'Due ragazzi ridono mangiando RIPIENI colorati in una piazza italiana al tramonto',
     experienceTitle: 'L’esperienza in store',
     experienceLead:
-      'Per chi sceglie <strong>RIPIENO</strong> l’esperienza in negozio è veloce e coinvolgente. Il percorso è semplice: <strong>il protagonista è il prodotto</strong>.',
+      'In negozio si fa in fretta, e al centro c’è <strong>il prodotto</strong>.',
     experienceSteps: [
       'Il cliente entra, sceglie e ordina rapidamente al banco. In pochi minuti ha in mano il suo RIPIENO, caldo e appena cotto.',
-      'Durante la breve attesa, l’esperienza si arricchisce di brevi video che raccontano la storia del brand.',
+      'Mentre aspetta, sugli schermi scorrono brevi video sulla storia del brand.',
     ],
     experienceHighlight:
-      'Il momento clou? Il primo morso: lo street food diventa sorpresa e puro piacere, evocando i sapori dei primi più amati della cultura italiana.',
+      'Poi il primo morso, e dentro c’è una carbonara, un ragù, un cacio e pepe.',
     experienceAlt: 'Primo piano di una mano che tiene un RIPIENO giallo',
   },
 
@@ -131,13 +129,13 @@ const it = {
     chapter: 'Pasta alla mano',
     chapterLead: 'Prodotto, qualità e gamma',
     intro:
-      'I sapori iconici della tradizione italiana in una forma completamente nuova: un morbido guscio di pasta colorata, da mangiare con le mani. <strong>Ricette bilanciate per il perfetto mix di gusto e consistenza.</strong>',
+      'I primi classici della cucina italiana chiusi in un guscio di pasta colorata, da mangiare con le mani.',
     ingredientsAlt: 'Tre RIPIENI giallo, rosso e verde su marmo con basilico, pinoli, pepe, pomodoro e formaggio',
     qualities: [
       { title: 'Eccellenza e territorio', text: 'Rigorosa selezione delle migliori materie prime italiane, garantite da certificazioni DOP e IGP.' },
       { title: 'Bello, buono e naturale', text: 'Solo coloranti 100% naturali e ricette bilanciate per il morso perfetto, tra gusto e consistenza.' },
       { title: 'Completo ed equilibrato', text: 'Un pasto ispirato alla dieta mediterranea.' },
-      { title: 'Identità inconfondibile', text: 'Il punto d’incontro tra la grande tradizione culinaria e l’innovazione dello street food.' },
+      { title: 'Tradizione da strada', text: 'Ricette di casa in un formato da street food.' },
     ],
     savoryTitle: 'I RIPIENI salati',
     sweetTitle: 'I RIPIENI dolci',
@@ -167,7 +165,7 @@ const it = {
     channelsTitle: 'I canali',
     cornerTitle: 'Il corner',
     cornerText:
-      'Pensato come una vera vetrina per i nostri <strong>RIPIENI</strong>, il corner unisce stile e uso intelligente dello spazio. Il layout è organizzato in <strong>tre aree funzionali</strong>:',
+      'Il corner fa da vetrina ai <strong>RIPIENI</strong> e occupa pochi metri quadri. È diviso in tre aree:',
     cornerAreas: [
       { title: 'Un’area cottura semi-chiusa', text: 'che mantiene il banco sempre in ordine;' },
       { title: 'Un’area espositiva', text: 'dedicata a mettere in risalto il prodotto;' },
@@ -175,7 +173,7 @@ const it = {
     ],
     cornerPlanAlt: 'Pianta tecnica del corner RIPIENO di 5 x 3 metri con area cottura, vetrina refrigerata e cassa',
     designTitle: 'Layout e design',
-    designLead: 'Un interior moderno e luminoso, con il calore di una cucina di casa.',
+    designLead: 'Luminoso e moderno, con materiali da cucina di casa.',
     design: [
       { text: 'I <strong>RIPIENI</strong> sono esposti su <mark>tradizionali taglieri in legno chiaro</mark>, un omaggio alle nostre radici artigiane.', alt: 'Pasta fresca colorata esposta in cassette di legno chiaro' },
       { text: 'Il cuore dello store è l’<mark>elegante top in marmo bianco di Carrara</mark>: piano di lavoro e invitante bancone snack.', alt: 'Dettaglio di un piano in marmo bianco di Carrara' },
@@ -189,11 +187,11 @@ const it = {
     chapter: 'Perché RIPIENO',
     chapterLead: 'I vantaggi del format e della partnership',
     intro:
-      'Scegliere <strong>RIPIENO</strong> significa investire in un concept brevettato e senza concorrenti diretti, che <strong>unisce il fascino della tradizione italiana alla redditività dello street food</strong>.',
+      '<strong>RIPIENO</strong> è un concept brevettato che porta i primi italiani nel formato dello street food.',
     intro2:
-      'Un modello di business solido grazie a un’<strong>offerta unica</strong> e a un <strong>target ampio e trasversale</strong>. Processi operativi rapidi significano alta rotazione, basso costo del lavoro e una gestione semplice.',
+      'La preparazione è rapida: più ordini all’ora, meno personale e una gestione semplice.',
     targetTitle: 'Target e canali',
-    targetLead: '<strong>RIPIENO</strong> è pensato per <strong>chi è in movimento</strong> e parla a un pubblico ampio e moderno:',
+    targetLead: '<strong>RIPIENO</strong> è pensato per <strong>chi è in movimento</strong> e si rivolge a:',
     audiences: ['Gen Z', 'Millennials', 'Professionisti', 'Famiglie', 'Viaggiatori'],
     channelsLead: 'Il format rende al meglio in location ad alto traffico:',
     channels: ['Centri commerciali', 'Department store', 'Travel retail', 'Eventi'],
@@ -201,46 +199,46 @@ const it = {
     targetAlt: 'Una ragazza sorridente in camicia gialla tiene un RIPIENO viola e una carta d’imbarco',
     receivesTitle: 'Cosa riceve il franchisee',
     receives: [
-      { title: 'Brand e prodotto', text: 'L’uso del marchio <strong>RIPIENO</strong>, sinonimo di qualità e di un <mark>approccio innovativo alla tradizione italiana</mark>.' },
+      { title: 'Brand e prodotto', text: 'L’uso del marchio <strong>RIPIENO</strong> e delle sue <mark>ricette</mark>.' },
       { title: 'Logistica semplificata', text: 'Approvvigionamenti centralizzati tramite <mark>un’unica piattaforma d’acquisto</mark>.' },
       { title: 'Ricerca e sviluppo', text: 'Sviluppo continuo <mark>di nuove ricette</mark>.' },
-      { title: 'Design e comunicazione', text: 'Consulenza tecnica e architettonica per l’<mark>adattamento ottimale degli spazi e grafiche in-store su misura</mark>.' },
-      { title: 'Formazione e procedure', text: 'Manuali operativi, video di training e <mark>formazione continua dello staff</mark>, con procedure chiare per <mark>massimizzare il flusso clienti</mark> e le performance di cassa.' },
+      { title: 'Design e comunicazione', text: 'Consulenza tecnica e architettonica per <mark>adattare il corner al locale</mark> e grafiche in-store su misura.' },
+      { title: 'Formazione e procedure', text: 'Manuali operativi, video di training e <mark>formazione continua dello staff</mark>, con procedure per <mark>servire più clienti</mark> nei momenti di picco.' },
       { title: 'Trasparenza', text: 'Business plan dedicato e pacchetto di apertura chiavi in mano, con <mark>costi chiari e definiti</mark> fin dal primo giorno.' },
     ],
     uniqueTitle: 'Un format pensato per il retail',
     performanceTitle: 'Business e performance',
-    performanceLead: 'I numeri che contano: margini e redditività. La forza del format <strong>RIPIENO</strong> produce risultati concreti.',
+    performanceLead: 'Margini e punto di pareggio sono stimati nel business plan di ogni store.',
     performance: [
-      'Il costo del venduto è progettato per massimizzare la redditività dello store.',
-      'Ogni store è accompagnato verso un break-even mensile chiaro.',
+      'Il costo del venduto è calcolato per lasciare un margine alto allo store.',
+      'Ogni store ha un obiettivo di break-even mensile.',
     ],
     performanceAlt: 'Due mani si passano un RIPIENO verde e uno al pepe',
     leanTitle: 'Operations snelle',
-    leanLead: 'Un servizio veloce e semplice è il motore del format.',
+    leanLead: 'Il format regge sulla velocità del servizio.',
     lean: [
-      'Grazie a tempi di rigenerazione molto brevi, il prodotto arriva al cliente in <strong>soli 3 minuti</strong>.',
-      'Questo si traduce in molti ordini all’ora e in un <strong>servizio fluido anche nei momenti di picco</strong>.',
+      'Il prodotto si rigenera in fretta e arriva al cliente in <strong>3 minuti</strong>.',
+      'Molti ordini all’ora, <strong>niente code nei momenti di picco</strong>.',
     ],
     leanScalable:
-      '<strong>Dal punto di vista operativo il modello è scalabile al 100%:</strong> richiede solo l’attrezzatura essenziale (piastre Spidocook, banco refrigerato e freezer) e un team agile, senza bisogno di chef.',
+      'Servono solo piastre Spidocook, un banco refrigerato e un freezer. <strong>Non serve uno chef.</strong>',
     leanAlt: 'Un ragazzo con occhiali da sole addenta un RIPIENO rosso',
     investTitle: 'Investimento',
     investSubtitle: 'CAPEX, fee e modello chiavi in mano',
     investText:
-      'Investire in <strong>RIPIENO</strong> significa avere il controllo finanziario dal primo giorno. L’azienda offre un modello di apertura chiavi in mano, con una struttura dei costi chiara, trasparente e definita nel business plan.',
-    investLead: 'Le principali voci di investimento, definite in fase di trattativa commerciale, si basano su <strong>tre pilastri</strong>:',
+      'L’apertura è chiavi in mano e i costi sono scritti nel business plan fin dall’inizio.',
+    investLead: 'Le voci di investimento, definite in trattativa, sono tre:',
     pillars: ['Fee d’ingresso', 'Costi di allestimento (CAPEX)', 'Royalty sulle vendite'],
     investAlt: 'File di RIPIENI colorati disposti a scacchiera su una superficie rosa',
     partnerTitle: 'Il piano di espansione',
     partnerText:
-      'Lo sviluppo commerciale è affidato a <strong>FRetail Srl</strong>, società specializzata nella creazione e nello sviluppo di food concept innovativi e scalabili, pronti per il mercato globale. FRetail accompagna imprenditori e brand in un percorso completo, dalla strategia alla gestione quotidiana, seguendo ogni aspetto del franchising e del retail.',
+      'Lo sviluppo commerciale è affidato a <strong>FRetail Srl</strong>, società che sviluppa food concept in franchising. FRetail segue i franchisee dalla scelta della location alla gestione quotidiana del punto vendita.',
     partnerAlt: 'Tre RIPIENI giallo, verde e rosa impilati su un piedistallo',
     stepsTitle: 'I prossimi passi',
-    stepsLead: 'Vuoi portare la rivoluzione della pasta nella tua città? Diventa protagonista del nuovo street food italiano.',
+    stepsLead: 'Dal primo contatto all’inaugurazione, in quattro passi.',
     steps: [
-      { title: 'Primo contatto', text: 'Invia la tua candidatura per fissare una call conoscitiva. Insieme analizzeremo le tue esigenze e il potenziale della tua zona.' },
-      { title: 'Business plan e fattibilità', text: 'Valutazione della location (o la cerchiamo insieme) e business plan su misura, per la massima trasparenza su costi e margini.' },
+      { title: 'Primo contatto', text: 'Invia la candidatura e fissiamo una call per parlare di te e della tua zona.' },
+      { title: 'Business plan e fattibilità', text: 'Valutiamo la location (o la cerchiamo insieme) e prepariamo un business plan con costi e margini.' },
       { title: 'Accordo e progetto', text: 'Firma dell’accordo e avvio della progettazione architettonica del tuo corner, in linea con l’identità del brand.' },
       { title: 'Start-up e inaugurazione', text: 'Consegna chiavi in mano del locale, formazione completa del team e supporto operativo nel giorno dell’inaugurazione.' },
     ],
@@ -259,7 +257,7 @@ const it = {
     h1: 'Contatti',
     lead: 'Iniziamo! Scrivici oggi stesso.',
     text:
-      'Lo sviluppo commerciale dei singoli store è curato dal nostro partner <strong>FRetail Srl</strong>, società con grande esperienza nella gestione e nello sviluppo di progetti retail, che fornisce ai franchisee tutto il supporto e gli strumenti per aprire e gestire il proprio store.',
+      'Le aperture sono seguite dal nostro partner <strong>FRetail Srl</strong>, che affianca i franchisee nell’apertura e nella gestione dello store.',
     formTitle: 'Candidati o chiedi informazioni',
     form: {
       name: 'Nome e cognome',
@@ -320,7 +318,7 @@ const en: Dict = {
     closeMenu: 'Close menu',
     mainNav: 'Main navigation',
     langSwitch: 'Change language',
-    home: 'RIPIENO – back to home',
+    home: 'RIPIENO, back to home',
     close: 'Close',
   },
   nav: {
@@ -343,32 +341,32 @@ const en: Dict = {
   },
   meta: {
     home: {
-      title: 'RIPIENO – Handheld pasta, the new Italian street food',
+      title: 'RIPIENO | Handheld pasta, the new Italian street food',
       description:
         'Pasta steps out of the plate and into everyday life: Carbonara, Amatriciana, Pesto and more Italian classics in a pasta shell made to be eaten with your hands.',
     },
     about: {
-      title: 'About us – The RIPIENO story',
+      title: 'About us | The RIPIENO story',
       description:
         'From Livio Pesle’s idea to a patented product: the history, vision and mission of RIPIENO, the new Italian fast food.',
     },
     menu: {
-      title: 'Menu & product – Savoury and sweet RIPIENI',
+      title: 'Menu & product | Savoury and sweet RIPIENI',
       description:
         'Carbonara, Norma, Pomodoro, Pesto, Tonno, Ragù, Amatriciana, Cacio e Pepe and sweet RIPIENI: PDO and PGI ingredients, 100% natural colours, ready in 3 minutes.',
     },
     stores: {
-      title: 'RIPIENO stores – Find your nearest corner',
+      title: 'RIPIENO stores | Find your nearest corner',
       description:
         'Find RIPIENO corners in shopping malls, department stores, travel retail and events. Store map and upcoming openings.',
     },
     franchising: {
-      title: 'RIPIENO franchising – Open a turnkey corner',
+      title: 'RIPIENO franchising | Open a turnkey corner',
       description:
         'A patented format, lean operations and a turnkey model with clear costs: discover the RIPIENO franchise and the steps to open your own corner.',
     },
     contact: {
-      title: 'Contact – Talk to the RIPIENO team',
+      title: 'Contact | Talk to the RIPIENO team',
       description:
         'Want to bring RIPIENO to your city? Send your application: commercial development is managed by FRetail Srl.',
     },
@@ -401,30 +399,29 @@ const en: Dict = {
     chapter: 'The RIPIENO world',
     chapterLead: 'History, vision, mission & identity',
     historyTitle: 'Brand history',
-    historyKicker: 'From a global background to an Italian revolution',
+    historyKicker: 'How RIPIENO started',
     history: [
-      'Every big idea needs solid foundations. The <strong>RIPIENO</strong> project was created by <strong>Livio Pesle</strong>, a prominent figure of Italian entrepreneurship, creator of innovative patents and founder of Evergreen Life Products, an established company with tens of millions of euros in annual revenue and offices in Europe and the United States.',
-      'With international experience in growing businesses and developing new products, in 2019 Pesle identified a gap in the food-to-go market.',
-      'Inspired by the global success of Asian dumplings, he decided to apply the same concept to Italian culinary tradition. The result of this vision, after four years of intensive research, is <strong>RIPIENO</strong>: a truly new product with a production process <strong>protected by an international patent</strong>.',
-      'A new street food format: Italy’s favourite flavours in a practical, modern pasta shell.',
+      '<strong>RIPIENO</strong> is the idea of <strong>Livio Pesle</strong>, an entrepreneur, holder of several patents and founder of Evergreen Life Products, a company with tens of millions of euros in annual revenue and offices in Europe and the United States.',
+      'In 2019 Pesle noticed that food-to-go had no Italian product.',
+      'He took Asian dumplings as a model and applied the idea to Italian pasta dishes. Four years of research later came <strong>RIPIENO</strong>, with a production process <strong>protected by an international patent</strong>.',
     ],
     founderAlt: 'Livio Pesle, founder of RIPIENO, standing in an olive grove in the countryside',
     visionTitle: 'Vision',
     vision:
-      '<strong>RIPIENO</strong> is the global symbol of a new kind of Italian fast food, where <mark>pasta steps out of the plate and enters everyday life</mark>. A new way to experience the Italian lifestyle worldwide: relaxed, modern and accessible.',
+      '<strong>RIPIENO</strong> is the global symbol of a new kind of Italian fast food, where <mark>pasta steps out of the plate and enters everyday life</mark>. Italian style, relaxed and within everyone’s reach.',
     missionTitle: 'Mission',
     mission:
-      'To change the way people eat pasta by turning it into a practical, high-quality and <mark>engaging experience</mark>: an artisanal “handheld” product made with top-tier ingredients and designed to be enjoyed anywhere, without sacrificing the <mark>authentic taste of Italian cuisine</mark>.',
+      'To change the way people eat pasta: an artisanal <mark>handheld</mark> product, made with top-quality ingredients, that you can eat anywhere and that <mark>tastes of Italian cooking</mark>.',
     visionAlt: 'Two young people laughing while eating colourful RIPIENI in an Italian square at dusk',
     experienceTitle: 'The in-store experience',
     experienceLead:
-      'For those who choose <strong>RIPIENO</strong>, the in-store experience is fast and engaging. The customer journey is designed to be simple: <strong>the product itself is the star</strong>.',
+      'In store everything moves quickly, and <strong>the product</strong> is the focus.',
     experienceSteps: [
       'The customer walks in, makes a choice and quickly orders at the counter. Within a few minutes, they are holding their RIPIENO, hot and freshly cooked.',
-      'During the brief wait, the experience is enriched by short videos that tell the brand’s story.',
+      'While they wait, screens play short videos about the brand’s story.',
     ],
     experienceHighlight:
-      'The highlight of the journey? The very first bite, when street food becomes a moment of surprise and pure pleasure, evoking the flavours of Italy’s most beloved first courses.',
+      'Then the first bite, and inside there’s a carbonara, a ragù, a cacio e pepe.',
     experienceAlt: 'Close-up of a hand holding a yellow RIPIENO',
   },
 
@@ -433,13 +430,13 @@ const en: Dict = {
     chapter: 'Handheld pasta',
     chapterLead: 'Product, quality & range',
     intro:
-      'The iconic flavours of Italian tradition in a completely brand-new form: a soft shell of colourful pasta, made to be eaten with your hands. <strong>Perfectly balanced recipes for the perfect mix of flavour and texture.</strong>',
+      'Classic Italian pasta dishes sealed in a colourful pasta shell, made to be eaten with your hands.',
     ingredientsAlt: 'Yellow, red and green RIPIENI on marble with basil, pine nuts, pepper, tomato and cheese',
     qualities: [
       { title: 'Excellence and local heritage', text: 'Rigorous selection of the finest Italian raw materials, guaranteed by PDO and PGI certifications.' },
       { title: 'Beautiful, delicious and natural', text: 'Exclusive use of 100% natural colourings and balanced recipes for the perfect bite of flavour and texture.' },
       { title: 'Complete and balanced', text: 'A meal inspired by the Mediterranean diet.' },
-      { title: 'Unmistakable identity', text: 'The meeting point between great culinary tradition and street food innovation.' },
+      { title: 'Street-style tradition', text: 'Home recipes in a street food format.' },
     ],
     savoryTitle: 'Savoury RIPIENI',
     sweetTitle: 'Sweet RIPIENI',
@@ -468,7 +465,7 @@ const en: Dict = {
     channelsTitle: 'Channels',
     cornerTitle: 'The corner',
     cornerText:
-      'Designed as a true showcase for our <strong>RIPIENI</strong>, the corner combines style with smart use of space. The layout is structured into <strong>three functional areas</strong>:',
+      'The corner is a showcase for <strong>RIPIENI</strong> and takes up only a few square metres. It has three areas:',
     cornerAreas: [
       { title: 'A semi-enclosed cooking area', text: 'that keeps the counter tidy;' },
       { title: 'A display area', text: 'dedicated to highlighting the product;' },
@@ -476,7 +473,7 @@ const en: Dict = {
     ],
     cornerPlanAlt: 'Technical floor plan of the 5 x 3 metre RIPIENO corner with cooking area, refrigerated display and checkout',
     designTitle: 'Store layout and design',
-    designLead: 'The interior design feels modern and light, with the warmth of a home kitchen.',
+    designLead: 'Bright and modern, with home-kitchen materials.',
     design: [
       { text: '<strong>RIPIENI</strong> are displayed on <mark>traditional light-wood boards</mark>, a tribute to our artisan roots.', alt: 'Colourful fresh pasta displayed in light-wood trays' },
       { text: 'The centrepiece of the store is the <mark>elegant white Carrara marble top</mark>: a practical work surface and an inviting snack counter.', alt: 'Detail of a white Carrara marble top' },
@@ -490,11 +487,11 @@ const en: Dict = {
     chapter: 'Why RIPIENO',
     chapterLead: 'The advantages of the format & partnership',
     intro:
-      'Choosing <strong>RIPIENO</strong> means investing in a patent-protected concept with no direct competitors, <strong>combining the appeal of Italian tradition with the profitability of street food</strong>.',
+      '<strong>RIPIENO</strong> is a patented concept that brings Italian pasta dishes into the street food format.',
     intro2:
-      'A strong business model, thanks to a <strong>unique offering</strong> and an <strong>extremely broad, diverse target audience</strong>. Operational processes ensure very fast preparation, resulting in high turnover, low labour costs and simple day-to-day running.',
+      'Preparation is fast: more orders per hour, fewer staff and simple day-to-day running.',
     targetTitle: 'Target audience and channels',
-    targetLead: '<strong>RIPIENO</strong> is designed for <strong>people on the move</strong> and engages a broad, modern audience:',
+    targetLead: '<strong>RIPIENO</strong> is designed for <strong>people on the move</strong> and targets:',
     audiences: ['Gen Z', 'Millennials', 'Professionals', 'Families', 'Travellers'],
     channelsLead: 'The format works best in high-traffic locations such as:',
     channels: ['Shopping malls', 'Department stores', 'Travel retail', 'Events'],
@@ -502,46 +499,46 @@ const en: Dict = {
     targetAlt: 'A smiling woman in a yellow shirt holding a purple RIPIENO and a boarding pass',
     receivesTitle: 'What the franchisee receives',
     receives: [
-      { title: 'Brand and product', text: 'Use of the <strong>RIPIENO</strong> brand, synonymous with quality and an <mark>innovative approach to Italian tradition</mark>.' },
+      { title: 'Brand and product', text: 'Use of the <strong>RIPIENO</strong> brand and its <mark>recipes</mark>.' },
       { title: 'Streamlined logistics', text: 'Centralised supplies through <mark>a single purchasing platform</mark>.' },
       { title: 'Research and development', text: 'Ongoing development <mark>of new recipes</mark>.' },
-      { title: 'Design and communication', text: 'Technical and architectural consulting for the <mark>optimal adaptation of spaces and custom in-store graphics</mark>.' },
-      { title: 'Training and procedures', text: 'Operating manuals, training videos and <mark>continuous staff training</mark>, with clear procedures to <mark>maximise customer flow</mark> and checkout performance.' },
+      { title: 'Design and communication', text: 'Technical and architectural consulting to <mark>fit the corner to your premises</mark>, plus custom in-store graphics.' },
+      { title: 'Training and procedures', text: 'Operating manuals, training videos and <mark>continuous staff training</mark>, with procedures to <mark>serve more customers</mark> at peak times.' },
       { title: 'Transparency', text: 'A dedicated business plan and turnkey opening package, with <mark>clear, fixed costs</mark> from day one.' },
     ],
     uniqueTitle: 'A format built for retail',
     performanceTitle: 'Business & performance',
-    performanceLead: 'The numbers that matter: margins and profitability. The strength of the <strong>RIPIENO</strong> format delivers strong results.',
+    performanceLead: 'Margins and break-even are estimated in each store’s business plan.',
     performance: [
-      'The cost of goods sold is designed to maximise the store’s profitability.',
-      'Each store is guided towards a clear monthly break-even.',
+      'The cost of goods sold is set to leave the store a high margin.',
+      'Each store has a monthly break-even target.',
     ],
     performanceAlt: 'Two hands passing a green RIPIENO and a peppered one',
     leanTitle: 'Lean operations',
-    leanLead: 'Fast, simple service is what drives the format.',
+    leanLead: 'The format runs on speed of service.',
     lean: [
-      'Thanks to very short reheating times, the product is delivered to the customer in <strong>just 3 minutes</strong>.',
-      'This translates into a high number of orders per hour and <strong>smooth service at peak times</strong>.',
+      'The product reheats quickly and reaches the customer in <strong>3 minutes</strong>.',
+      'Plenty of orders per hour, <strong>no queues at peak times</strong>.',
     ],
     leanScalable:
-      '<strong>Operationally, the model is 100% scalable:</strong> it requires only essential equipment (Spidocook plates, a refrigerated counter and a freezer unit) and an agile team, with no need for trained chefs.',
+      'All it takes is Spidocook plates, a refrigerated counter and a freezer. <strong>No chef needed.</strong>',
     leanAlt: 'A man with sunglasses biting into a red RIPIENO',
     investTitle: 'Investment',
     investSubtitle: 'CAPEX, fees & turnkey model',
     investText:
-      'Investing in <strong>RIPIENO</strong> means having financial control from day one. The company offers a turnkey opening model based on a cost structure that is clear, transparent and strictly defined by the business plan.',
-    investLead: 'The main investment items, tailored during commercial negotiations, are built upon <strong>three essential pillars</strong>:',
+      'Openings are turnkey and costs are set out in the business plan from the start.',
+    investLead: 'The investment, defined during negotiations, has three items:',
     pillars: ['Initial franchise fee', 'Store fit-out costs (CAPEX)', 'Royalties based on sales'],
     investAlt: 'Rows of colourful RIPIENI arranged in a pattern on a pink surface',
     partnerTitle: 'Expansion plan',
     partnerText:
-      'Business development has been entrusted to <strong>FRetail Srl</strong>, a company specialising in the creation and development of innovative, scalable food concepts ready for the global market. FRetail guides entrepreneurs and brands through a complete process, from strategy to day-to-day operations, overseeing every aspect of franchising and retail.',
+      'Business development is handled by <strong>FRetail Srl</strong>, a company that develops franchised food concepts. FRetail works with franchisees from choosing the location to running the store day to day.',
     partnerAlt: 'Three yellow, green and pink RIPIENI stacked on a pedestal',
     stepsTitle: 'Next steps',
-    stepsLead: 'Do you want to bring the pasta revolution to your city? Become a key player in the new Italian street food scene.',
+    stepsLead: 'From first contact to opening day, in four steps.',
     steps: [
-      { title: 'Initial contact', text: 'Submit your application to schedule an introductory call. Together, we will analyse your needs and the potential of your area.' },
-      { title: 'Business plan & feasibility', text: 'Location review (or we search together) and a tailored business plan, for total transparency on costs and margins.' },
+      { title: 'Initial contact', text: 'Send your application and we’ll set up a call to talk about you and your area.' },
+      { title: 'Business plan & feasibility', text: 'We review the location (or look for one together) and prepare a business plan with costs and margins.' },
       { title: 'Agreement & design', text: 'Finalising the agreement and starting the architectural design of your corner, in line with the brand’s visual identity.' },
       { title: 'Start-up & grand opening', text: 'Turnkey handover of the premises, comprehensive training for your team and operational support on opening day.' },
     ],
@@ -560,7 +557,7 @@ const en: Dict = {
     h1: 'Contact',
     lead: 'Let’s get started! Contact us today.',
     text:
-      'The commercial development of individual stores is handled by our partner <strong>FRetail Srl</strong>, a company with extensive experience in managing and developing retail projects, which provides franchisees with all the support and tools needed to open and operate their stores.',
+      'Openings are managed by our partner <strong>FRetail Srl</strong>, which supports franchisees in opening and running their store.',
     formTitle: 'Apply or ask for information',
     form: {
       name: 'Full name',

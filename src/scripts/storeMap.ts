@@ -1,7 +1,4 @@
-/**
- * Mappa store. Leaflet viene importato dinamicamente quando il contenitore entra nel viewport,
- * così non pesa sul caricamento iniziale della pagina.
- */
+// Leaflet caricato solo quando la mappa entra nel viewport.
 type StoreData = {
   id: string;
   name: string;
@@ -21,8 +18,7 @@ type StoreData = {
   directions: string;
 };
 
-// Tile provider configurabile. OSM standard va bene per prototipo/basso traffico;
-// in produzione valutare un provider con SLA (es. MapTiler, Stadia, Mapbox) – vedi README.
+// TODO: in produzione un provider con SLA (MapTiler, Stadia...), vedi README.
 const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const TILE_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
@@ -107,7 +103,7 @@ export function initStoreMaps() {
           iconSize: [44, 52],
           iconAnchor: [22, 50],
         });
-        const marker = L.marker([s.lat, s.lng], { icon, title: `${s.name} – ${s.statusLabel}`, keyboard: true, riseOnHover: true })
+        const marker = L.marker([s.lat, s.lng], { icon, title: `${s.name}, ${s.statusLabel}`, keyboard: true, riseOnHover: true })
           .addTo(map!)
           .on('click', () => select(s.id, marker.getElement() ?? null));
         markers.set(s.id, marker);
@@ -116,7 +112,7 @@ export function initStoreMaps() {
       const bounds = L.latLngBounds(stores.map((s) => [s.lat, s.lng] as [number, number]));
       map.fitBounds(bounds, { padding: [48, 48] });
 
-      // la rotella zooma solo dopo un clic sulla mappa: evita di "catturare" lo scroll della pagina
+      // zoom con la rotella solo dopo un clic, per non bloccare lo scroll
       map.on('click', () => map!.scrollWheelZoom.enable());
       mapEl.addEventListener('mouseleave', () => map!.scrollWheelZoom.disable());
     }

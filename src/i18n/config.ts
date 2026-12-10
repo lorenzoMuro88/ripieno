@@ -7,7 +7,6 @@ export const localeMeta: Record<Locale, { label: string; short: string; og: stri
   en: { label: 'English', short: 'EN', og: 'en_GB', hreflang: 'en' },
 };
 
-/** Ogni pagina ha uno slug localizzato: la chiave è stabile, il percorso cambia per lingua. */
 export const routes = {
   home: { it: '/', en: '/en/' },
   about: { it: '/chi-siamo/', en: '/en/about/' },

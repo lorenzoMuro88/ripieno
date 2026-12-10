@@ -124,7 +124,6 @@ const shapes = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)', '
     display: inline-block;
     transition: transform 0.35s var(--ease-bounce);
   }
-  /* micro-interazione: semicerchio colorato che "sorge" sotto la voce */
   .nav-link::after {
     content: '';
     position: absolute;
@@ -307,7 +306,7 @@ const shapes = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)', '
     );
     document.addEventListener('astro:before-swap', () => setOpen(false), { signal });
 
-    // header compatto dopo lo scroll, nascosto quando si scende e rivelato quando si risale
+    // si nasconde scendendo, ricompare risalendo
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;

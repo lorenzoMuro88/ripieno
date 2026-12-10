@@ -16,7 +16,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'it', locales: { it: 'it-IT', en: 'en' } },
-      // Le pagine legali placeholder e la 404 restano fuori dalla sitemap finché non hanno contenuti reali.
+      // fuori finché i testi legali sono placeholder
       filter: (page) => !/\/(privacy|cookie)\/?$/.test(page) && !page.includes('/404'),
     }),
   ],

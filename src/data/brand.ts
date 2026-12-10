@@ -1,4 +1,4 @@
-/** Palette ufficiale dalla brochure (pag. 6 – Visual identity). */
+// Palette dalla brochure, pag. 6
 export const colors = {
   purple: '#62005f', // Pantone 255 C
   yellow: '#ffb71b', // Pantone 1235 C
@@ -21,12 +21,7 @@ export const company = {
 
 export type SocialNetwork = 'instagram' | 'tiktok' | 'facebook' | 'linkedin';
 
-/**
- * Canali social. PLACEHOLDER: account non ancora forniti dal cliente.
- * Inserire url e handle reali e mettere placeholder: false.
- * Finché placeholder è true i link puntano alla home del social e
- * non finiscono nel JSON-LD (sameAs).
- */
+// TODO: account reali dal cliente, poi placeholder: false (finché è true restano fuori dal JSON-LD)
 export const socialLinks: { network: SocialNetwork; label: string; handle: string | null; url: string; placeholder: boolean }[] = [
   { network: 'instagram', label: 'Instagram', handle: null, url: 'https://www.instagram.com/', placeholder: true },
   { network: 'tiktok', label: 'TikTok', handle: null, url: 'https://www.tiktok.com/', placeholder: true },

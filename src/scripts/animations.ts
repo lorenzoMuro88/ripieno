@@ -1,9 +1,5 @@
-/**
- * Animazioni e micro-interazioni.
- * - Tutto viene (re)inizializzato su `astro:page-load` e ripulito su `astro:before-swap`,
- *   perché il sito usa le View Transitions di Astro (navigazione senza ricarica).
- * - Con `prefers-reduced-motion: reduce` le animazioni non partono e il contenuto resta visibile.
- */
+// Init su astro:page-load, pulizia su astro:before-swap (View Transitions).
+// Con prefers-reduced-motion non parte nulla.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -16,7 +12,6 @@ const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 function reveals() {
-  // elementi singoli
   gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-reveal="stagger-item"])').forEach((el) => {
     const type = el.dataset.reveal;
     const from: gsap.TweenVars = { opacity: 0, y: 30 };
@@ -91,10 +86,7 @@ function heroLogo() {
     });
     if (!fine()) return;
 
-    // Il bersaglio dell'hover NON è la lettera che si deforma: se lo fosse, lo schiacciamento
-    // la farebbe uscire da sotto il cursore (pointerleave), poi rientrare (pointerenter) e
-    // ripartire da capo in loop. Inoltre R, P, O hanno "buchi" che riattivano l'evento.
-    // Uso quindi un rettangolo trasparente e fermo, grande quanto la lettera a riposo.
+    // hover su un rettangolo fisso: sulla lettera che si deforma l'evento si riattiva in loop
     const SVG_NS = 'http://www.w3.org/2000/svg';
     letters.forEach((l) => {
       const b = l.getBBox();
@@ -109,8 +101,6 @@ function heroLogo() {
 
       let squish: gsap.core.Tween | undefined;
       const enter = () => {
-        // niente hover finché le lettere stanno ancora cadendo (stesse proprietà animate),
-        // e non si riparte mentre il rimbalzo precedente è ancora in corso
         if (intro.isActive() || squish?.isActive()) return;
         squish = gsap.fromTo(
           l,
