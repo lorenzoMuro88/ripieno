@@ -37,4 +37,8 @@ const ordered = [paths[6], ...paths.slice(0, 6)];
     transform-box: fill-box;
     transform-origin: 50% 100%;
   }
+  /* le aree di hover (aggiunte via JS) sono le uniche a ricevere il puntatore */
+  :global(.logo:has(.logo-hit)) .logo-letter {
+    pointer-events: none;
+  }
 </style>
