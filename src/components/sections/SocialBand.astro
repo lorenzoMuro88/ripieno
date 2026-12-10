@@ -35,7 +35,7 @@ const s = t(lang).home;
 
 <style>
   .social-band {
-    padding-block: clamp(3.5rem, 7vw, 6rem);
+    padding-block: clamp(4rem, 9vw, 8rem);
     background: var(--pink);
     color: var(--purple);
   }
@@ -46,12 +46,12 @@ const s = t(lang).home;
   }
   @media (min-width: 900px) {
     .sb-inner {
-      grid-template-columns: 1fr 1.4fr;
-      gap: 3rem;
+      gap: 2.5rem;
     }
   }
   h2 {
     margin: 0 0 0.3em;
+    font-size: clamp(2.2rem, 1.6rem + 3vw, 4.5rem);
   }
   .lead {
     margin: 0;
@@ -66,7 +66,13 @@ const s = t(lang).home;
   }
   @media (min-width: 600px) {
     .sb-list {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 900px) {
+    .sb-list {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
     }
   }
   .sb-link {
@@ -114,6 +120,18 @@ const s = t(lang).home;
       width: 1.9rem;
       height: 1.9rem;
       margin: 0;
+    }
+  }
+  @media (min-width: 900px) {
+    .sb-link {
+      padding: 2rem 1.75rem 1.75rem;
+    }
+    :global(.sb-icon) {
+      width: 3rem;
+      height: 3rem;
+    }
+    .sb-name {
+      font-size: 1.9rem;
     }
   }
 </style>

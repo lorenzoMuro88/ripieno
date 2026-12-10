@@ -19,7 +19,7 @@ export const company = {
   email: null as string | null,
 };
 
-export type SocialNetwork = 'instagram' | 'tiktok' | 'facebook';
+export type SocialNetwork = 'instagram' | 'tiktok' | 'facebook' | 'linkedin';
 
 /**
  * Canali social. PLACEHOLDER: account non ancora forniti dal cliente.
@@ -31,6 +31,7 @@ export const socialLinks: { network: SocialNetwork; label: string; handle: strin
   { network: 'instagram', label: 'Instagram', handle: null, url: 'https://www.instagram.com/', placeholder: true },
   { network: 'tiktok', label: 'TikTok', handle: null, url: 'https://www.tiktok.com/', placeholder: true },
   { network: 'facebook', label: 'Facebook', handle: null, url: 'https://www.facebook.com/', placeholder: true },
+  { network: 'linkedin', label: 'LinkedIn', handle: null, url: 'https://www.linkedin.com/', placeholder: true },
 ];
 
 export const fretail = {

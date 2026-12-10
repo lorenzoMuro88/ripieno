@@ -45,7 +45,7 @@ Gli store in `src/data/stores.ts` hanno `placeholder: true`: compaiono con badge
 ## Da completare prima della messa online
 
 - Dominio definitivo (`SITE_URL`)
-- Account social (Instagram, TikTok, Facebook): in `src/data/brand.ts` → `socialLinks`, ora puntano alla home dei social con `placeholder: true`
+- Account social (Instagram, TikTok, Facebook, LinkedIn): in `src/data/brand.ts` → `socialLinks`, ora puntano alla home dei social con `placeholder: true`
 - Testi legali: privacy e cookie policy (ora placeholder in `noindex`)
 - Endpoint del form e destinatario delle candidature
 - Dati store reali, foto e orari
