@@ -4,7 +4,8 @@ import Payoff from './ui/Payoff.astro';
 import HalfCircle from './ui/HalfCircle.astro';
 import { navKeys, routes, type Locale } from '../i18n/config';
 import { t } from '../i18n/ui';
-import { company, fretail } from '../data/brand';
+import { company, fretail, socialLinks } from '../data/brand';
+import SocialIcon from './ui/SocialIcon.astro';
 
 interface Props {
   lang: Locale;
@@ -46,16 +47,10 @@ const year = new Date().getFullYear();
         <li><a href={routes.privacy[lang]}>{ui.nav.privacy}</a></li>
         <li><a href={routes.cookie[lang]}>{ui.nav.cookie}</a></li>
       </ul>
-      {
-        company.social.length > 0 && (
-          <>
-            <h2 class="col-title">{ui.footer.follow}</h2>
-            <ul>
-              {company.social.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}
-            </ul>
-          </>
-        )
-      }
+      <h2 class="col-title">{ui.footer.follow}</h2>
+      <ul class="f-social">
+        {socialLinks.map((s) => <li><a href={s.url} rel="noopener" target="_blank" aria-label={s.label}><SocialIcon network={s.network} /></a></li>)}
+      </ul>
     </div>
   </div>
   <div class="container legal">
@@ -66,6 +61,32 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  .f-social {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .col .f-social li {
+    margin: 0;
+  }
+  .col .f-social a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.12);
+    color: var(--cream);
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .col .f-social a:hover,
+  .col .f-social a:focus-visible {
+    background: var(--yellow);
+    color: var(--purple);
+  }
+  .f-social :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
   .footer {
     position: relative;
     overflow: hidden;

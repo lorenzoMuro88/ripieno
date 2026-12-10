@@ -24,7 +24,6 @@ const c = ui.contact;
   <section class="c-hero">
     <HalfCircle class="c-s1" color="var(--red)" rotate={-40} size="clamp(12rem, 26vw, 24rem)" spin={60} />
     <div class="container">
-      <p class="num" aria-hidden="true">08.</p>
       <h1 data-split>{c.h1}</h1>
       <p class="lead c-lead"><strong>{c.lead}</strong></p>
       <p class="c-text" set:html={c.text} />
@@ -77,13 +76,6 @@ const c = ui.contact;
     position: absolute;
     right: -4rem;
     bottom: -6rem;
-  }
-  .num {
-    margin: 0;
-    font-size: clamp(3.5rem, 2.5rem + 5vw, 7rem);
-    font-weight: 800;
-    line-height: 1;
-    color: var(--purple);
   }
   .c-lead {
     color: var(--purple);

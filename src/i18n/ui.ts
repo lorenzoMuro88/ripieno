@@ -90,6 +90,8 @@ const it = {
     franchiseTitle: 'Vuoi portare la rivoluzione della pasta nella tua città?',
     franchiseText:
       'Un concept brevettato e senza concorrenti diretti, un modello chiavi in mano e un partner che ti segue dalla strategia all’apertura.',
+    socialTitle: 'Seguici sui social',
+    socialText: 'Nuove aperture, gusti in arrivo e tutto quello che succede dietro il bancone.',
   },
 
   about: {
@@ -390,6 +392,8 @@ const en: Dict = {
     franchiseTitle: 'Do you want to bring the pasta revolution to your city?',
     franchiseText:
       'A patented concept with no direct competitors, a turnkey model and a partner who guides you from strategy to grand opening.',
+    socialTitle: 'Follow us',
+    socialText: 'New openings, upcoming flavours and everything that happens behind the counter.',
   },
 
   about: {

@@ -1,6 +1,6 @@
 ---
 import { locales, localeMeta, routes, type Locale, type RouteKey } from '../i18n/config';
-import { company } from '../data/brand';
+import { company, socialLinks } from '../data/brand';
 
 interface Props {
   lang: Locale;
@@ -43,7 +43,7 @@ const org = {
     addressRegion: 'UD',
     addressCountry: 'IT',
   },
-  sameAs: company.social.map((s) => s.url),
+  sameAs: socialLinks.filter((s) => !s.placeholder).map((s) => s.url),
 };
 const website = {
   '@context': 'https://schema.org',

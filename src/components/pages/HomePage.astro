@@ -5,6 +5,7 @@ import Logo from '../ui/Logo.astro';
 import Payoff from '../ui/Payoff.astro';
 import MenuCard from '../sections/MenuCard.astro';
 import CtaBand from '../sections/CtaBand.astro';
+import SocialBand from '../sections/SocialBand.astro';
 import { t } from '../../i18n/ui';
 import { routes, type Locale } from '../../i18n/config';
 import { menu } from '../../data/menu';
@@ -80,6 +81,8 @@ const h = ui.home;
       </div>
     </div>
   </section>
+
+  <SocialBand lang={lang} />
 
   <CtaBand kicker={h.franchiseKicker} title={h.franchiseTitle} text={h.franchiseText} href={routes.franchising[lang]} label={ui.cta.becomePartner} />
 </BaseLayout>

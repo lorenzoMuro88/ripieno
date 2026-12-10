@@ -1,0 +1,119 @@
+---
+/** Fascia social in home: tre pulsanti grandi, uno per canale. */
+import SocialIcon from '../ui/SocialIcon.astro';
+import { socialLinks } from '../../data/brand';
+import { t } from '../../i18n/ui';
+import type { Locale } from '../../i18n/config';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const s = t(lang).home;
+---
+<section class="social-band" aria-labelledby="social-title">
+  <div class="container sb-inner">
+    <div class="sb-text">
+      <h2 id="social-title">{s.socialTitle}</h2>
+      <p class="lead">{s.socialText}</p>
+    </div>
+    <ul class="sb-list">
+      {
+        socialLinks.map((n) => (
+          <li data-reveal="stagger-item">
+            <a class="sb-link" href={n.url} rel="noopener" target="_blank" data-placeholder={n.placeholder ? '' : undefined}>
+              <SocialIcon network={n.network} class="sb-icon" />
+              <span class="sb-name">{n.label}</span>
+              {n.handle && <span class="sb-handle">{n.handle}</span>}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .social-band {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+    background: var(--pink);
+    color: var(--purple);
+  }
+  .sb-inner {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .sb-inner {
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem;
+    }
+  }
+  h2 {
+    margin: 0 0 0.3em;
+  }
+  .lead {
+    margin: 0;
+    max-width: 34ch;
+  }
+  .sb-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 600px) {
+    .sb-list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .sb-link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 1.4rem 1.4rem 1.2rem;
+    border-radius: 1.5rem;
+    background: var(--purple);
+    color: var(--white);
+    text-decoration: none;
+    transition:
+      background-color 0.3s,
+      transform 0.35s var(--ease-bounce);
+  }
+  .sb-link:hover,
+  .sb-link:focus-visible {
+    background: var(--orange);
+    transform: translateY(-4px);
+  }
+  :global(.sb-icon) {
+    width: 2.4rem;
+    height: 2.4rem;
+    margin-bottom: 0.6rem;
+  }
+  .sb-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .sb-handle {
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
+  @media (max-width: 599px) {
+    .sb-link {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem 1.2rem;
+    }
+    :global(.sb-icon) {
+      width: 1.9rem;
+      height: 1.9rem;
+      margin: 0;
+    }
+  }
+</style>

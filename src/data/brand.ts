@@ -15,10 +15,23 @@ export const company = {
   legalName: 'RIVIT S.r.l.',
   vat: '02989690306',
   office: 'Via dell’Abbazia 11/1, 33048 San Giovanni al Natisone (UD)',
-  // TODO: email/telefono/social ufficiali RIPIENO non presenti in brochure.
+  // TODO: email/telefono ufficiali RIPIENO non presenti in brochure.
   email: null as string | null,
-  social: [] as { label: string; url: string }[],
 };
+
+export type SocialNetwork = 'instagram' | 'tiktok' | 'facebook';
+
+/**
+ * Canali social. PLACEHOLDER: account non ancora forniti dal cliente.
+ * Inserire url e handle reali e mettere placeholder: false.
+ * Finché placeholder è true i link puntano alla home del social e
+ * non finiscono nel JSON-LD (sameAs).
+ */
+export const socialLinks: { network: SocialNetwork; label: string; handle: string | null; url: string; placeholder: boolean }[] = [
+  { network: 'instagram', label: 'Instagram', handle: null, url: 'https://www.instagram.com/', placeholder: true },
+  { network: 'tiktok', label: 'TikTok', handle: null, url: 'https://www.tiktok.com/', placeholder: true },
+  { network: 'facebook', label: 'Facebook', handle: null, url: 'https://www.facebook.com/', placeholder: true },
+];
 
 export const fretail = {
   name: 'FRetail Srl',
