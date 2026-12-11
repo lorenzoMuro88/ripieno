@@ -73,8 +73,10 @@ const colors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(--pu
     padding: 0;
     list-style: none;
   }
+  /* sopra la foto: l'animazione d'ingresso crea livelli separati */
   .u-item {
     position: relative;
+    z-index: 2;
   }
   .u-item h3 {
     margin-bottom: 0.25em;
@@ -85,6 +87,8 @@ const colors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(--pu
     margin: 0;
   }
   .u-figure {
+    position: relative;
+    z-index: 1;
     margin: 0;
     justify-self: center;
     max-width: 360px;
