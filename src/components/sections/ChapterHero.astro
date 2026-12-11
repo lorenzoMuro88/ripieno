@@ -9,8 +9,10 @@ interface Props {
   rotate?: number;
 }
 const { title, eyebrow, lead, bg, shape, rotate = -20 } = Astro.props;
+// su blu e oliva il viola non arriva al contrasto AA per il testo piccolo
+const text = /blue|olive/.test(bg) ? 'var(--ink)' : 'var(--purple)';
 ---
-<section class="chapter" style={`--bg:${bg}`}>
+<section class="chapter" style={`--bg:${bg};--hero-text:${text}`}>
   <div class="container chapter-inner">
     <div class="chapter-text">
       <h1 data-split>{title}</h1>
@@ -50,7 +52,11 @@ const { title, eyebrow, lead, bg, shape, rotate = -20 } = Astro.props;
   .eyebrow {
     max-width: 36ch;
     font-size: clamp(1.15rem, 1rem + 0.6vw, 1.6rem);
-    color: var(--purple);
+    color: var(--hero-text);
+  }
+  .chapter-text {
+    position: relative;
+    z-index: 1;
   }
   .chapter-shape {
     display: flex;
@@ -59,8 +65,8 @@ const { title, eyebrow, lead, bg, shape, rotate = -20 } = Astro.props;
   @media (max-width: 799px) {
     .chapter-shape {
       position: absolute;
-      right: -25%;
-      bottom: -30%;
+      right: -30%;
+      bottom: -45%;
       opacity: 0.9;
     }
     :global(.chapter-half) {

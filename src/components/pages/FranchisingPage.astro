@@ -204,7 +204,6 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
   .lean-grid {
     display: grid;
     gap: 1rem;
-    color: var(--olive);
   }
   @media (min-width: 640px) {
     .lean-grid {
@@ -216,6 +215,8 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
   }
   .lean-grid p {
     margin: 0;
+    border-color: var(--olive);
+    color: var(--olive-text);
   }
   .invest {
     overflow: hidden;
@@ -251,7 +252,8 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
     background: var(--cream);
   }
   .partner-box {
-    color: var(--blue);
+    border-color: var(--blue);
+    color: var(--blue-text);
   }
   .steps {
     display: grid;

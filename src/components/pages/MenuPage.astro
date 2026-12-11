@@ -61,7 +61,7 @@ const menuLd = {
       <div class="q-grid">
         <ul class="q-list" role="list">
           {m.qualities.slice(0, 2).map((q, i) => (
-            <li data-reveal="left" style={`--c:${qColors[i]}`}><h3>{q.title}</h3><p>{q.text}</p></li>
+            <li data-reveal="left" style={`--c:${qColors[i]}`}><h2>{q.title}</h2><p>{q.text}</p></li>
           ))}
         </ul>
         <div class="q-media">
@@ -71,7 +71,7 @@ const menuLd = {
         </div>
         <ul class="q-list q-list--r" role="list">
           {m.qualities.slice(2).map((q, i) => (
-            <li data-reveal="right" style={`--c:${qColors[i + 2]}`}><h3>{q.title}</h3><p>{q.text}</p></li>
+            <li data-reveal="right" style={`--c:${qColors[i + 2]}`}><h2>{q.title}</h2><p>{q.text}</p></li>
           ))}
         </ul>
       </div>
@@ -134,7 +134,8 @@ const menuLd = {
     padding: 0;
     list-style: none;
   }
-  .q-list h3 {
+  .q-list h2 {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
     color: var(--c);
     margin-bottom: 0.3em;
   }
