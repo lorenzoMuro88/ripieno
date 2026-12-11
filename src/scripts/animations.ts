@@ -7,6 +7,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 let ctx: gsap.Context | undefined;
 let cleanups: (() => void)[] = [];
+// tipo dell'ultima navigazione client-side (push, replace, traverse)
+let navType: string | undefined;
 
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -154,9 +156,6 @@ function scrollShapes() {
   });
 }
 
-
-
-
 function init() {
   document.documentElement.classList.add('js');
   if (reduce()) {
@@ -172,6 +171,16 @@ function init() {
   });
   // ricalcola dopo il caricamento di font e immagini
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  scrollToHash();
+}
+
+// Il refresh di ScrollTrigger interrompe lo scroll all'ancora fatto dal router: lo ripeto.
+function scrollToHash() {
+  if (!navType || navType === 'traverse' || location.hash.length < 2) return;
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target) return;
+  ScrollTrigger.refresh();
+  target.scrollIntoView({ behavior: 'instant', block: 'start' });
 }
 
 function destroy() {
@@ -182,6 +191,7 @@ function destroy() {
   ScrollTrigger.getAll().forEach((t) => t.kill());
 }
 
+document.addEventListener('astro:before-preparation', (e) => (navType = e.navigationType));
 document.addEventListener('astro:page-load', init);
 document.addEventListener('astro:before-swap', destroy);
 document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('js'));
