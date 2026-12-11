@@ -96,6 +96,10 @@ export function initStoreMaps() {
       });
       L.tileLayer(TILE_URL, { attribution: TILE_ATTRIBUTION, maxZoom: 18 }).addTo(map);
 
+      // prima dei marker: senza una vista impostata Leaflet non crea ancora i loro elementi
+      const bounds = L.latLngBounds(stores.map((s) => [s.lat, s.lng] as [number, number]));
+      map.fitBounds(bounds, { padding: [48, 48] });
+
       stores.forEach((s, i) => {
         const icon = L.divIcon({
           className: `r-pin${s.status === 'coming-soon' ? ' is-soon' : ''}`,
@@ -107,10 +111,13 @@ export function initStoreMaps() {
           .addTo(map!)
           .on('click', () => select(s.id, marker.getElement() ?? null));
         markers.set(s.id, marker);
+        // Invio e Spazio aprono la scheda come il clic
+        marker.getElement()?.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          select(s.id, marker.getElement() ?? null);
+        });
       });
-
-      const bounds = L.latLngBounds(stores.map((s) => [s.lat, s.lng] as [number, number]));
-      map.fitBounds(bounds, { padding: [48, 48] });
 
       // zoom con la rotella solo dopo un clic, per non bloccare lo scroll
       map.on('click', () => map!.scrollWheelZoom.enable());
