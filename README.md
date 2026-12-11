@@ -8,6 +8,7 @@ Sito multilingua (IT/EN) in [Astro](https://astro.build) con animazioni GSAP e m
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # output statico in dist/
+npm run check    # controllo dei tipi (astro check)
 ```
 
 Variabili d'ambiente (opzionali):
@@ -24,6 +25,7 @@ Il sito è statico: `wrangler.jsonc` dice al Worker di servire la cartella `dist
 - Workers Builds (collegato al repo): build command `npm run build`, deploy command `npx wrangler deploy`
 - Da locale: `npm run deploy`
 - Impostare `SITE_URL` nelle variabili di build quando il dominio è definitivo
+- `public/_headers`: header di sicurezza e cache lunga per `/_astro/`. La Content-Security-Policy è da aggiungere quando sono definiti endpoint del form e provider delle tile
 
 ## Struttura
 
