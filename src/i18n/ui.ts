@@ -153,8 +153,6 @@ const it = {
     chapterLead: 'Design del corner ed esperienza cliente',
     lead: 'RIPIENO è pensato per chi è sempre in movimento: lo trovi nei luoghi ad alto passaggio.',
     previewBadge: 'Anteprima',
-    previewNote:
-      'Le prime aperture sono in arrivo. I punti sulla mappa sono dimostrativi e mostrano come appariranno gli store.',
     mapLabel: 'Mappa degli store RIPIENO',
     listTitle: 'Elenco store',
     comingSoon: 'Prossima apertura',
@@ -455,7 +453,6 @@ const en: Dict = {
     chapterLead: 'Corner design & customer experience',
     lead: 'RIPIENO is designed for people on the move: you’ll find it in high-traffic locations.',
     previewBadge: 'Preview',
-    previewNote: 'The first openings are coming soon. The pins on the map are for demonstration and show how stores will appear.',
     mapLabel: 'Map of RIPIENO stores',
     listTitle: 'Store list',
     comingSoon: 'Coming soon',

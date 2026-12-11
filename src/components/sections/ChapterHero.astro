@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import HalfCircle from '../ui/HalfCircle.astro';
 interface Props {
   title: string;
@@ -7,8 +9,9 @@ interface Props {
   bg: string;
   shape: string;
   rotate?: number;
+  image?: ImageMetadata;
 }
-const { title, eyebrow, lead, bg, shape, rotate = -20 } = Astro.props;
+const { title, eyebrow, lead, bg, shape, rotate = -20, image } = Astro.props;
 // su blu e oliva il viola non arriva al contrasto AA per il testo piccolo
 const text = /blue|olive/.test(bg) ? 'var(--ink)' : 'var(--purple)';
 ---
@@ -19,8 +22,15 @@ const text = /blue|olive/.test(bg) ? 'var(--ink)' : 'var(--purple)';
       <p class="eyebrow" data-reveal><strong>{eyebrow}</strong><br />{lead}</p>
       <slot />
     </div>
-    <div class="chapter-shape" data-parallax="-0.15">
-      <HalfCircle color={shape} rotate={rotate} size="min(42vw, 30rem)" spin={70} class="chapter-half" />
+    <div class:list={['chapter-shape', { 'chapter-shape--img': image }]}>
+      <div class="chapter-half-wrap" data-parallax="-0.15">
+        <HalfCircle color={shape} rotate={rotate} size="min(42vw, 30rem)" spin={70} class="chapter-half" />
+      </div>
+      {
+        image && (
+          <Image src={image} alt="" widths={[360, 560, 800]} sizes="(min-width: 800px) 26rem, 60vw" loading="eager" class="chapter-img" data-reveal="scale" />
+        )
+      }
     </div>
   </div>
 </section>
@@ -59,11 +69,37 @@ const text = /blue|olive/.test(bg) ? 'var(--ink)' : 'var(--purple)';
     z-index: 1;
   }
   .chapter-shape {
+    position: relative;
     display: flex;
     justify-content: center;
+    align-items: center;
+  }
+  /* foto del prodotto in un cerchio, appoggiata al semicerchio */
+  :global(.chapter-img) {
+    position: absolute;
+    width: min(30vw, 22rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    translate: 12% -8%;
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35);
   }
   @media (max-width: 799px) {
-    .chapter-shape {
+    .chapter:has(.chapter-shape--img) {
+      min-height: 0;
+      padding-bottom: 2.5rem;
+    }
+    .chapter-shape--img {
+      height: 62vw;
+    }
+    :global(.chapter-img) {
+      width: 50vw;
+      translate: 10% -4%;
+    }
+    .chapter-shape--img :global(.chapter-half) {
+      --size: 60vw !important;
+    }
+    .chapter-shape:not(.chapter-shape--img) {
       position: absolute;
       right: -30%;
       bottom: -45%;

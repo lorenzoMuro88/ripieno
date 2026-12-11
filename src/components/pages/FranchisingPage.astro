@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ChapterHero from '../sections/ChapterHero.astro';
+import heroImg from '../../assets/img/hero-franchising.jpg';
 import UniqueFeatures from '../sections/UniqueFeatures.astro';
 import CtaBand from '../sections/CtaBand.astro';
 import DashedArrow from '../ui/DashedArrow.astro';
@@ -28,7 +29,7 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
   description={ui.meta.franchising.description}
   breadcrumb={[{ name: 'Home', url: routes.home[lang] }, { name: ui.nav.franchising, url: routes.franchising[lang] }]}
 >
-  <ChapterHero title={f.h1} eyebrow={f.chapter} lead={f.chapterLead} bg="var(--olive)" shape="var(--red)" rotate={-15}>
+  <ChapterHero title={f.h1} eyebrow={f.chapter} lead={f.chapterLead} bg="var(--olive)" shape="var(--red)" rotate={-15} image={heroImg}>
     <p style="margin-top:1.5rem"><a class="btn" href={`${routes.contact[lang]}#form`}>{ui.cta.apply}</a></p>
   </ChapterHero>
 

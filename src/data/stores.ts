@@ -85,4 +85,3 @@ export const stores: Store[] = [
   },
 ];
 
-export const hasPlaceholderStores = stores.some((s) => s.placeholder);

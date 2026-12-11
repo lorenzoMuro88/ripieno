@@ -1,7 +1,7 @@
 ---
 // L'elenco HTML resta anche senza JS; la mappa lo affianca.
 import { getImage } from 'astro:assets';
-import { stores, hasPlaceholderStores } from '../../data/stores';
+import { stores } from '../../data/stores';
 import { t } from '../../i18n/ui';
 import type { Locale } from '../../i18n/config';
 
@@ -44,13 +44,6 @@ const data = await Promise.all(
 );
 ---
 <div class:list={['stores', { 'stores--compact': compact }]} data-store-map data-lang={lang}>
-  {
-    hasPlaceholderStores && (
-      <p class="preview" role="note">
-        <span class="badge">{ui.stores.previewBadge}</span> {ui.stores.previewNote}
-      </p>
-    )
-  }
   <div class="stores-grid">
     <div class="map-wrap">
       <div class="map" data-map role="region" aria-label={ui.stores.mapLabel}>
@@ -103,19 +96,6 @@ const data = await Promise.all(
 </div>
 
 <style>
-  .preview {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 0 0 1.25rem;
-    padding: 0.9rem 1.25rem;
-    border: 2px dashed var(--orange);
-    border-radius: 1rem;
-    color: var(--ink);
-    font-size: 0.95rem;
-  }
-  .badge,
   .detail-badge {
     padding: 0.25em 0.8em;
     border-radius: 999px;

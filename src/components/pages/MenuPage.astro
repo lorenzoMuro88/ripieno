@@ -2,16 +2,16 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ChapterHero from '../sections/ChapterHero.astro';
+import heroImg from '../../assets/img/hero-menu.jpg';
 import MenuCard from '../sections/MenuCard.astro';
 import UniqueFeatures from '../sections/UniqueFeatures.astro';
 import CtaBand from '../sections/CtaBand.astro';
-import DashedArrow from '../ui/DashedArrow.astro';
 import { t } from '../../i18n/ui';
 import { routes, type Locale } from '../../i18n/config';
 import { menu } from '../../data/menu';
 import ingredients from '../../assets/img/ripieni-ingredients.jpg';
-import savory1 from '../../assets/img/menu-savory-1.jpg';
-import sweet from '../../assets/img/menu-sweet.jpg';
+import savory1 from '../../assets/img/menu-savory-1-crop.jpg';
+import sweet from '../../assets/img/menu-sweet-crop.jpg';
 
 interface Props {
   lang: Locale;
@@ -53,11 +53,12 @@ const menuLd = {
   jsonLd={[menuLd]}
   breadcrumb={[{ name: 'Home', url: routes.home[lang] }, { name: ui.nav.menu, url: routes.menu[lang] }]}
 >
-  <ChapterHero title={m.h1} eyebrow={m.chapter} lead={m.chapterLead} bg="var(--yellow)" shape="var(--orange)" rotate={-60} />
+  <ChapterHero title={m.h1} eyebrow={m.chapter} lead={m.chapterLead} bg="var(--yellow)" shape="var(--orange)" rotate={-60} image={heroImg}>
+    <p class="hero-intro" set:html={m.intro} />
+  </ChapterHero>
 
   <section class="section quality">
     <div class="container">
-      <p class="lead q-intro" set:html={m.intro} />
       <div class="q-grid">
         <ul class="q-list" role="list">
           {m.qualities.slice(0, 2).map((q, i) => (
@@ -65,9 +66,7 @@ const menuLd = {
           ))}
         </ul>
         <div class="q-media">
-          <DashedArrow variant="curve" color="var(--brown)" class="q-arrow q-arrow--l" />
           <Image src={ingredients} alt={m.ingredientsAlt} widths={[480, 720, 1000]} sizes="(min-width: 1000px) 40vw, 100vw" class="q-img" data-reveal="scale" />
-          <DashedArrow variant="curve" color="var(--brown)" flip class="q-arrow q-arrow--r" />
         </div>
         <ul class="q-list q-list--r" role="list">
           {m.qualities.slice(2).map((q, i) => (
@@ -82,7 +81,7 @@ const menuLd = {
     <div class="container">
       <div class="menu-head">
         <h2 id="savory-title">{m.savoryTitle}</h2>
-        <Image src={savory1} alt={m.savoryAlt} widths={[300, 500]} sizes="220px" class="menu-head-img torn--zig" data-reveal="scale" />
+        <Image src={savory1} alt={m.savoryAlt} widths={[320, 640]} sizes="(min-width: 800px) 300px, 160px" class="menu-head-img torn--zig" data-reveal="scale" />
       </div>
       <div class="menu-grid">
         {savory.map((item, i) => <MenuCard item={item} lang={lang} index={i} />)}
@@ -94,7 +93,7 @@ const menuLd = {
     <div class="container">
       <div class="menu-head">
         <h2 id="sweet-title">{m.sweetTitle}</h2>
-        <Image src={sweet} alt={m.sweetAlt} widths={[300, 500]} sizes="220px" class="menu-head-img torn--zig" data-reveal="scale" />
+        <Image src={sweet} alt={m.sweetAlt} widths={[320, 640]} sizes="(min-width: 800px) 300px, 160px" class="menu-head-img torn--zig" data-reveal="scale" />
       </div>
       <div class="menu-grid">
         {sweets.map((item, i) => <MenuCard item={item} lang={lang} index={i + 3} />)}
@@ -109,10 +108,10 @@ const menuLd = {
 </BaseLayout>
 
 <style>
-  .q-intro {
-    max-width: 60ch;
-    margin: 0 auto clamp(2.5rem, 5vw, 4rem);
-    text-align: center;
+  .hero-intro {
+    max-width: 40ch;
+    margin-top: 1.25rem;
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
   }
   .q-grid {
     display: grid;
@@ -149,25 +148,6 @@ const menuLd = {
     width: 100%;
     clip-path: polygon(16% 0, 64% 0, 64% 8%, 100% 6%, 100% 60%, 90% 100%, 10% 100%, 0 52%, 6% 20%);
   }
-  :global(.q-arrow) {
-    display: none;
-  }
-  @media (min-width: 1000px) {
-    :global(.q-arrow) {
-      display: block;
-      position: absolute;
-      width: 7rem;
-      top: 30%;
-      z-index: 1;
-    }
-    :global(.q-arrow--l) {
-      left: -5rem;
-    }
-    :global(.q-arrow--r) {
-      right: -5rem;
-      top: 60%;
-    }
-  }
   .menu-sec {
     background: var(--cream);
   }
@@ -182,8 +162,8 @@ const menuLd = {
     margin-bottom: 2rem;
   }
   :global(.menu-head-img) {
-    width: clamp(120px, 18vw, 220px);
-    aspect-ratio: 1;
+    width: clamp(140px, 20vw, 260px);
+    aspect-ratio: 4 / 5;
     object-fit: cover;
   }
   .menu-grid {

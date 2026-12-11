@@ -2,8 +2,8 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ChapterHero from '../sections/ChapterHero.astro';
+import heroImg from '../../assets/img/hero-about.jpg';
 import CtaBand from '../sections/CtaBand.astro';
-import DashedArrow from '../ui/DashedArrow.astro';
 import BrandMark from '../ui/BrandMark.astro';
 import { t } from '../../i18n/ui';
 import { routes, type Locale } from '../../i18n/config';
@@ -25,7 +25,7 @@ const a = ui.about;
   description={ui.meta.about.description}
   breadcrumb={[{ name: 'Home', url: routes.home[lang] }, { name: ui.nav.about, url: routes.about[lang] }]}
 >
-  <ChapterHero title={a.h1} eyebrow={a.chapter} lead={a.chapterLead} bg="var(--pink)" shape="var(--olive)" rotate={-70} />
+  <ChapterHero title={a.h1} eyebrow={a.chapter} lead={a.chapterLead} bg="var(--pink)" shape="var(--olive)" rotate={-70} image={heroImg} />
 
   <section class="section">
     <BrandMark class="corner-mark" />
@@ -62,7 +62,6 @@ const a = ui.about;
         <p class="lead" set:html={a.experienceLead} />
         <div class="steps">
           <p class="dashed step" data-reveal="left">{a.experienceSteps[0]}</p>
-          <DashedArrow variant="loop" color="var(--blue)" class="step-arrow" />
           <p class="dashed step" data-reveal="right">{a.experienceSteps[1]}</p>
         </div>
         <p><strong>{a.experienceHighlight}</strong></p>
@@ -119,23 +118,12 @@ const a = ui.about;
   @media (min-width: 640px) {
     .steps {
       grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
+      gap: 1.25rem;
     }
   }
   .step {
     margin: 0;
     color: var(--blue-text);
-  }
-  :global(.step-arrow) {
-    position: absolute;
-    width: 6rem;
-    left: calc(50% - 3rem);
-    bottom: -2.5rem;
-  }
-  @media (max-width: 639px) {
-    :global(.step-arrow) {
-      display: none;
-    }
   }
   :global(.exp-img) {
     width: 100%;
