@@ -22,7 +22,7 @@ const privacyLabel = f.privacy.replace('{privacy}', routes.privacy[lang]);
   data-msg-required={f.required}
   data-msg-email={f.invalidEmail}
   data-msg-sending={f.sending}
-  data-msg-success={f.success}
+  data-msg-success={endpoint ? f.success : f.demoSuccess}
   data-msg-error={f.error.replace('{email}', fretail.email)}
 >
   <div class="row">
