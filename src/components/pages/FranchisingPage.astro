@@ -8,6 +8,7 @@ import CtaBand from '../sections/CtaBand.astro';
 import DashedArrow from '../ui/DashedArrow.astro';
 import { t } from '../../i18n/ui';
 import { routes, type Locale } from '../../i18n/config';
+import { fretail } from '../../data/brand';
 import traveler from '../../assets/img/target-traveler.jpg';
 import breakeven from '../../assets/img/breakeven-hands.jpg';
 import lean from '../../assets/img/lean-operations-bite.jpg';
@@ -30,15 +31,9 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
   breadcrumb={[{ name: 'Home', url: routes.home[lang] }, { name: ui.nav.franchising, url: routes.franchising[lang] }]}
 >
   <ChapterHero title={f.h1} eyebrow={f.chapter} lead={f.chapterLead} bg="var(--olive)" shape="var(--red)" rotate={-15} image={heroImg}>
+    <p class="hero-intro" set:html={`${f.intro} ${f.intro2}`} />
     <p style="margin-top:1.5rem"><a class="btn" href={`${routes.contact[lang]}#form`}>{ui.cta.apply}</a></p>
   </ChapterHero>
-
-  <section class="section">
-    <div class="container narrow">
-      <p class="lead" set:html={f.intro} />
-      <p set:html={f.intro2} />
-    </div>
-  </section>
 
   <section class="section target">
     <div class="container grid-2">
@@ -118,9 +113,17 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
     <div class="container grid-2">
       <div>
         <h2>{f.partnerTitle}</h2>
-        <p class="dashed partner-box" set:html={f.partnerText} />
+        <p class="lead" set:html={f.partnerText} />
+        <address class="partner-card">
+          <span class="partner-label">{ui.contact.fretailTitle}</span>
+          <strong>{fretail.name}</strong>
+          <span>{fretail.street}, {fretail.city}</span>
+          <a href={fretail.phoneHref}>{fretail.phone}</a>
+          <a href={`mailto:${fretail.email}`}>{fretail.email}</a>
+        </address>
+        <p><a class="btn" href={`${routes.contact[lang]}#form`}>{ui.cta.contactUs}</a></p>
       </div>
-      <Image src={stack} alt={f.partnerAlt} widths={[400, 640, 900]} sizes="(min-width: 900px) 40vw, 100vw" class="tall-img torn" data-reveal="scale" />
+      <Image src={stack} alt={f.partnerAlt} widths={[400, 640, 900]} sizes="(min-width: 900px) 40vw, 100vw" class="tall-img partner-img torn" data-reveal="scale" />
     </div>
   </section>
 
@@ -252,9 +255,45 @@ const stepColors = ['var(--red)', 'var(--olive-text)', 'var(--blue-text)', 'var(
   .partner {
     background: var(--cream);
   }
-  .partner-box {
-    border-color: var(--blue);
-    color: var(--blue-text);
+  .partner .grid-2 {
+    align-items: center;
+  }
+  .partner-card {
+    display: grid;
+    gap: 0.2rem;
+    margin: 1.75rem 0;
+    padding: 1.4rem 1.6rem;
+    border-radius: 1.25rem;
+    background: var(--white);
+    font-style: normal;
+  }
+  .partner-label {
+    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orange-text);
+  }
+  .partner-card a {
+    color: var(--purple);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .partner-card a:hover {
+    text-decoration: underline;
+  }
+  :global(.partner-img) {
+    max-width: 440px;
+    justify-self: end;
+  }
+  .hero-intro {
+    max-width: 44ch;
+    margin-top: 1.25rem;
+    color: var(--ink);
+  }
+  .hero-intro :global(strong) {
+    font-weight: 700;
   }
   .steps {
     display: grid;
