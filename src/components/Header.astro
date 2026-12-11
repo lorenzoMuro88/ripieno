@@ -86,7 +86,7 @@ const shapes = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)', '
     box-shadow: 0 1px 0 rgb(98 0 95 / 0.08);
     --header-h: 68px;
   }
-  .site-header.is-hidden {
+  .site-header.is-hidden:not(:focus-within) {
     transform: translateY(-100%);
   }
   .bar {
@@ -292,7 +292,27 @@ const shapes = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)', '
       burger.setAttribute('aria-expanded', String(open));
       if (label) label.textContent = (open ? label.dataset.close : label.dataset.open) ?? '';
       document.documentElement.style.overflow = open ? 'hidden' : '';
+      // a menu aperto il resto della pagina non è raggiungibile
+      document.querySelectorAll<HTMLElement>('main, footer, .skip-link').forEach((el) => (el.inert = open));
     };
+    // Tab resta dentro l'header finché il menu è aperto
+    header.addEventListener(
+      'keydown',
+      (e) => {
+        if (e.key !== 'Tab' || !header.classList.contains('is-open')) return;
+        const items = [...header.querySelectorAll<HTMLElement>('a[href], button')];
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      },
+      { signal },
+    );
     burger.addEventListener('click', () => setOpen(!header.classList.contains('is-open')), { signal });
     document.addEventListener(
       'keydown',
@@ -305,6 +325,7 @@ const shapes = ['var(--yellow)', 'var(--pink)', 'var(--olive)', 'var(--blue)', '
       { signal },
     );
     document.addEventListener('astro:before-swap', () => setOpen(false), { signal });
+    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setOpen(false), { signal });
 
     // si nasconde scendendo, ricompare risalendo
     let lastY = window.scrollY;
